@@ -2,8 +2,10 @@
 
 <?= $this->section('actions') ?>
     <div class="d-flex gap-2">
-        <a href="<?= site_url('admin/divisi/anggota') ?>" class="btn btn-light-primary">Kelola Anggota</a>
-        <a href="<?= site_url('admin/divisi/tambah') ?>" class="btn btn-primary">Tambah Divisi</a>
+        <?php if (has_permission('struktur.manage')): ?>
+            <a href="<?= site_url('admin/divisi/anggota') ?>" class="btn btn-light-primary">Kelola Anggota</a>
+            <a href="<?= site_url('admin/divisi/tambah') ?>" class="btn btn-primary">Tambah Divisi</a>
+        <?php endif; ?>
     </div>
 <?= $this->endSection() ?>
 
@@ -33,12 +35,14 @@
                             <td><span class="badge badge-light-primary"><?= (int) ($memberCounts[(int) $division['id']] ?? 0) ?> orang</span></td>
                             <td class="text-end">
                                 <div class="d-flex justify-content-end gap-2">
-                                    <a href="<?= site_url('admin/divisi/anggota?division_id=' . $division['id']) ?>" class="btn btn-sm btn-light">Anggota</a>
-                                    <a href="<?= site_url('admin/divisi/' . $division['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
-                                    <form method="post" action="<?= site_url('admin/divisi/' . $division['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus divisi?" data-confirm-text="Divisi hanya bisa dihapus jika tidak memiliki anggota." data-confirm-button="Ya, hapus">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
-                                    </form>
+                                    <?php if (has_permission('struktur.manage')): ?>
+                                        <a href="<?= site_url('admin/divisi/anggota?division_id=' . $division['id']) ?>" class="btn btn-sm btn-light">Anggota</a>
+                                        <a href="<?= site_url('admin/divisi/' . $division['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                                        <form method="post" action="<?= site_url('admin/divisi/' . $division['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus divisi?" data-confirm-text="Divisi hanya bisa dihapus jika tidak memiliki anggota." data-confirm-button="Ya, hapus">
+                                            <?= csrf_field() ?>
+                                            <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                        </form>
+                                    <?php endif; ?>
                                 </div>
                             </td>
                         </tr>

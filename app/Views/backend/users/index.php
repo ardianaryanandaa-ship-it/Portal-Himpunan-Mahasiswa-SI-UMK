@@ -1,6 +1,7 @@
 <?= $this->extend('backend/layouts/main') ?>
 
 <?= $this->section('actions') ?>
+    <a href="<?= site_url('admin/peran') ?>" class="btn btn-light-primary me-2">Atur Permission Role</a>
     <a href="<?= site_url('admin/pengguna/tambah') ?>" class="btn btn-primary">
         <i class="ki-duotone ki-plus fs-4 me-1"><span class="path1"></span><span class="path2"></span></i>
         Tambah Pengguna

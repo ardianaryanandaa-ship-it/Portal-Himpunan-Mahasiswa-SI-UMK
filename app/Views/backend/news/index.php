@@ -1,10 +1,12 @@
 <?= $this->extend('backend/layouts/main') ?>
 
 <?= $this->section('actions') ?>
-    <a href="<?= site_url('admin/berita/tambah') ?>" class="btn btn-primary">
-        <i class="ki-duotone ki-plus fs-4 me-1"><span class="path1"></span><span class="path2"></span></i>
-        Tambah Berita
-    </a>
+    <?php if (has_permission('berita.manage')): ?>
+        <a href="<?= site_url('admin/berita/tambah') ?>" class="btn btn-primary">
+            <i class="ki-duotone ki-plus fs-4 me-1"><span class="path1"></span><span class="path2"></span></i>
+            Tambah Berita
+        </a>
+    <?php endif; ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -64,11 +66,13 @@
                                     <?php if ($item['status'] === 'published'): ?>
                                         <a href="<?= site_url('berita/' . $item['slug']) ?>" target="_blank" class="btn btn-sm btn-light">Lihat</a>
                                     <?php endif; ?>
-                                    <a href="<?= site_url('admin/berita/' . $item['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
-                                    <form method="post" action="<?= site_url('admin/berita/' . $item['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus berita?" data-confirm-text="Berita akan dihapus (soft delete)." data-confirm-button="Ya, hapus">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
-                                    </form>
+                                    <?php if (has_permission('berita.manage')): ?>
+                                        <a href="<?= site_url('admin/berita/' . $item['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                                        <form method="post" action="<?= site_url('admin/berita/' . $item['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus berita?" data-confirm-text="Berita akan dihapus (soft delete)." data-confirm-button="Ya, hapus">
+                                            <?= csrf_field() ?>
+                                            <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                        </form>
+                                    <?php endif; ?>
                                 </div>
                             </td>
                         </tr>

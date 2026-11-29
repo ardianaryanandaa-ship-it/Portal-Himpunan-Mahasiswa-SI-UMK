@@ -1,7 +1,9 @@
 <?= $this->extend('backend/layouts/main') ?>
 
 <?= $this->section('actions') ?>
-    <a href="<?= site_url('admin/divisi/anggota/tambah' . ($divisionId > 0 ? '?division_id=' . $divisionId : '')) ?>" class="btn btn-primary">Tambah Anggota</a>
+    <?php if (has_permission('struktur.manage')): ?>
+        <a href="<?= site_url('admin/divisi/anggota/tambah' . ($divisionId > 0 ? '?division_id=' . $divisionId : '')) ?>" class="btn btn-primary">Tambah Anggota</a>
+    <?php endif; ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -58,15 +60,17 @@
                             </td>
                             <td class="text-end">
                                 <div class="d-flex justify-content-end gap-2">
-                                    <a href="<?= site_url('admin/divisi/anggota/' . $member['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
-                                    <form method="post" action="<?= site_url('admin/divisi/anggota/' . $member['id'] . '/toggle') ?>">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-light-warning"><?= (int) $member['is_active'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?></button>
-                                    </form>
-                                    <form method="post" action="<?= site_url('admin/divisi/anggota/' . $member['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus anggota?" data-confirm-text="Data anggota akan dihapus." data-confirm-button="Ya, hapus">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
-                                    </form>
+                                    <?php if (has_permission('struktur.manage')): ?>
+                                        <a href="<?= site_url('admin/divisi/anggota/' . $member['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                                        <form method="post" action="<?= site_url('admin/divisi/anggota/' . $member['id'] . '/toggle') ?>">
+                                            <?= csrf_field() ?>
+                                            <button type="submit" class="btn btn-sm btn-light-warning"><?= (int) $member['is_active'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?></button>
+                                        </form>
+                                        <form method="post" action="<?= site_url('admin/divisi/anggota/' . $member['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus anggota?" data-confirm-text="Data anggota akan dihapus." data-confirm-button="Ya, hapus">
+                                            <?= csrf_field() ?>
+                                            <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                        </form>
+                                    <?php endif; ?>
                                 </div>
                             </td>
                         </tr>

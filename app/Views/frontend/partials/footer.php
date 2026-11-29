@@ -209,7 +209,38 @@ document.addEventListener('DOMContentLoaded', function () {
     const aspirationForm = document.querySelector('#form-aspirasi');
     if (!aspirationForm) return;
 
-    aspirationForm.addEventListener('submit', function () {
+    const anonymousCheckbox = aspirationForm.querySelector('#is-anonymous');
+    const identityFields = ['name', 'nim', 'email', 'phone']
+        .map(function (fieldName) { return aspirationForm.querySelector('[name="' + fieldName + '"]'); })
+        .filter(Boolean);
+
+    function syncAnonymousFields() {
+        const anonymous = anonymousCheckbox && anonymousCheckbox.checked;
+        identityFields.forEach(function (field) {
+            field.disabled = Boolean(anonymous);
+            if (anonymous) field.value = '';
+        });
+    }
+
+    if (anonymousCheckbox) anonymousCheckbox.addEventListener('change', syncAnonymousFields);
+    syncAnonymousFields();
+
+    aspirationForm.addEventListener('submit', function (event) {
+        const subject = aspirationForm.querySelector('[name="subject"]');
+        const message = aspirationForm.querySelector('[name="message"]');
+        const subjectValid = subject.value.trim().length >= 5;
+        const messageValid = message.value.trim().length >= 10;
+
+        subject.setCustomValidity(subjectValid ? '' : 'Judul aspirasi minimal 5 karakter.');
+        message.setCustomValidity(messageValid ? '' : 'Pesan aspirasi minimal 10 karakter.');
+
+        if (!aspirationForm.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+            aspirationForm.classList.add('was-validated');
+            return;
+        }
+
         const button = aspirationForm.querySelector('[type="submit"]');
         if (!button) return;
         button.disabled = true;

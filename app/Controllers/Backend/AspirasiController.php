@@ -46,18 +46,21 @@ class AspirasiController extends BaseController
 
         $rules = [
             'name'     => 'permit_empty|max_length[150]',
-            'nim'      => 'permit_empty|max_length[30]',
+            'nim'      => 'permit_empty|max_length[30]|regex_match[/^[0-9]+$/]',
             'email'    => 'permit_empty|valid_email|max_length[150]',
-            'phone'    => 'permit_empty|max_length[30]',
+            'phone'    => 'permit_empty|max_length[30]|regex_match[/^[0-9+\-\s()]+$/]',
             'category' => 'required|in_list[' . implode(',', array_keys(self::CATEGORIES)) . ']',
-            'subject'  => 'required|max_length[150]',
-            'message'  => 'required|max_length[5000]',
+            'subject'  => 'required|min_length[5]|max_length[150]',
+            'message'  => 'required|min_length[10]|max_length[5000]',
         ];
         $messages = [
+            'name'     => ['max_length' => 'Nama maksimal 150 karakter.'],
+            'nim'      => ['max_length' => 'NIM maksimal 30 karakter.', 'regex_match' => 'NIM hanya boleh berisi angka.'],
+            'email'    => ['valid_email' => 'Format email tidak valid.', 'max_length' => 'Email maksimal 150 karakter.'],
+            'phone'    => ['max_length' => 'Nomor telepon maksimal 30 karakter.', 'regex_match' => 'Nomor telepon hanya boleh berisi angka, spasi, tanda +, -, atau ().'],
             'category' => ['required' => 'Kategori aspirasi wajib dipilih.', 'in_list' => 'Kategori aspirasi tidak valid.'],
-            'subject'  => ['required' => 'Judul aspirasi wajib diisi.', 'max_length' => 'Judul aspirasi maksimal 150 karakter.'],
-            'message'  => ['required' => 'Pesan aspirasi wajib diisi.', 'max_length' => 'Pesan aspirasi maksimal 5000 karakter.'],
-            'email'    => ['valid_email' => 'Format email tidak valid.'],
+            'subject'  => ['required' => 'Judul aspirasi wajib diisi.', 'min_length' => 'Judul aspirasi minimal 5 karakter.', 'max_length' => 'Judul aspirasi maksimal 150 karakter.'],
+            'message'  => ['required' => 'Pesan aspirasi wajib diisi.', 'min_length' => 'Pesan aspirasi minimal 10 karakter.', 'max_length' => 'Pesan aspirasi maksimal 5000 karakter.'],
         ];
 
         if (! $this->validate($rules, $messages)) {
@@ -65,14 +68,26 @@ class AspirasiController extends BaseController
         }
 
         $isAnonymous = (string) $this->request->getPost('is_anonymous') === '1';
+        $subject = trim((string) $this->request->getPost('subject'));
+        $messageText = trim((string) $this->request->getPost('message'));
+
+        if ($subject === '' || mb_strlen($subject) < 5) {
+            return redirect()->back()->withInput()
+                ->with('aspiration_errors', ['subject' => 'Judul aspirasi minimal 5 karakter.']);
+        }
+        if ($messageText === '' || mb_strlen($messageText) < 10) {
+            return redirect()->back()->withInput()
+                ->with('aspiration_errors', ['message' => 'Pesan aspirasi minimal 10 karakter.']);
+        }
+
         $inserted    = $this->model()->insert([
             'name'         => $isAnonymous ? null : trim((string) $this->request->getPost('name')),
-            'nim'          => trim((string) $this->request->getPost('nim')),
-            'email'        => trim((string) $this->request->getPost('email')),
-            'phone'        => trim((string) $this->request->getPost('phone')),
+            'nim'          => $isAnonymous ? null : trim((string) $this->request->getPost('nim')),
+            'email'        => $isAnonymous ? null : trim((string) $this->request->getPost('email')),
+            'phone'        => $isAnonymous ? null : trim((string) $this->request->getPost('phone')),
             'category'     => (string) $this->request->getPost('category'),
-            'subject'      => trim((string) $this->request->getPost('subject')),
-            'message'      => trim((string) $this->request->getPost('message')),
+            'subject'      => $subject,
+            'message'      => $messageText,
             'is_anonymous' => $isAnonymous ? 1 : 0,
             'status'       => 'pending',
             'is_published' => 0,

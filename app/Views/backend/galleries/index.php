@@ -1,10 +1,12 @@
 <?= $this->extend('backend/layouts/main') ?>
 
 <?= $this->section('actions') ?>
-    <a href="<?= site_url('admin/galeri/tambah') ?>" class="btn btn-primary">
-        <i class="ki-duotone ki-plus fs-4 me-1"><span class="path1"></span><span class="path2"></span></i>
-        Tambah Galeri
-    </a>
+    <?php if (has_permission('galeri.manage')): ?>
+        <a href="<?= site_url('admin/galeri/tambah') ?>" class="btn btn-primary">
+            <i class="ki-duotone ki-plus fs-4 me-1"><span class="path1"></span><span class="path2"></span></i>
+            Tambah Galeri
+        </a>
+    <?php endif; ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -30,15 +32,17 @@
                         <p class="text-muted fs-8 mb-4"><?= esc(mb_strimwidth($gallery['description'], 0, 110, '...')) ?></p>
                     <?php endif; ?>
                     <div class="d-flex flex-wrap gap-2">
-                        <a href="<?= site_url('admin/galeri/' . $gallery['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
-                        <form method="post" action="<?= site_url('admin/galeri/' . $gallery['id'] . '/toggle') ?>">
-                            <?= csrf_field() ?>
-                            <button type="submit" class="btn btn-sm btn-light-warning"><?= (int) $gallery['is_active'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?></button>
-                        </form>
-                        <form method="post" action="<?= site_url('admin/galeri/' . $gallery['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus galeri?" data-confirm-text="Foto akan dihapus dari galeri." data-confirm-button="Ya, hapus">
-                            <?= csrf_field() ?>
-                            <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
-                        </form>
+                        <?php if (has_permission('galeri.manage')): ?>
+                            <a href="<?= site_url('admin/galeri/' . $gallery['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                            <form method="post" action="<?= site_url('admin/galeri/' . $gallery['id'] . '/toggle') ?>">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="btn btn-sm btn-light-warning"><?= (int) $gallery['is_active'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?></button>
+                            </form>
+                            <form method="post" action="<?= site_url('admin/galeri/' . $gallery['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus galeri?" data-confirm-text="Foto akan dihapus dari galeri." data-confirm-button="Ya, hapus">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                            </form>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

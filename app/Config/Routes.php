@@ -34,7 +34,7 @@ $routes->post('aspirasi', 'Backend\AspirasiController::store', ['filter' => 'hon
 
 // Panel admin
 $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Backend'], static function ($routes) {
-    $routes->get('/', 'DashboardController::index');
+    $routes->get('/', 'DashboardController::index', ['filter' => 'permission:dashboard.view']);
     $routes->get('profil', 'ProfileController::index');
     $routes->post('profil', 'ProfileController::update');
     $routes->get('profil/password', 'ProfileController::changePassword');
@@ -51,81 +51,86 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->post('(:num)/reset-password', 'UserController::resetPassword/$1');
     });
 
-    $routes->group('aspirasi', ['filter' => 'role:super-admin,pengurus-inti'], static function ($routes) {
+    $routes->group('peran', ['filter' => 'role:super-admin'], static function ($routes) {
+        $routes->get('/', 'RolePermissionController::index');
+        $routes->post('/', 'RolePermissionController::update');
+    });
+
+    $routes->group('aspirasi', ['filter' => 'permission:aspirasi.view'], static function ($routes) {
         $routes->get('/', 'AspirasiController::index');
-        $routes->get('ekspor', 'AspirasiController::export');
         $routes->get('(:num)', 'AspirasiController::show/$1');
-        $routes->post('(:num)/status', 'AspirasiController::updateStatus/$1');
-        $routes->post('(:num)/publish', 'AspirasiController::togglePublish/$1');
-        $routes->post('(:num)/delete', 'AspirasiController::delete/$1');
+        $routes->get('ekspor', 'AspirasiController::export');
+        $routes->post('(:num)/status', 'AspirasiController::updateStatus/$1', ['filter' => 'permission:aspirasi.manage']);
+        $routes->post('(:num)/publish', 'AspirasiController::togglePublish/$1', ['filter' => 'permission:aspirasi.manage']);
+        $routes->post('(:num)/delete', 'AspirasiController::delete/$1', ['filter' => 'permission:aspirasi.manage']);
     });
 
-    $routes->group('berita', ['filter' => 'role:super-admin,kominfo'], static function ($routes) {
+    $routes->group('berita', ['filter' => 'permission:berita.view'], static function ($routes) {
         $routes->get('/', 'NewsController::index');
-        $routes->get('tambah', 'NewsController::create');
-        $routes->post('tambah', 'NewsController::store');
-        $routes->get('(:num)/edit', 'NewsController::edit/$1');
-        $routes->post('(:num)/edit', 'NewsController::update/$1');
-        $routes->post('(:num)/hapus', 'NewsController::delete/$1');
+        $routes->get('tambah', 'NewsController::create', ['filter' => 'permission:berita.manage']);
+        $routes->post('tambah', 'NewsController::store', ['filter' => 'permission:berita.manage']);
+        $routes->get('(:num)/edit', 'NewsController::edit/$1', ['filter' => 'permission:berita.manage']);
+        $routes->post('(:num)/edit', 'NewsController::update/$1', ['filter' => 'permission:berita.manage']);
+        $routes->post('(:num)/hapus', 'NewsController::delete/$1', ['filter' => 'permission:berita.manage']);
     });
 
-    $routes->group('galeri', ['filter' => 'role:super-admin,kominfo'], static function ($routes) {
+    $routes->group('galeri', ['filter' => 'permission:galeri.view'], static function ($routes) {
         $routes->get('/', 'GalleryController::index');
-        $routes->get('tambah', 'GalleryController::create');
-        $routes->post('tambah', 'GalleryController::store');
-        $routes->get('(:num)/edit', 'GalleryController::edit/$1');
-        $routes->post('(:num)/edit', 'GalleryController::update/$1');
-        $routes->post('(:num)/toggle', 'GalleryController::toggleActive/$1');
-        $routes->post('(:num)/hapus', 'GalleryController::delete/$1');
+        $routes->get('tambah', 'GalleryController::create', ['filter' => 'permission:galeri.manage']);
+        $routes->post('tambah', 'GalleryController::store', ['filter' => 'permission:galeri.manage']);
+        $routes->get('(:num)/edit', 'GalleryController::edit/$1', ['filter' => 'permission:galeri.manage']);
+        $routes->post('(:num)/edit', 'GalleryController::update/$1', ['filter' => 'permission:galeri.manage']);
+        $routes->post('(:num)/toggle', 'GalleryController::toggleActive/$1', ['filter' => 'permission:galeri.manage']);
+        $routes->post('(:num)/hapus', 'GalleryController::delete/$1', ['filter' => 'permission:galeri.manage']);
     });
 
-    $routes->group('divisi', ['filter' => 'role:super-admin,kominfo,pengurus-inti'], static function ($routes) {
+    $routes->group('divisi', ['filter' => 'permission:struktur.view'], static function ($routes) {
         $routes->get('/', 'DivisionController::index');
-        $routes->get('tambah', 'DivisionController::create');
-        $routes->post('tambah', 'DivisionController::store');
-        $routes->get('(:num)/edit', 'DivisionController::edit/$1');
-        $routes->post('(:num)/edit', 'DivisionController::update/$1');
-        $routes->post('(:num)/hapus', 'DivisionController::delete/$1');
+        $routes->get('tambah', 'DivisionController::create', ['filter' => 'permission:struktur.manage']);
+        $routes->post('tambah', 'DivisionController::store', ['filter' => 'permission:struktur.manage']);
+        $routes->get('(:num)/edit', 'DivisionController::edit/$1', ['filter' => 'permission:struktur.manage']);
+        $routes->post('(:num)/edit', 'DivisionController::update/$1', ['filter' => 'permission:struktur.manage']);
+        $routes->post('(:num)/hapus', 'DivisionController::delete/$1', ['filter' => 'permission:struktur.manage']);
 
         $routes->get('anggota', 'MemberController::index');
-        $routes->get('anggota/tambah', 'MemberController::create');
-        $routes->post('anggota/tambah', 'MemberController::store');
-        $routes->get('anggota/(:num)/edit', 'MemberController::edit/$1');
-        $routes->post('anggota/(:num)/edit', 'MemberController::update/$1');
-        $routes->post('anggota/(:num)/toggle', 'MemberController::toggleActive/$1');
-        $routes->post('anggota/(:num)/hapus', 'MemberController::delete/$1');
+        $routes->get('anggota/tambah', 'MemberController::create', ['filter' => 'permission:struktur.manage']);
+        $routes->post('anggota/tambah', 'MemberController::store', ['filter' => 'permission:struktur.manage']);
+        $routes->get('anggota/(:num)/edit', 'MemberController::edit/$1', ['filter' => 'permission:struktur.manage']);
+        $routes->post('anggota/(:num)/edit', 'MemberController::update/$1', ['filter' => 'permission:struktur.manage']);
+        $routes->post('anggota/(:num)/toggle', 'MemberController::toggleActive/$1', ['filter' => 'permission:struktur.manage']);
+        $routes->post('anggota/(:num)/hapus', 'MemberController::delete/$1', ['filter' => 'permission:struktur.manage']);
     });
 
-    $routes->group('proker', ['filter' => 'role:super-admin,pengurus-inti'], static function ($routes) {
+    $routes->group('proker', ['filter' => 'permission:proker.view'], static function ($routes) {
         $routes->get('/', 'WorkProgramController::index');
-        $routes->get('tambah', 'WorkProgramController::create');
-        $routes->post('tambah', 'WorkProgramController::store');
-        $routes->get('(:num)/edit', 'WorkProgramController::edit/$1');
-        $routes->post('(:num)/edit', 'WorkProgramController::update/$1');
-        $routes->post('(:num)/hapus', 'WorkProgramController::delete/$1');
+        $routes->get('tambah', 'WorkProgramController::create', ['filter' => 'permission:proker.manage']);
+        $routes->post('tambah', 'WorkProgramController::store', ['filter' => 'permission:proker.manage']);
+        $routes->get('(:num)/edit', 'WorkProgramController::edit/$1', ['filter' => 'permission:proker.manage']);
+        $routes->post('(:num)/edit', 'WorkProgramController::update/$1', ['filter' => 'permission:proker.manage']);
+        $routes->post('(:num)/hapus', 'WorkProgramController::delete/$1', ['filter' => 'permission:proker.manage']);
     });
 
-    $routes->get('event', 'EventController::index', ['filter' => 'role:super-admin,panitia,pengurus-inti']);
-    $routes->get('event/tambah', 'EventController::create', ['filter' => 'role:super-admin,panitia']);
-    $routes->post('event/tambah', 'EventController::store', ['filter' => 'role:super-admin,panitia']);
-    $routes->get('event/(:num)/edit', 'EventController::edit/$1', ['filter' => 'role:super-admin,panitia']);
-    $routes->post('event/(:num)/edit', 'EventController::update/$1', ['filter' => 'role:super-admin,panitia']);
-    $routes->post('event/(:num)/hapus', 'EventController::delete/$1', ['filter' => 'role:super-admin,panitia']);
+    $routes->get('event', 'EventController::index', ['filter' => 'permission:event.view']);
+    $routes->get('event/tambah', 'EventController::create', ['filter' => 'permission:event.manage']);
+    $routes->post('event/tambah', 'EventController::store', ['filter' => 'permission:event.manage']);
+    $routes->get('event/(:num)/edit', 'EventController::edit/$1', ['filter' => 'permission:event.manage']);
+    $routes->post('event/(:num)/edit', 'EventController::update/$1', ['filter' => 'permission:event.manage']);
+    $routes->post('event/(:num)/hapus', 'EventController::delete/$1', ['filter' => 'permission:event.manage']);
 
-    $routes->get('event/(:num)/peserta', 'EventController::participants/$1', ['filter' => 'role:super-admin,panitia,pengurus-inti']);
-    $routes->get('event/(:num)/peserta/ekspor', 'EventController::exportParticipants/$1', ['filter' => 'role:super-admin,panitia,pengurus-inti']);
-    $routes->post('event/(:num)/peserta/(:num)/hapus', 'EventController::deleteParticipant/$1/$2', ['filter' => 'role:super-admin,panitia']);
+    $routes->get('event/(:num)/peserta', 'EventController::participants/$1', ['filter' => 'permission:event.view']);
+    $routes->get('event/(:num)/peserta/ekspor', 'EventController::exportParticipants/$1', ['filter' => 'permission:event.view']);
+    $routes->post('event/(:num)/peserta/(:num)/hapus', 'EventController::deleteParticipant/$1/$2', ['filter' => 'permission:event.manage']);
 
-    $routes->group('rekrutmen', ['filter' => 'role:super-admin,pengurus-inti'], static function ($routes) {
+    $routes->group('rekrutmen', ['filter' => 'permission:rekrutmen.view'], static function ($routes) {
         $routes->get('/', 'RecruitmentController::index');
-        $routes->get('tambah', 'RecruitmentController::create');
-        $routes->post('tambah', 'RecruitmentController::store');
-        $routes->get('(:num)/edit', 'RecruitmentController::edit/$1');
-        $routes->post('(:num)/edit', 'RecruitmentController::update/$1');
-        $routes->post('(:num)/hapus', 'RecruitmentController::delete/$1');
+        $routes->get('tambah', 'RecruitmentController::create', ['filter' => 'permission:rekrutmen.manage']);
+        $routes->post('tambah', 'RecruitmentController::store', ['filter' => 'permission:rekrutmen.manage']);
+        $routes->get('(:num)/edit', 'RecruitmentController::edit/$1', ['filter' => 'permission:rekrutmen.manage']);
+        $routes->post('(:num)/edit', 'RecruitmentController::update/$1', ['filter' => 'permission:rekrutmen.manage']);
+        $routes->post('(:num)/hapus', 'RecruitmentController::delete/$1', ['filter' => 'permission:rekrutmen.manage']);
         $routes->get('(:num)/pendaftar', 'RecruitmentController::applications/$1');
         $routes->get('(:num)/pendaftar/ekspor', 'RecruitmentController::exportApplications/$1');
         $routes->get('(:num)/pendaftar/(:num)', 'RecruitmentController::application/$1/$2');
-        $routes->post('(:num)/pendaftar/(:num)/status', 'RecruitmentController::updateApplicationStatus/$1/$2');
+        $routes->post('(:num)/pendaftar/(:num)/status', 'RecruitmentController::updateApplicationStatus/$1/$2', ['filter' => 'permission:rekrutmen.manage']);
     });
 });

@@ -1,10 +1,12 @@
 <?= $this->extend('backend/layouts/main') ?>
 
 <?= $this->section('actions') ?>
-    <a href="<?= site_url('admin/proker/tambah') ?>" class="btn btn-primary">
-        <i class="ki-duotone ki-plus fs-4 me-1"><span class="path1"></span><span class="path2"></span></i>
-        Tambah Program Kerja
-    </a>
+    <?php if (has_permission('proker.manage')): ?>
+        <a href="<?= site_url('admin/proker/tambah') ?>" class="btn btn-primary">
+            <i class="ki-duotone ki-plus fs-4 me-1"><span class="path1"></span><span class="path2"></span></i>
+            Tambah Program Kerja
+        </a>
+    <?php endif; ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -60,11 +62,13 @@
                             </td>
                             <td class="text-end">
                                 <div class="d-flex justify-content-end gap-2">
-                                    <a href="<?= site_url('admin/proker/' . $program['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
-                                    <form method="post" action="<?= site_url('admin/proker/' . $program['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus program kerja?" data-confirm-text="Program kerja akan dihapus permanen." data-confirm-button="Ya, hapus">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
-                                    </form>
+                                    <?php if (has_permission('proker.manage')): ?>
+                                        <a href="<?= site_url('admin/proker/' . $program['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                                        <form method="post" action="<?= site_url('admin/proker/' . $program['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus program kerja?" data-confirm-text="Program kerja akan dihapus permanen." data-confirm-button="Ya, hapus">
+                                            <?= csrf_field() ?>
+                                            <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                        </form>
+                                    <?php endif; ?>
                                 </div>
                             </td>
                         </tr>

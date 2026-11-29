@@ -32,6 +32,7 @@
         </div>
     </div>
     <div class="col-lg-4">
+        <?php if (has_permission('aspirasi.manage')): ?>
         <div class="card card-flush mb-6">
             <div class="card-body">
                 <h3 class="fs-5 fw-bold mb-5">Kelola Status</h3>
@@ -47,7 +48,9 @@
                 </form>
             </div>
         </div>
+        <?php endif; ?>
 
+        <?php if (has_permission('aspirasi.manage')): ?>
         <div class="card card-flush mb-6">
             <div class="card-body">
                 <h3 class="fs-5 fw-bold mb-3">Tampilan Landing Page</h3>
@@ -73,11 +76,14 @@
                 <?php endif; ?>
             </div>
         </div>
+        <?php endif; ?>
 
+        <?php if (has_permission('aspirasi.manage')): ?>
         <form class="js-confirm-submit" data-confirm-title="Hapus aspirasi?" data-confirm-text="Data aspirasi akan dihapus (soft delete)." data-confirm-button="Ya, hapus" method="post" action="<?= site_url('admin/aspirasi/' . $aspiration['id'] . '/delete') ?>">
             <?= csrf_field() ?>
             <button type="submit" class="btn btn-light-danger w-100">Hapus Aspirasi</button>
         </form>
+        <?php endif; ?>
     </div>
 </div>
 

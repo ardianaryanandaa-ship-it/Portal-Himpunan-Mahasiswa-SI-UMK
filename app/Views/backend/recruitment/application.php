@@ -58,11 +58,13 @@
         </div>
     </div>
 
+    <?php if (has_permission('rekrutmen.manage')): ?>
     <div class="col-lg-4">
         <div class="card card-flush">
             <div class="card-header pt-6">
                 <h3 class="card-title fw-bold">Ubah Status</h3>
             </div>
+            <?php endif; ?>
             <div class="card-body">
                 <form method="post" action="<?= site_url('admin/rekrutmen/' . $period['id'] . '/pendaftar/' . $application['id'] . '/status') ?>">
                     <?= csrf_field() ?>

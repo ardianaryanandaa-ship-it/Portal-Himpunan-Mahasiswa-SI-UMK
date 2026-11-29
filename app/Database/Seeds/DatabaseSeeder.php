@@ -20,17 +20,18 @@ class DatabaseSeeder extends Seeder
         $now = date('Y-m-d H:i:s');
 
         $roleIds = $this->seedRoles($now);
+        $this->seedDefaultRolePermissions($roleIds, $now);
         $userIds = $this->seedUsers($roleIds, $now);
 
         $divisionIds = $this->seedDivisions($now);
         $this->seedMembers($divisionIds, $now);
 
         $this->seedNews($userIds['superadmin'], $now);
-        $this->seedGalleries($userIds['kominfo'], $now);
+        $this->seedGalleries($userIds['admin'], $now);
         $this->seedWorkPrograms($divisionIds, $now);
-        $this->seedEvents($userIds['panitia'], $now);
+        $this->seedEvents($userIds['admin'], $now);
 
-        $periodIds = $this->seedRecruitment($userIds['pengurusinti'], $now);
+        $periodIds = $this->seedRecruitment($userIds['admin'], $now);
         $this->seedApplications($periodIds, $now);
 
         $this->seedAspirations($now);
@@ -43,9 +44,8 @@ class DatabaseSeeder extends Seeder
     {
         $roles = [
             'super-admin'   => ['Super Admin', 'Akses penuh ke seluruh sistem'],
-            'pengurus-inti' => ['Pengurus Inti', 'Ketua, Wakil, Sekretaris, dan Bendahara'],
-            'kominfo'       => ['Kominfo', 'Pengelola konten website, berita, dan galeri'],
-            'panitia'       => ['Panitia Kegiatan', 'Pengelola event dan peserta kegiatan'],
+            'admin'         => ['Admin', 'Mengelola seluruh fitur kecuali pengguna'],
+            'user'          => ['User', 'Dapat login tanpa akses fitur backend'],
         ];
 
         $ids = [];
@@ -71,9 +71,8 @@ class DatabaseSeeder extends Seeder
     {
         $users = [
             'superadmin'   => ['superadmin', 'superadmin@himasi.test', 'Super Admin HIMA SI', 'super-admin'],
-            'pengurusinti' => ['pengurusinti', 'pengurus@himasi.test', 'Ketua HIMA SI', 'pengurus-inti'],
-            'kominfo'      => ['kominfo', 'kominfo@himasi.test', 'Koordinator Kominfo', 'kominfo'],
-            'panitia'      => ['panitia', 'panitia@himasi.test', 'Koordinator Panitia', 'panitia'],
+            'admin'        => ['admin', 'admin@himasi.test', 'Admin HIMA SI', 'admin'],
+            'user'         => ['user', 'user@himasi.test', 'User HIMA SI', 'user'],
         ];
 
         $ids = [];
@@ -108,6 +107,44 @@ class DatabaseSeeder extends Seeder
         }
 
         return $ids;
+    }
+
+    /**
+     * @param array<string, int> $roleIds
+     */
+    private function seedDefaultRolePermissions(array $roleIds, string $now): void
+    {
+        if (! $this->db->tableExists('role_permissions')) {
+            return;
+        }
+
+        $adminRoleId = $roleIds['admin'];
+        $existing = $this->db->table('role_permissions')
+            ->where('role_id', $adminRoleId)
+            ->countAllResults();
+        if ($existing > 0) {
+            return;
+        }
+
+        $permissions = [
+            'dashboard.view',
+            'aspirasi.view', 'aspirasi.manage',
+            'berita.view', 'berita.manage',
+            'galeri.view', 'galeri.manage',
+            'struktur.view', 'struktur.manage',
+            'proker.view', 'proker.manage',
+            'event.view', 'event.manage',
+            'rekrutmen.view', 'rekrutmen.manage',
+        ];
+
+        foreach ($permissions as $permission) {
+            $this->db->table('role_permissions')->insert([
+                'role_id'    => $adminRoleId,
+                'permission' => $permission,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+        }
     }
 
     /**

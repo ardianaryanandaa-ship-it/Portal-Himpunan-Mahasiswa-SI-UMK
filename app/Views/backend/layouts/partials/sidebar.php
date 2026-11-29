@@ -18,51 +18,61 @@ $isActive     = static fn (string $prefix): bool => $currentUri === $prefix || s
     </div>
 
     <nav class="admin-menu" aria-label="Menu admin">
-        <div class="admin-menu-label">Utama</div>
-        <a class="admin-link <?= $currentUri === 'admin' ? 'active' : '' ?>" href="<?= site_url('admin') ?>">
-            <i class="ki-duotone ki-element-11"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i>
-            Dashboard
-        </a>
+        <?php if (has_permission('dashboard.view')): ?>
+            <div class="admin-menu-label">Utama</div>
+            <a class="admin-link <?= $currentUri === 'admin' ? 'active' : '' ?>" href="<?= site_url('admin') ?>">
+                <i class="ki-duotone ki-element-11"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i>
+                Dashboard
+            </a>
+        <?php endif; ?>
 
-        <?php if (has_role('super-admin', 'pengurus-inti')): ?>
+        <?php if (has_permission('aspirasi.view') || has_permission('rekrutmen.view')): ?>
             <div class="admin-menu-label">Layanan</div>
+        <?php endif; ?>
+        <?php if (has_permission('aspirasi.view')): ?>
             <a class="admin-link <?= $isActive('admin/aspirasi') ? 'active' : '' ?>" href="<?= site_url('admin/aspirasi') ?>">
                 <i class="ki-duotone ki-messages"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i>
                 Aspirasi
             </a>
+        <?php endif; ?>
+        <?php if (has_permission('rekrutmen.view')): ?>
             <a class="admin-link <?= $isActive('admin/rekrutmen') ? 'active' : '' ?>" href="<?= site_url('admin/rekrutmen') ?>">
                 <i class="ki-duotone ki-people"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i>
                 Rekrutmen
             </a>
         <?php endif; ?>
 
-        <?php if (has_role('super-admin', 'kominfo')): ?>
+        <?php if (has_permission('berita.view') || has_permission('galeri.view')): ?>
             <div class="admin-menu-label">Konten</div>
+        <?php endif; ?>
+        <?php if (has_permission('berita.view')): ?>
             <a class="admin-link <?= $isActive('admin/berita') ? 'active' : '' ?>" href="<?= site_url('admin/berita') ?>">
                 <i class="ki-duotone ki-notepad-edit"><span class="path1"></span><span class="path2"></span></i>
                 Berita
             </a>
+        <?php endif; ?>
+        <?php if (has_permission('galeri.view')): ?>
             <a class="admin-link <?= $isActive('admin/galeri') ? 'active' : '' ?>" href="<?= site_url('admin/galeri') ?>">
                 <i class="ki-duotone ki-picture"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i>
                 Galeri
             </a>
         <?php endif; ?>
 
-        <?php if (has_role('super-admin', 'kominfo', 'pengurus-inti')): ?>
+        <?php if (has_permission('struktur.view')): ?>
             <a class="admin-link <?= $isActive('admin/divisi') ? 'active' : '' ?>" href="<?= site_url('admin/divisi') ?>">
                 <i class="ki-duotone ki-hierarchy-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
                 Struktur Organisasi
             </a>
         <?php endif; ?>
 
-        <?php if (has_role('super-admin', 'pengurus-inti')): ?>
+        <?php if (has_permission('proker.view')): ?>
             <a class="admin-link <?= $isActive('admin/proker') ? 'active' : '' ?>" href="<?= site_url('admin/proker') ?>">
                 <i class="ki-duotone ki-calendar-tick"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span><span class="path6"></span></i>
                 Program Kerja
             </a>
         <?php endif; ?>
 
-        <?php if (has_role('super-admin', 'panitia', 'pengurus-inti')): ?>
+        <?php if (has_permission('event.view')): ?>
             <div class="admin-menu-label">Kegiatan</div>
             <a class="admin-link <?= $isActive('admin/event') ? 'active' : '' ?>" href="<?= site_url('admin/event') ?>">
                 <i class="ki-duotone ki-calendar"><span class="path1"></span><span class="path2"></span></i>
@@ -75,6 +85,10 @@ $isActive     = static fn (string $prefix): bool => $currentUri === $prefix || s
             <a class="admin-link <?= $isActive('admin/pengguna') ? 'active' : '' ?>" href="<?= site_url('admin/pengguna') ?>">
                 <i class="ki-duotone ki-profile-user"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i>
                 Kelola Pengguna
+            </a>
+            <a class="admin-link <?= $isActive('admin/peran') ? 'active' : '' ?>" href="<?= site_url('admin/peran') ?>">
+                <i class="ki-duotone ki-security-user"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+                Role &amp; Permission
             </a>
         <?php endif; ?>
 

@@ -9,7 +9,7 @@ use CodeIgniter\HTTP\ResponseInterface;
 class RoleFilter implements FilterInterface
 {
     /**
-     * Contoh pemakaian pada route: role:super-admin,kominfo
+     * Contoh: role:super-admin,admin
      */
     public function before(RequestInterface $request, $arguments = null)
     {

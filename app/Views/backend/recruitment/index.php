@@ -1,7 +1,9 @@
 <?= $this->extend('backend/layouts/main') ?>
 
 <?= $this->section('actions') ?>
-    <a href="<?= site_url('admin/rekrutmen/tambah') ?>" class="btn btn-primary">Tambah Periode</a>
+    <?php if (has_permission('rekrutmen.manage')): ?>
+        <a href="<?= site_url('admin/rekrutmen/tambah') ?>" class="btn btn-primary">Tambah Periode</a>
+    <?php endif; ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -52,11 +54,13 @@
                                         <a href="<?= site_url('rekrutmen/' . $period['slug']) ?>" target="_blank" class="btn btn-sm btn-light">Lihat</a>
                                     <?php endif; ?>
                                     <a href="<?= site_url('admin/rekrutmen/' . $period['id'] . '/pendaftar') ?>" class="btn btn-sm btn-light-info">Pendaftar</a>
-                                    <a href="<?= site_url('admin/rekrutmen/' . $period['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
-                                    <form method="post" action="<?= site_url('admin/rekrutmen/' . $period['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus periode?" data-confirm-text="Periode rekrutmen akan dihapus (soft delete)." data-confirm-button="Ya, hapus">
-                                        <?= csrf_field() ?>
-                                        <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
-                                    </form>
+                                    <?php if (has_permission('rekrutmen.manage')): ?>
+                                        <a href="<?= site_url('admin/rekrutmen/' . $period['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                                        <form method="post" action="<?= site_url('admin/rekrutmen/' . $period['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus periode?" data-confirm-text="Periode rekrutmen akan dihapus (soft delete)." data-confirm-button="Ya, hapus">
+                                            <?= csrf_field() ?>
+                                            <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                        </form>
+                                    <?php endif; ?>
                                 </div>
                             </td>
                         </tr>

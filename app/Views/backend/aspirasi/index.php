@@ -2,10 +2,12 @@
 
 <?= $this->section('actions') ?>
     <?php $exportQuery = http_build_query(array_filter(['q' => $keyword, 'status' => $filterStatus, 'category' => $filterCategory])); ?>
-    <a href="<?= site_url('admin/aspirasi/ekspor') . ($exportQuery ? '?' . $exportQuery : '') ?>" class="btn btn-light-success">
-        <i class="ki-duotone ki-file-down fs-4 me-1"><span class="path1"></span><span class="path2"></span></i>
-        Ekspor CSV
-    </a>
+    <?php if (has_permission('aspirasi.view')): ?>
+        <a href="<?= site_url('admin/aspirasi/ekspor') . ($exportQuery ? '?' . $exportQuery : '') ?>" class="btn btn-light-success">
+            <i class="ki-duotone ki-file-down fs-4 me-1"><span class="path1"></span><span class="path2"></span></i>
+            Ekspor CSV
+        </a>
+    <?php endif; ?>
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>

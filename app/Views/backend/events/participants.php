@@ -60,7 +60,7 @@
                             <td class="fs-8"><?= esc($participant['study_program'] ?: '-') ?></td>
                             <td class="text-muted fs-8"><?= esc(date('d/m/Y H:i', strtotime($participant['created_at']))) ?></td>
                             <td class="text-end">
-                                <?php if (has_role('super-admin', 'panitia')): ?>
+                                <?php if (has_permission('event.manage')): ?>
                                     <form method="post" action="<?= site_url('admin/event/' . $event['id'] . '/peserta/' . $participant['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus peserta?" data-confirm-text="Data peserta akan dihapus permanen." data-confirm-button="Ya, hapus">
                                         <?= csrf_field() ?>
                                         <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>

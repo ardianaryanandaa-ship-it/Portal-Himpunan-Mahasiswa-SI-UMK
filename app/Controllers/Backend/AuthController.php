@@ -72,6 +72,7 @@ class AuthController extends BaseController
         session()->regenerate(true);
         session()->set([
             'user_id'   => $user['id'],
+            'role_id'   => $user['role_id'],
             'user_name' => $user['full_name'],
             'username'  => $user['username'],
             'role_slug' => $user['role_slug'],
@@ -80,7 +81,8 @@ class AuthController extends BaseController
 
         $userModel->update($user['id'], ['last_login_at' => date('Y-m-d H:i:s')]);
 
-        return redirect()->to(site_url('admin'))->with('message', 'Selamat datang, ' . $user['full_name'] . '.');
+        $destination = $user['role_slug'] === 'user' ? 'admin/profil' : 'admin';
+        return redirect()->to(site_url($destination))->with('message', 'Selamat datang, ' . $user['full_name'] . '.');
     }
 
     public function logout()

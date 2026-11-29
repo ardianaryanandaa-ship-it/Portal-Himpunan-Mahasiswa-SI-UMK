@@ -9,7 +9,8 @@ $cards = [
         'hint'  => 'Total ' . $stats['aspirations_all'] . ' aspirasi masuk',
         'icon'  => 'ki-messages',
         'color' => 'warning',
-        'link'  => has_role('super-admin', 'pengurus-inti') ? site_url('admin/aspirasi?status=pending') : null,
+        'permission' => 'aspirasi.view',
+        'link'  => has_permission('aspirasi.view') ? site_url('admin/aspirasi?status=pending') : null,
     ],
     [
         'label' => 'Berita Terbit',
@@ -17,7 +18,8 @@ $cards = [
         'hint'  => 'Konten berita publik',
         'icon'  => 'ki-notepad-edit',
         'color' => 'primary',
-        'link'  => has_role('super-admin', 'kominfo') ? site_url('admin/berita') : null,
+        'permission' => 'berita.view',
+        'link'  => has_permission('berita.view') ? site_url('admin/berita') : null,
     ],
     [
         'label' => 'Event Mendatang',
@@ -25,7 +27,8 @@ $cards = [
         'hint'  => $stats['registrations'] . ' peserta terdaftar',
         'icon'  => 'ki-calendar',
         'color' => 'success',
-        'link'  => has_role('super-admin', 'panitia', 'pengurus-inti') ? site_url('admin/event') : null,
+        'permission' => 'event.view',
+        'link'  => has_permission('event.view') ? site_url('admin/event') : null,
     ],
     [
         'label' => 'Pendaftar Rekrutmen',
@@ -33,7 +36,8 @@ $cards = [
         'hint'  => 'Menunggu seleksi',
         'icon'  => 'ki-people',
         'color' => 'info',
-        'link'  => has_role('super-admin', 'pengurus-inti') ? site_url('admin/rekrutmen') : null,
+        'permission' => 'rekrutmen.view',
+        'link'  => has_permission('rekrutmen.view') ? site_url('admin/rekrutmen') : null,
     ],
 ];
 ?>
@@ -69,7 +73,7 @@ $cards = [
         <div class="card card-flush h-100">
             <div class="card-header border-0 pt-6">
                 <h2 class="card-title fw-bold">Aspirasi Terbaru</h2>
-                <?php if (has_role('super-admin', 'pengurus-inti')): ?>
+                <?php if (has_permission('aspirasi.view')): ?>
                     <a href="<?= site_url('admin/aspirasi') ?>" class="btn btn-sm btn-light-primary">Lihat Semua</a>
                 <?php endif; ?>
             </div>
@@ -97,7 +101,7 @@ $cards = [
                                 <tr>
                                     <td class="fw-semibold text-gray-800"><?= esc($aspiration['is_anonymous'] ? 'Anonim' : ($aspiration['name'] ?: 'Tanpa Nama')) ?></td>
                                     <td>
-                                        <?php if (has_role('super-admin', 'pengurus-inti')): ?>
+                                        <?php if (has_permission('aspirasi.view')): ?>
                                             <a href="<?= site_url('admin/aspirasi/' . $aspiration['id']) ?>" class="text-gray-900 text-hover-primary fw-semibold"><?= esc($aspiration['subject']) ?></a>
                                         <?php else: ?>
                                             <?= esc($aspiration['subject']) ?>
@@ -121,10 +125,8 @@ $cards = [
         <div class="card card-flush h-100">
             <div class="card-header border-0 pt-6">
                 <h2 class="card-title fw-bold">Agenda Mendatang</h2>
-                <?php if (has_role('super-admin', 'panitia')): ?>
-                    <a href="<?= site_url('admin/event') ?>" class="btn btn-sm btn-light-primary">Kelola</a>
-                <?php elseif (has_role('pengurus-inti')): ?>
-                    <a href="<?= site_url('admin/event') ?>" class="btn btn-sm btn-light-primary">Lihat Peserta</a>
+                <?php if (has_permission('event.view')): ?>
+                    <a href="<?= site_url('admin/event') ?>" class="btn btn-sm btn-light-primary"><?= has_permission('event.manage') ? 'Kelola' : 'Lihat' ?></a>
                 <?php endif; ?>
             </div>
             <div class="card-body pt-2">
@@ -142,10 +144,10 @@ $cards = [
                 <?php endforeach; ?>
                 <?php if ($upcomingEvents === []): ?>
                     <p class="text-muted text-center py-8 mb-0">Belum ada event mendatang.</p>
-                <?php endif; ?>
             </div>
         </div>
     </div>
+    <?php endif; ?>
 </div>
 
 <?= $this->endSection() ?>

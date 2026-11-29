@@ -108,42 +108,50 @@ $fallbackTestimonials = [
                     <?php if ($message = session()->getFlashdata('aspiration_error')): ?>
                         <div class="alert alert-danger"><?= esc($message) ?></div>
                     <?php endif; ?>
+                    <?php $aspirationErrors = session()->getFlashdata('aspiration_errors') ?? []; ?>
                     <form id="form-aspirasi" method="post" action="<?= site_url('aspirasi') ?>">
                         <?= csrf_field() ?>
                         <div class="row g-4">
                             <div class="col-md-6">
                                 <label for="aspiration-name" class="form-label fs-7 fw-bold text-gray-700">Nama (Opsional)</label>
-                                <input id="aspiration-name" name="name" type="text" maxlength="150" class="form-control form-control-solid" value="<?= esc(old('name')) ?>" placeholder="Nama Anda..." />
+                                <input id="aspiration-name" name="name" type="text" maxlength="150" class="form-control form-control-solid <?= isset($aspirationErrors['name']) ? 'is-invalid' : '' ?>" value="<?= esc(old('name')) ?>" placeholder="Nama Anda..." />
+                                <?php if (isset($aspirationErrors['name'])): ?><div class="invalid-feedback"><?= esc($aspirationErrors['name']) ?></div><?php endif; ?>
                             </div>
                             <div class="col-md-6">
                                 <label for="aspiration-nim" class="form-label fs-7 fw-bold text-gray-700">NIM (Opsional)</label>
-                                <input id="aspiration-nim" name="nim" type="text" maxlength="30" class="form-control form-control-solid" value="<?= esc(old('nim')) ?>" placeholder="Nomor induk mahasiswa..." />
+                                <input id="aspiration-nim" name="nim" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="30" class="form-control form-control-solid <?= isset($aspirationErrors['nim']) ? 'is-invalid' : '' ?>" value="<?= esc(old('nim')) ?>" placeholder="Nomor induk mahasiswa..." />
+                                <?php if (isset($aspirationErrors['nim'])): ?><div class="invalid-feedback"><?= esc($aspirationErrors['nim']) ?></div><?php endif; ?>
                             </div>
                             <div class="col-md-6">
                                 <label for="aspiration-email" class="form-label fs-7 fw-bold text-gray-700">Email (Opsional)</label>
-                                <input id="aspiration-email" name="email" type="email" maxlength="150" class="form-control form-control-solid" value="<?= esc(old('email')) ?>" placeholder="nama@email.com" />
+                                <input id="aspiration-email" name="email" type="email" maxlength="150" class="form-control form-control-solid <?= isset($aspirationErrors['email']) ? 'is-invalid' : '' ?>" value="<?= esc(old('email')) ?>" placeholder="nama@email.com" />
+                                <?php if (isset($aspirationErrors['email'])): ?><div class="invalid-feedback"><?= esc($aspirationErrors['email']) ?></div><?php endif; ?>
                             </div>
                             <div class="col-md-6">
                                 <label for="aspiration-phone" class="form-label fs-7 fw-bold text-gray-700">Nomor Telepon (Opsional)</label>
-                                <input id="aspiration-phone" name="phone" type="tel" maxlength="30" class="form-control form-control-solid" value="<?= esc(old('phone')) ?>" placeholder="08..." />
+                                <input id="aspiration-phone" name="phone" type="tel" maxlength="30" class="form-control form-control-solid <?= isset($aspirationErrors['phone']) ? 'is-invalid' : '' ?>" value="<?= esc(old('phone')) ?>" placeholder="08..." />
+                                <?php if (isset($aspirationErrors['phone'])): ?><div class="invalid-feedback"><?= esc($aspirationErrors['phone']) ?></div><?php endif; ?>
                             </div>
                             <div class="col-md-6">
                                 <label for="aspiration-category" class="form-label fs-7 fw-bold text-gray-700">Kategori Aspirasi</label>
-                                <select id="aspiration-category" name="category" class="form-select form-select-solid" required>
+                                <select id="aspiration-category" name="category" class="form-select form-select-solid <?= isset($aspirationErrors['category']) ? 'is-invalid' : '' ?>" required>
                                     <?php $category = old('category', 'kegiatan'); ?>
                                     <option value="kegiatan" <?= $category === 'kegiatan' ? 'selected' : '' ?>>Kegiatan &amp; Acara</option>
                                     <option value="akademik" <?= $category === 'akademik' ? 'selected' : '' ?>>Akademik &amp; Fasilitas</option>
                                     <option value="organisasi" <?= $category === 'organisasi' ? 'selected' : '' ?>>Saran untuk Organisasi</option>
                                     <option value="lainnya" <?= $category === 'lainnya' ? 'selected' : '' ?>>Lainnya</option>
                                 </select>
+                                <?php if (isset($aspirationErrors['category'])): ?><div class="invalid-feedback"><?= esc($aspirationErrors['category']) ?></div><?php endif; ?>
                             </div>
                             <div class="col-md-6">
                                 <label for="aspiration-subject" class="form-label fs-7 fw-bold text-gray-700">Judul Aspirasi</label>
-                                <input id="aspiration-subject" name="subject" type="text" maxlength="150" class="form-control form-control-solid" value="<?= esc(old('subject')) ?>" required placeholder="Ringkasan aspirasi..." />
+                                <input id="aspiration-subject" name="subject" type="text" minlength="5" maxlength="150" class="form-control form-control-solid <?= isset($aspirationErrors['subject']) ? 'is-invalid' : '' ?>" value="<?= esc(old('subject')) ?>" required placeholder="Ringkasan aspirasi..." />
+                                <?php if (isset($aspirationErrors['subject'])): ?><div class="invalid-feedback"><?= esc($aspirationErrors['subject']) ?></div><?php endif; ?>
                             </div>
                             <div class="col-12">
                                 <label for="aspiration-message" class="form-label fs-7 fw-bold text-gray-700">Pesan Aspirasi &amp; Masukan</label>
-                                <textarea id="aspiration-message" name="message" class="form-control form-control-solid" rows="4" maxlength="5000" placeholder="Tuliskan aspirasi atau ide Anda di sini..." required><?= esc(old('message')) ?></textarea>
+                                <textarea id="aspiration-message" name="message" class="form-control form-control-solid <?= isset($aspirationErrors['message']) ? 'is-invalid' : '' ?>" rows="4" minlength="10" maxlength="5000" placeholder="Tuliskan aspirasi atau ide Anda di sini..." required><?= esc(old('message')) ?></textarea>
+                                <?php if (isset($aspirationErrors['message'])): ?><div class="invalid-feedback"><?= esc($aspirationErrors['message']) ?></div><?php endif; ?>
                             </div>
                             <div class="col-12">
                                 <div class="form-check">

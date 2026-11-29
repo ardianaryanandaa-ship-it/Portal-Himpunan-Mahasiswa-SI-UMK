@@ -11,6 +11,7 @@ class AuthFilter implements FilterInterface
 {
     public function before(RequestInterface $request, $arguments = null)
     {
+        helper('auth');
         helper('url');
         $session = session();
         $userId  = $session->get('user_id');
@@ -21,7 +22,7 @@ class AuthFilter implements FilterInterface
 
         // Ambil ulang role dari database agar perubahan hak akses langsung berlaku.
         $user = model(PenggunaModel::class)
-            ->select('users.id, users.username, users.full_name, roles.slug AS role_slug, roles.name AS role_name')
+            ->select('users.id, users.role_id, users.username, users.full_name, roles.slug AS role_slug, roles.name AS role_name')
             ->join('roles', 'roles.id = users.role_id', 'left')
             ->where('users.id', $userId)
             ->where('users.is_active', 1)
@@ -33,12 +34,27 @@ class AuthFilter implements FilterInterface
             return redirect()->to(site_url('login'))->with('error', 'Sesi berakhir. Silakan masuk kembali.');
         }
 
+        $permissions = [];
+        $db = db_connect();
+        if ($db->tableExists('role_permissions')) {
+            $permissions = array_column(
+                $db->table('role_permissions')
+                    ->select('permission')
+                    ->where('role_id', (int) $user['role_id'])
+                    ->get()
+                    ->getResultArray(),
+                'permission'
+            );
+        }
+
         $session->set([
-            'user_id'   => $user['id'],
-            'user_name' => $user['full_name'],
-            'username'  => $user['username'],
-            'role_slug' => $user['role_slug'],
-            'role_name' => $user['role_name'] ?: role_label($user['role_slug']),
+            'user_id'       => $user['id'],
+            'role_id'       => $user['role_id'],
+            'user_name'     => $user['full_name'],
+            'username'      => $user['username'],
+            'role_slug'     => $user['role_slug'],
+            'role_name'     => $user['role_name'] ?: role_label($user['role_slug']),
+            'permissions'   => $permissions,
         ]);
     }
 

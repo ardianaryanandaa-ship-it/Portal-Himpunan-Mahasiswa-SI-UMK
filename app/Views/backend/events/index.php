@@ -1,7 +1,7 @@
 <?= $this->extend('backend/layouts/main') ?>
 
 <?= $this->section('actions') ?>
-    <?php if (has_role('super-admin', 'panitia')): ?>
+    <?php if (has_permission('event.manage')): ?>
         <a href="<?= site_url('admin/event/tambah') ?>" class="btn btn-primary">Tambah Event</a>
     <?php endif; ?>
 <?= $this->endSection() ?>
@@ -79,7 +79,7 @@
                                         <a href="<?= site_url('agenda/' . $event['slug']) ?>" target="_blank" class="btn btn-sm btn-light">Lihat</a>
                                     <?php endif; ?>
                                     <a href="<?= site_url('admin/event/' . $event['id'] . '/peserta') ?>" class="btn btn-sm btn-light-info">Peserta</a>
-                                    <?php if (has_role('super-admin', 'panitia')): ?>
+                                    <?php if (has_permission('event.manage')): ?>
                                         <a href="<?= site_url('admin/event/' . $event['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
                                         <form method="post" action="<?= site_url('admin/event/' . $event['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus event?" data-confirm-text="Event akan dihapus (soft delete) beserta datanya tidak lagi tampil." data-confirm-button="Ya, hapus">
                                             <?= csrf_field() ?>

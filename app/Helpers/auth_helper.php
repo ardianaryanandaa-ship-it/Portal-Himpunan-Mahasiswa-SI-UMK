@@ -39,14 +39,35 @@ if (! function_exists('has_role')) {
     }
 }
 
+if (! function_exists('has_permission')) {
+    function has_permission(string $permission): bool
+    {
+        if (has_role('super-admin')) {
+            return true;
+        }
+
+        $permissions = (array) session('permissions');
+
+        if (in_array($permission, $permissions, true)) {
+            return true;
+        }
+
+        if (str_ends_with($permission, '.view')) {
+            $managePermission = substr($permission, 0, -strlen('.view')) . '.manage';
+            return in_array($managePermission, $permissions, true);
+        }
+
+        return false;
+    }
+}
+
 if (! function_exists('role_label')) {
     function role_label(?string $slug): string
     {
         return [
             'super-admin'   => 'Super Admin',
-            'pengurus-inti' => 'Pengurus Inti',
-            'kominfo'       => 'Kominfo',
-            'panitia'       => 'Panitia',
+            'admin'         => 'Admin',
+            'user'          => 'User',
         ][$slug ?? ''] ?? 'Pengguna';
     }
 }
