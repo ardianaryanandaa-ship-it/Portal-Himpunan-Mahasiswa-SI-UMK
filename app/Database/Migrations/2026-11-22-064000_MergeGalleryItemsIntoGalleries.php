@@ -45,7 +45,14 @@ class MergeGalleryItemsIntoGalleries extends Migration
 
     public function up()
     {
-        if (! $this->db->tableExists('galleries') || ! $this->db->tableExists('gallery_items')) {
+        $hasGalleries = $this->db->tableExists('galleries');
+        $hasGalleryItems = $this->db->tableExists('gallery_items');
+
+        if (! $hasGalleries && ! $hasGalleryItems) {
+            return;
+        }
+
+        if (! $hasGalleries || ! $hasGalleryItems) {
             throw new RuntimeException('Tabel Galeri yang diperlukan tidak ditemukan; pemindahan dibatalkan.');
         }
 
