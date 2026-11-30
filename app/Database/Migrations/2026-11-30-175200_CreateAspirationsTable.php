@@ -8,6 +8,10 @@ class CreateAspirationsTable extends Migration
 {
     public function up()
     {
+        if ($this->db->tableExists('aspirations')) {
+            return;
+        }
+
         $this->forge->addField([
             'id' => [
                 'type'           => 'INT',
@@ -90,7 +94,7 @@ class CreateAspirationsTable extends Migration
         ]);
         $this->forge->addKey('id', true);
         $this->forge->addKey(['status', 'is_published', 'created_at']);
-        $this->forge->createTable('aspirations', true);
+        $this->forge->createTable('aspirations');
     }
 
     public function down()
