@@ -18,7 +18,6 @@
                     <tr class="fw-bold fs-8 text-uppercase text-gray-500">
                         <th>Periode</th>
                         <th>Rentang Pendaftaran</th>
-                        <th>Pendaftar</th>
                         <th>Status</th>
                         <th class="text-end">Aksi</th>
                     </tr>
@@ -28,16 +27,9 @@
                         <tr>
                             <td>
                                 <div class="fw-bold text-gray-900"><?= esc($period['title']) ?></div>
-                                <div class="text-muted fs-8">/rekrutmen/<?= esc($period['slug']) ?></div>
                             </td>
                             <td class="fs-8 text-muted">
                                 <?= esc(date('d/m/Y', strtotime($period['start_date']))) ?> &ndash; <?= esc(date('d/m/Y', strtotime($period['end_date']))) ?>
-                            </td>
-                            <td class="fs-8">
-                                <span class="fw-bold text-gray-900"><?= (int) $period['application_count'] ?></span>
-                                <?php if ($period['quota'] !== null): ?>
-                                    <span class="text-muted">/ <?= (int) $period['quota'] ?></span>
-                                <?php endif; ?>
                             </td>
                             <td>
                                 <?php if ($period['status'] === 'published'): ?>
@@ -50,10 +42,6 @@
                             </td>
                             <td class="text-end">
                                 <div class="d-flex justify-content-end flex-wrap gap-2">
-                                    <?php if ($period['status'] === 'published'): ?>
-                                        <a href="<?= site_url('rekrutmen/' . $period['slug']) ?>" target="_blank" class="btn btn-sm btn-light">Lihat</a>
-                                    <?php endif; ?>
-                                    <a href="<?= site_url('admin/rekrutmen/' . $period['id'] . '/pendaftar') ?>" class="btn btn-sm btn-light-info">Pendaftar</a>
                                     <?php if (has_permission('rekrutmen.manage')): ?>
                                         <a href="<?= site_url('admin/rekrutmen/' . $period['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
                                         <form method="post" action="<?= site_url('admin/rekrutmen/' . $period['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus periode?" data-confirm-text="Periode rekrutmen akan dihapus (soft delete)." data-confirm-button="Ya, hapus">
@@ -66,7 +54,7 @@
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($periods === []): ?>
-                        <tr><td colspan="5" class="text-center text-muted py-10">Belum ada periode rekrutmen.</td></tr>
+                        <tr><td colspan="4" class="text-center text-muted py-10">Belum ada periode rekrutmen.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>

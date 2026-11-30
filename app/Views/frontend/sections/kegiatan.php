@@ -1,11 +1,5 @@
 <!--begin::Events Section-->
 <?php
-$fallbackEvents = [
-    ['15 DES', '2026', 'Pendaftaran Buka', 'Seminar Nasional', 'AI & The Future of Enterprise Information Systems', 'Membahas tren implementasi kecerdasan buatan dalam otomatisasi bisnis dan rekayasa data perusahaan modern.', 'Auditorium Universitas Muria Kudus'],
-    ['22 DES', '2026', 'Segera Hadir', 'Workshop Desain', 'Hands-On UI/UX Design & Prototyping Figma', 'Pelatihan intensif praktik membuat wireframe, interactive prototype, dan design system profesional di Figma.', 'Lab Komputer Gedung F, FT UMK'],
-    ['10 JAN', '2027', 'Mendatang', 'Temu Akrab & Sharing', 'SI Annual Gathering & Alumni Career Talk', 'Temu kangen lintas angkatan serta sesi berbagi kiat sukses berkarir di industri IT langsung dari para alumni berprestasi.', 'Hall Gedung Rektorat Lt. 4 UMK'],
-];
-
 $initialEvents = ! empty($events) ? array_slice($events, 0, 3) : [];
 $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events, 3) : [];
 ?>
@@ -74,7 +68,7 @@ $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events,
                                     <span class="text-truncate"><?= esc($event['location'] ?? 'Kampus UMK') ?></span>
                                 </div>
                                 <a href="<?= $modalTarget ?>" data-bs-toggle="modal" class="btn btn-sm btn-light-primary w-100 fw-semibold">
-                                    Detail &amp; Pendaftaran
+                                    Lihat Detail
                                     <i class="ki-duotone ki-arrow-right fs-6 ms-1"><span class="path1"></span><span class="path2"></span></i>
                                 </a>
                             </div>
@@ -142,51 +136,6 @@ $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events,
                 </div>
             <?php endif; ?>
 
-        <?php elseif (! $hasEventRecords): ?>
-            <?php if ($fallbackEvents !== []): ?>
-                <?php
-                $eventColors = ['primary', 'primary', 'primary'];
-                $eventBadgeColors = ['primary', 'primary', 'primary'];
-                ?>
-                <div class="row g-8">
-                    <?php foreach ($fallbackEvents as $index => [$date, $year, $status, $category, $title, $description, $location]): ?>
-                        <?php
-                        $color = $eventColors[$index % count($eventColors)];
-                        $statusColor = $eventBadgeColors[$index % count($eventBadgeColors)];
-                        ?>
-                        <div class="col-lg-4 col-md-6">
-                            <article class="card card-flush h-100 border border-gray-200 overflow-hidden shadow-sm hover-elevate-up">
-                                <div class="bg-<?= esc($color) ?> text-white p-6 d-flex align-items-center justify-content-between">
-                                    <div class="d-flex align-items-center">
-                                        <i class="ki-duotone ki-calendar fs-2tx text-white me-3"><span class="path1"></span><span class="path2"></span></i>
-                                        <div>
-                                            <span class="fs-3 fw-boldest d-block text-white"><?= esc($date) ?></span>
-                                            <span class="fs-7 opacity-75">Tahun <?= esc($year) ?></span>
-                                        </div>
-                                    </div>
-                                    <span class="badge badge-light-<?= esc($statusColor) ?> fs-7 fw-bold"><?= esc($status) ?></span>
-                                </div>
-                                <div class="card-body p-6 d-flex flex-column justify-content-between">
-                                    <div>
-                                        <span class="badge badge-light-<?= esc($color) ?> fs-8 fw-semibold mb-3"><?= esc($category) ?></span>
-                                        <h3 class="fs-4 fw-bold text-gray-900 mb-3"><?= esc($title) ?></h3>
-                                        <p class="text-muted fs-6 mb-4"><?= nl2br(esc($description)) ?></p>
-                                    </div>
-                                    <div>
-                                        <div class="d-flex align-items-center text-gray-600 fs-7 mb-4">
-                                            <i class="ki-duotone ki-geolocation fs-5 text-<?= esc($color) ?> me-2"><span class="path1"></span><span class="path2"></span></i>
-                                            <?= esc($location) ?>
-                                        </div>
-                                        <a href="#aspirations" class="btn btn-sm btn-light-<?= esc($color) ?> w-100 fw-semibold" data-kt-scroll-toggle="true">Info Selengkapnya</a>
-                                    </div>
-                                </div>
-                            </article>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-            <?php else: ?>
-                <p class="text-center text-muted mb-0">Belum ada kegiatan mendatang yang dibuka.</p>
-            <?php endif; ?>
         <?php else: ?>
             <p class="text-center text-muted mb-0">Belum ada kegiatan mendatang yang dibuka.</p>
         <?php endif; ?>
@@ -273,12 +222,6 @@ $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events,
                     </div>
                     <div class="modal-footer border-0 pt-0">
                         <button type="button" class="btn btn-light" data-bs-dismiss="modal">Tutup</button>
-                        <?php if ($isUpcoming): ?>
-                            <a href="<?= site_url('agenda/' . esc($event['slug'], 'attr')) ?>" class="btn btn-primary">
-                                Formulir Pendaftaran Peserta
-                                <i class="ki-duotone ki-arrow-up-right fs-5 ms-1"><span class="path1"></span><span class="path2"></span></i>
-                            </a>
-                        <?php endif; ?>
                     </div>
                 </div>
             </div>

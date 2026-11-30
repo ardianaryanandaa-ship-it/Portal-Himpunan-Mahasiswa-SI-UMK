@@ -6,23 +6,6 @@ use CodeIgniter\Router\RouteCollection;
 // Halaman publik
 $routes->get('/', 'Home::index', ['as' => 'home', 'filter' => 'honeypot']);
 $routes->get('landing', 'Home::index', ['as' => 'landing', 'filter' => 'honeypot']);
-$routes->get('tentang', 'Frontend\PageController::about');
-$routes->get('kontak', 'Frontend\PageController::contact');
-$routes->get('berita', 'Frontend\NewsController::index');
-$routes->get('berita/(:segment)', 'Frontend\NewsController::show/$1');
-$routes->get('galeri', 'Frontend\GalleryController::index');
-$routes->get('struktur', 'Frontend\StructureController::index');
-$routes->get('proker', 'Frontend\ProgramController::index');
-
-// Agenda kegiatan publik
-$routes->get('agenda', 'Frontend\AgendaController::index');
-$routes->get('agenda/(:segment)', 'Frontend\AgendaController::show/$1', ['filter' => 'honeypot']);
-$routes->post('agenda/(:segment)/daftar', 'Frontend\AgendaController::register/$1', ['filter' => 'honeypot']);
-
-// Rekrutmen anggota publik
-$routes->get('rekrutmen', 'Frontend\RecruitmentController::index');
-$routes->get('rekrutmen/(:segment)', 'Frontend\RecruitmentController::show/$1', ['filter' => 'honeypot']);
-$routes->post('rekrutmen/(:segment)/daftar', 'Frontend\RecruitmentController::apply/$1', ['filter' => 'honeypot']);
 
 // Autentikasi panel
 $routes->get('login', 'Backend\AuthController::showLoginForm');
@@ -117,10 +100,6 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
     $routes->post('event/(:num)/edit', 'EventController::update/$1', ['filter' => 'permission:event.manage']);
     $routes->post('event/(:num)/hapus', 'EventController::delete/$1', ['filter' => 'permission:event.manage']);
 
-    $routes->get('event/(:num)/peserta', 'EventController::participants/$1', ['filter' => 'permission:event.view']);
-    $routes->get('event/(:num)/peserta/ekspor', 'EventController::exportParticipants/$1', ['filter' => 'permission:event.view']);
-    $routes->post('event/(:num)/peserta/(:num)/hapus', 'EventController::deleteParticipant/$1/$2', ['filter' => 'permission:event.manage']);
-
     $routes->group('rekrutmen', ['filter' => 'permission:rekrutmen.view'], static function ($routes) {
         $routes->get('/', 'RecruitmentController::index');
         $routes->get('tambah', 'RecruitmentController::create', ['filter' => 'permission:rekrutmen.manage']);
@@ -128,9 +107,5 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->get('(:num)/edit', 'RecruitmentController::edit/$1', ['filter' => 'permission:rekrutmen.manage']);
         $routes->post('(:num)/edit', 'RecruitmentController::update/$1', ['filter' => 'permission:rekrutmen.manage']);
         $routes->post('(:num)/hapus', 'RecruitmentController::delete/$1', ['filter' => 'permission:rekrutmen.manage']);
-        $routes->get('(:num)/pendaftar', 'RecruitmentController::applications/$1');
-        $routes->get('(:num)/pendaftar/ekspor', 'RecruitmentController::exportApplications/$1');
-        $routes->get('(:num)/pendaftar/(:num)', 'RecruitmentController::application/$1/$2');
-        $routes->post('(:num)/pendaftar/(:num)/status', 'RecruitmentController::updateApplicationStatus/$1/$2', ['filter' => 'permission:rekrutmen.manage']);
     });
 });

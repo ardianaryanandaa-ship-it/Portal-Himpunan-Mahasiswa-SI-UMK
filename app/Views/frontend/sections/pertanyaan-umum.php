@@ -1,13 +1,4 @@
 <!--begin::FAQ Section-->
-<?php
-$fallbackFaqs = [
-    ['Apa itu HIMA SI Universitas Muria Kudus?', 'HIMA SI (Himpunan Mahasiswa Sistem Informasi) adalah organisasi kemahasiswaan resmi di bawah naungan Program Studi Sistem Informasi, Fakultas Teknik, Universitas Muria Kudus. Himpunan ini berfungsi sebagai wadah aspirasi, peningkatan kompetensi teknologi, serta pembinaan karakter mahasiswa.'],
-    ['Siapa saja yang otomatis menjadi anggota HIMA SI?', 'Seluruh mahasiswa aktif yang terdaftar di Program Studi Sistem Informasi Fakultas Teknik Universitas Muria Kudus secara otomatis adalah anggota HIMA SI dan berhak mengikuti seluruh program serta kegiatan yang diselenggarakan.'],
-    ['Bagaimana cara bergabung menjadi Pengurus HIMA SI?', 'Rekrutmen pengurus baru (Open Recruitment) diadakan setiap satu tahun sekali menjelang pergantian periode kepengurusan. Proses seleksi meliputi pendaftaran berkas administrasi, wawancara kepribadian/kompetensi divisi, dan masa magang pengurus.'],
-    ['Apa saja manfaat yang didapatkan dengan aktif berorganisasi di HIMA SI?', 'Anda akan mendapatkan pengalaman kepemimpinan riil, mengasah kemampuan kerja sama tim (teamwork), manajemen acara (event management), sertifikat keaktifan berorganisasi (SKPI), serta jaringan relasi luas dengan dosen, alumni, dan profesional industri IT.'],
-    ['Apakah workshop koding dan bootcamp terbuka untuk pemula?', 'Tentu saja! Sebagian besar pelatihan dan workshop koding yang kami adakan dirancang berjenjang dari level dasar (beginner-friendly) dengan didampingi mentor mahasiswa senior dan praktisi agar mudah dipahami oleh seluruh peserta.'],
-];
-?>
 <div class="py-10 py-lg-20 bg-light" id="faq">
     <!--begin::Container-->
     <div class="container">
@@ -55,25 +46,6 @@ $fallbackFaqs = [
                                 </div>
                             </div>
                         <?php endforeach; ?>
-                    <?php elseif (! $hasFaqRecords): ?>
-                        <?php if ($fallbackFaqs !== []): ?>
-                            <?php foreach ($fallbackFaqs as $index => [$question, $answer]): ?>
-                                <?php $faqId = 'landing_faq_' . $index; ?>
-                                <div class="accordion-item mb-4 rounded-3 border border-gray-200 bg-white shadow-sm overflow-hidden">
-                                    <h2 class="accordion-header" id="<?= esc($faqId) ?>_header">
-                                        <button class="accordion-button fs-5 fw-bold text-gray-800 collapsed py-5 px-6" type="button" data-bs-toggle="collapse" data-bs-target="#<?= esc($faqId) ?>_body" aria-expanded="false" aria-controls="<?= esc($faqId) ?>_body">
-                                            <i class="ki-duotone ki-question-2 fs-3 text-primary me-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
-                                            <?= esc($question) ?>
-                                        </button>
-                                    </h2>
-                                    <div id="<?= esc($faqId) ?>_body" class="accordion-collapse collapse" aria-labelledby="<?= esc($faqId) ?>_header" data-bs-parent="#kt_accordion_faq">
-                                        <div class="accordion-body text-gray-600 fs-6 pt-0 px-6 pb-6"><?= nl2br(esc($answer)) ?></div>
-                                    </div>
-                                </div>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <p class="text-center text-muted py-5 mb-0">Belum ada FAQ aktif.</p>
-                        <?php endif; ?>
                     <?php else: ?>
                         <p class="text-center text-muted py-5 mb-0">Belum ada FAQ aktif.</p>
                     <?php endif; ?>

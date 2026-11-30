@@ -63,9 +63,6 @@
                             <td class="text-muted fs-8"><?= ! empty($item['published_at']) ? esc(date('d/m/Y H:i', strtotime($item['published_at']))) : '-' ?></td>
                             <td class="text-end">
                                 <div class="d-flex justify-content-end gap-2">
-                                    <?php if ($item['status'] === 'published'): ?>
-                                        <a href="<?= site_url('berita/' . $item['slug']) ?>" target="_blank" class="btn btn-sm btn-light">Lihat</a>
-                                    <?php endif; ?>
                                     <?php if (has_permission('berita.manage')): ?>
                                         <a href="<?= site_url('admin/berita/' . $item['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
                                         <form method="post" action="<?= site_url('admin/berita/' . $item['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus berita?" data-confirm-text="Berita akan dihapus (soft delete)." data-confirm-button="Ya, hapus">

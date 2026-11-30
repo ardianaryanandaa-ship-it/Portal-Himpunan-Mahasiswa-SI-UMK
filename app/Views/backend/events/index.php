@@ -29,7 +29,6 @@
                     <tr class="fw-bold fs-8 text-uppercase text-gray-500">
                         <th>Event</th>
                         <th>Jadwal</th>
-                        <th>Peserta</th>
                         <th>Status</th>
                         <th class="text-end">Aksi</th>
                     </tr>
@@ -58,12 +57,6 @@
                                     <div class="text-warning">Daftar s.d. <?= esc(date('d/m/Y H:i', strtotime($event['registration_deadline']))) ?></div>
                                 <?php endif; ?>
                             </td>
-                            <td class="fs-8">
-                                <span class="fw-bold text-gray-900"><?= (int) $event['registration_count'] ?></span>
-                                <?php if ($event['quota'] !== null): ?>
-                                    <span class="text-muted">/ <?= (int) $event['quota'] ?></span>
-                                <?php endif; ?>
-                            </td>
                             <td>
                                 <?php if ($event['status'] === 'published'): ?>
                                     <span class="badge badge-light-success">Terbit</span>
@@ -75,10 +68,6 @@
                             </td>
                             <td class="text-end">
                                 <div class="d-flex justify-content-end flex-wrap gap-2">
-                                    <?php if ($event['status'] === 'published'): ?>
-                                        <a href="<?= site_url('agenda/' . $event['slug']) ?>" target="_blank" class="btn btn-sm btn-light">Lihat</a>
-                                    <?php endif; ?>
-                                    <a href="<?= site_url('admin/event/' . $event['id'] . '/peserta') ?>" class="btn btn-sm btn-light-info">Peserta</a>
                                     <?php if (has_permission('event.manage')): ?>
                                         <a href="<?= site_url('admin/event/' . $event['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
                                         <form method="post" action="<?= site_url('admin/event/' . $event['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus event?" data-confirm-text="Event akan dihapus (soft delete) beserta datanya tidak lagi tampil." data-confirm-button="Ya, hapus">
@@ -91,7 +80,7 @@
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($events === []): ?>
-                        <tr><td colspan="5" class="text-center text-muted py-10">Belum ada event.</td></tr>
+                        <tr><td colspan="4" class="text-center text-muted py-10">Belum ada event.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>

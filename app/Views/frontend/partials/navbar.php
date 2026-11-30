@@ -45,7 +45,7 @@
 											<!--end::Menu item-->
 											<!--begin::Menu item-->
 											<div class="menu-item">
-												<a class="menu-link nav-link py-3 px-2" href="#vision-mission" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Visi &amp; Misi</a>
+												<a class="menu-link nav-link py-3 px-2" href="#vision-mission" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Visi&amp;Misi</a>
 											</div>
 											<!--end::Menu item-->
 											<!--begin::Menu item-->

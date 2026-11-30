@@ -1,12 +1,5 @@
 <!--begin::Programs Section-->
 <?php
-$fallbackPrograms = [
-    ['Kompetisi Utama', 'Insys Competition', 'Kompetisi utama dan agenda terbesar dalam rangkaian INSYS FEST untuk mengasah kapabilitas teknologi mahasiswa.'],
-    ['Desain Digital', 'UI/UX Competition', 'Kompetisi perancangan antarmuka dan pengalaman pengguna berbasis studi kasus industri digital.'],
-    ['Kewirausahaan', 'Business Plan Competition (BPC)', 'Kompetisi rancangan model bisnis rintisan (startup) teknologi inovatif.'],
-    ['Kebersamaan', 'Insys Fun Game', 'Kegiatan interaktif dan turnamen e-sport untuk membangun kebersamaan dan kekeluargaan mahasiswa Sistem Informasi.'],
-];
-
 $programsList = ! empty($workPrograms) ? $workPrograms : [];
 $initialPrograms = ! empty($programsList) ? array_slice($programsList, 0, 6) : [];
 $remainingPrograms = ! empty($programsList) && count($programsList) > 6 ? array_slice($programsList, 6) : [];
@@ -122,19 +115,6 @@ $divisionColors = [
                 </div>
             <?php endif; ?>
 
-        <?php elseif (! $hasProgramRecords): ?>
-            <!-- Fallback Program Jika Database Kosong -->
-            <div class="row g-6 justify-content-center">
-                <?php foreach ($fallbackPrograms as $index => [$category, $title, $description]): ?>
-                    <div class="col-lg-6">
-                        <div class="card card-flush h-100 p-8 border border-gray-200 bg-white shadow-sm hover-elevate-up">
-                            <span class="badge badge-light-primary fs-7 fw-bold px-3 py-2 align-self-start mb-5"><?= esc($category) ?></span>
-                            <h3 class="fs-3 fw-bold text-gray-900 mb-3"><?= esc($title) ?></h3>
-                            <p class="text-muted fs-6 mb-0"><?= nl2br(esc($description)) ?></p>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
         <?php else: ?>
             <p class="text-center text-muted mb-0">Belum ada program kerja yang diterbitkan.</p>
         <?php endif; ?>

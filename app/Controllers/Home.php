@@ -40,7 +40,7 @@ class Home extends BaseController
             ->findAll();
 
         return view('frontend/pages/home', [
-            'title' => 'Beranda - HIMA SI',
+            'title' => 'Beranda - Himpunan Mahasiswa Sistem Informasi',
             'news' => $latestNews,
             'hasNewsRecords' => ! empty($latestNews),
             'events' => $events,

@@ -32,8 +32,6 @@ class DashboardController extends BaseController
             'events_upcoming'     => $db->tableExists('events')
                 ? $db->table('events')->where('start_at >=', $today . ' 00:00:00')->where('status', 'published')->where('deleted_at', null)->countAllResults()
                 : 0,
-            'registrations'       => $count('event_registrations', ['status' => 'registered']),
-            'recruitment_pending' => $count('recruitment_applications', ['status' => 'pending']),
             'galleries'           => $count('galleries', ['is_active' => 1]),
             'users'               => $count('users', ['deleted_at' => null]),
         ];

@@ -7,7 +7,6 @@ use App\Libraries\HtmlSanitizer;
 use App\Libraries\Slugger;
 use App\Libraries\Uploader;
 use App\Models\EventModel;
-use App\Models\EventRegistrationModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use RuntimeException;
 
@@ -29,8 +28,7 @@ class EventController extends BaseController
         $keyword = trim((string) $this->request->getGet('q'));
         $status  = (string) $this->request->getGet('status');
 
-        $model = $this->model()
-            ->select('events.*, (SELECT COUNT(*) FROM event_registrations WHERE event_registrations.event_id = events.id) AS registration_count');
+        $model = $this->model();
 
         if ($keyword !== '') {
             $model->groupStart()->like('title', $keyword)->orLike('location', $keyword)->groupEnd();
@@ -178,89 +176,6 @@ class EventController extends BaseController
         return redirect()->to(site_url('admin/event'))->with('message', 'Event berhasil dihapus.');
     }
 
-    public function participants(int $id)
-    {
-        $event = $this->model()->find($id);
-        if ($event === null) {
-            throw new PageNotFoundException('Event tidak ditemukan.');
-        }
-
-        $keyword = trim((string) $this->request->getGet('q'));
-
-        $model = model(EventRegistrationModel::class)->where('event_id', $id);
-        if ($keyword !== '') {
-            $model->groupStart()
-                ->like('name', $keyword)
-                ->orLike('nim', $keyword)
-                ->orLike('email', $keyword)
-                ->groupEnd();
-        }
-
-        return view('backend/events/participants', [
-            'title'         => 'Peserta ' . $event['title'],
-            'event'         => $event,
-            'participants'  => $model->orderBy('created_at', 'ASC')->paginate(20, 'peserta'),
-            'pager'         => $model->pager,
-            'keyword'       => $keyword,
-            'total'         => model(EventRegistrationModel::class)->where('event_id', $id)->countAllResults(),
-        ]);
-    }
-
-    public function deleteParticipant(int $eventId, int $registrationId)
-    {
-        $event = $this->model()->find($eventId);
-        if ($event === null) {
-            throw new PageNotFoundException('Event tidak ditemukan.');
-        }
-
-        $registrations = model(EventRegistrationModel::class);
-        $registration  = $registrations->where('id', $registrationId)->where('event_id', $eventId)->first();
-        if ($registration !== null) {
-            $registrations->delete($registrationId);
-        }
-
-        return redirect()->to(site_url('admin/event/' . $eventId . '/peserta'))->with('message', 'Data peserta berhasil dihapus.');
-    }
-
-    public function exportParticipants(int $id)
-    {
-        $event = $this->model()->find($id);
-        if ($event === null) {
-            throw new PageNotFoundException('Event tidak ditemukan.');
-        }
-
-        $rows = model(EventRegistrationModel::class)
-            ->where('event_id', $id)
-            ->orderBy('created_at', 'ASC')
-            ->findAll();
-
-        $filename = 'peserta-' . $event['slug'] . '-' . date('Ymd-His') . '.csv';
-
-        $this->response->setHeader('Content-Type', 'text/csv; charset=UTF-8');
-        $this->response->setHeader('Content-Disposition', 'attachment; filename="' . $filename . '"');
-
-        $output = fopen('php://output', 'wb');
-        fwrite($output, "\xEF\xBB\xBF");
-        fputcsv($output, ['No', 'Nama', 'NIM', 'Email', 'Telepon', 'Program Studi', 'Catatan', 'Waktu Daftar']);
-
-        foreach ($rows as $index => $row) {
-            fputcsv($output, [
-                $index + 1,
-                $this->csvCell($row['name']),
-                $this->csvCell($row['nim']),
-                $this->csvCell($row['email']),
-                $this->csvCell($row['phone']),
-                $this->csvCell((string) $row['study_program']),
-                $this->csvCell((string) $row['notes']),
-                $row['created_at'],
-            ]);
-        }
-
-        fclose($output);
-
-        return $this->response;
-    }
-
     private function rules(): array
     {
         return [
@@ -298,13 +213,4 @@ class EventController extends BaseController
         return $time === false ? null : date('Y-m-d H:i:s', $time);
     }
 
-    private function csvCell(string $value): string
-    {
-        $value = trim($value);
-        if ($value !== '' && in_array($value[0], ['=', '+', '-', '@'], true)) {
-            return "'" . $value;
-        }
-
-        return $value;
-    }
 }

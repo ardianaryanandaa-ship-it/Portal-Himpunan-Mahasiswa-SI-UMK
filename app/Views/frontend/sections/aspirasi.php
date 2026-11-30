@@ -1,12 +1,5 @@
 <!--begin::Aspirations Section-->
 <!-- Menampilkan aspirasi publik, testimoni yang dipublikasikan, dan formulir pengiriman aspirasi. -->
-<?php
-$fallbackTestimonials = [
-    ['Tempat Belajar Soft Skill Terbaik', 'Aktif di HIMA SI mengajarkan saya cara memimpin tim, problem solving dalam tekanan, dan membangun relasi kerja yang solid.', 'Ahmad Rizky Pratama', 'Mahasiswa SI Angkatan 2021'],
-    ['Workshop Sangat Relevan Industri', 'Materi bootcamp koding dan UI/UX yang diadakan HIMA SI sangat aplikatif dan membantu saya ketika melamar magang di tech company.', 'Siti Nurhaliza', 'Alumni Sistem Informasi UMK'],
-    ['Solid, Terbuka, & Kolaboratif', 'Sebagai mahasiswa baru, saya merasa sangat dirangkul oleh para senior. Suasana kekeluargaan di HIMA SI UMK luar biasa hangat!', 'Bagas Dwi Saputra', 'Mahasiswa SI Angkatan 2023'],
-];
-?>
 <div class="py-10 py-lg-20" id="aspirations">
     <!--begin::Container-->
     <div class="container">
@@ -33,7 +26,7 @@ $fallbackTestimonials = [
         <!--end::Heading-->
 
         <!--begin::Row Testimonials-->
-        <!-- Testimoni dipakai dari aspirasi yang dipublikasikan, jika kosong memakai data statis sebagai fallback. -->
+        <!-- Testimoni hanya ditampilkan dari aspirasi yang dipublikasikan. -->
         <?php $testimonialColors = ['primary', 'success', 'warning']; ?>
         <div class="row g-lg-10 mb-10 mb-lg-18">
             <?php
@@ -46,37 +39,38 @@ $fallbackTestimonials = [
                     $aspiration['published_role'] ?: 'Aspirasi ' . ucfirst($aspiration['category']),
                 ];
             }
-            if ($testimonialItems === []) {
-                $testimonialItems = $fallbackTestimonials;
-            }
             ?>
-            <?php foreach ($testimonialItems as $index => [$title, $description, $name, $role]): ?>
-                <?php $color = $testimonialColors[$index % count($testimonialColors)]; ?>
-                <div class="col-lg-4">
-                    <div class="card card-flush h-100 p-8 border border-gray-200 shadow-sm hover-elevate-up d-flex flex-column justify-content-between">
-                        <div class="mb-6">
-                            <div class="rating mb-4">
-                                <?php for ($star = 0; $star < 5; $star++): ?>
-                                    <div class="rating-label me-1 checked"><i class="ki-duotone ki-star fs-5 text-warning"></i></div>
-                                <?php endfor; ?>
-                            </div>
-                            <h4 class="fs-4 fw-bold text-gray-900 mb-3">&ldquo;<?= esc($title) ?>&rdquo;</h4>
-                            <p class="text-muted fs-6 mb-0"><?= nl2br(esc($description)) ?></p>
-                        </div>
-                        <div class="d-flex align-items-center pt-4 border-top border-gray-100">
-                            <div class="symbol symbol-circle symbol-50px me-4">
-                                <div class="symbol-label bg-light-<?= esc($color) ?>">
-                                    <i class="ki-duotone ki-user fs-2 text-<?= esc($color) ?>"><span class="path1"></span><span class="path2"></span></i>
+            <?php if ($testimonialItems !== []): ?>
+                <?php foreach ($testimonialItems as $index => [$title, $description, $name, $role]): ?>
+                    <?php $color = $testimonialColors[$index % count($testimonialColors)]; ?>
+                    <div class="col-lg-4">
+                        <div class="card card-flush h-100 p-8 border border-gray-200 shadow-sm hover-elevate-up d-flex flex-column justify-content-between">
+                            <div class="mb-6">
+                                <div class="rating mb-4">
+                                    <?php for ($star = 0; $star < 5; $star++): ?>
+                                        <div class="rating-label me-1 checked"><i class="ki-duotone ki-star fs-5 text-warning"></i></div>
+                                    <?php endfor; ?>
                                 </div>
+                                <h4 class="fs-4 fw-bold text-gray-900 mb-3">&ldquo;<?= esc($title) ?>&rdquo;</h4>
+                                <p class="text-muted fs-6 mb-0"><?= nl2br(esc($description)) ?></p>
                             </div>
-                            <div>
-                                <span class="text-gray-900 fw-bold fs-6 d-block"><?= esc($name) ?></span>
-                                <span class="text-muted fs-7"><?= esc($role) ?></span>
+                            <div class="d-flex align-items-center pt-4 border-top border-gray-100">
+                                <div class="symbol symbol-circle symbol-50px me-4">
+                                    <div class="symbol-label bg-light-<?= esc($color) ?>">
+                                        <i class="ki-duotone ki-user fs-2 text-<?= esc($color) ?>"><span class="path1"></span><span class="path2"></span></i>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="text-gray-900 fw-bold fs-6 d-block"><?= esc($name) ?></span>
+                                    <span class="text-muted fs-7"><?= esc($role) ?></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            <?php endforeach; ?>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <p class="col-12 text-center text-muted mb-0">Belum ada testimoni yang dipublikasikan.</p>
+            <?php endif; ?>
         </div>
         <!--end::Row Testimonials-->
 

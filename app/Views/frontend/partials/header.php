@@ -45,7 +45,7 @@ if ($isLanding) {
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="<?= esc($title ?? $organization->name, 'attr') ?>" />
 		<meta property="og:site_name" content="<?= esc($organization->name, 'attr') ?>" />
-		<link rel="shortcut icon" href="<?= esc($organization->faviconUrl(), 'attr') ?>" />
+		<link rel="icon" type="image/png" href="<?= esc(base_url('gambar/images.jpg'), 'attr') ?>" />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
 		<link href="<?= base_url('assets/plugins/global/plugins.bundle.css') ?>" rel="stylesheet" type="text/css" />
 		<link href="<?= base_url('assets/css/style.bundle.css') ?>" rel="stylesheet" type="text/css" />

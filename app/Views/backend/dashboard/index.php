@@ -24,27 +24,18 @@ $cards = [
     [
         'label' => 'Event Mendatang',
         'value' => $stats['events_upcoming'],
-        'hint'  => $stats['registrations'] . ' peserta terdaftar',
+        'hint'  => 'Event terbit dengan jadwal mendatang',
         'icon'  => 'ki-calendar',
         'color' => 'success',
         'permission' => 'event.view',
         'link'  => has_permission('event.view') ? site_url('admin/event') : null,
-    ],
-    [
-        'label' => 'Pendaftar Rekrutmen',
-        'value' => $stats['recruitment_pending'],
-        'hint'  => 'Menunggu seleksi',
-        'icon'  => 'ki-people',
-        'color' => 'info',
-        'permission' => 'rekrutmen.view',
-        'link'  => has_permission('rekrutmen.view') ? site_url('admin/rekrutmen') : null,
     ],
 ];
 ?>
 
 <div class="row g-5 mb-6">
     <?php foreach ($cards as $card): ?>
-        <div class="col-sm-6 col-xl-3">
+        <div class="col-sm-6 col-xl-4">
             <div class="card card-flush h-100 shadow-sm">
                 <div class="card-body p-6">
                     <div class="d-flex align-items-start justify-content-between mb-4">

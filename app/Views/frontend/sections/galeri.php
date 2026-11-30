@@ -1,42 +1,26 @@
 <!--begin::Gallery Section-->
 <?php
-$galleryFallback = [
-    ['Semua Momen', 'assets/media/stock/600x600/img-23.jpg'],
-    ['Semua Momen', 'assets/media/stock/600x600/img-22.jpg'],
-    ['Semua Momen', 'assets/media/stock/600x600/img-21.jpg'],
-    ['Semua Momen', 'assets/media/stock/600x600/img-20.jpg'],
-    ['Workshop & Seminar', 'assets/media/stock/600x600/img-11.jpg'],
-    ['Workshop & Seminar', 'assets/media/stock/600x600/img-12.jpg'],
-    ['Workshop & Seminar', 'assets/media/stock/600x600/img-16.jpg'],
-    ['Workshop & Seminar', 'assets/media/stock/600x600/img-15.jpg'],
-    ['Kompetisi & Prestasi', 'assets/media/stock/600x600/img-15.jpg'],
-    ['Kompetisi & Prestasi', 'assets/media/stock/600x600/img-22.jpg'],
-    ['Kompetisi & Prestasi', 'assets/media/stock/600x600/img-21.jpg'],
-    ['Kompetisi & Prestasi', 'assets/media/stock/600x600/img-14.jpg'],
-    ['Makrab & Sosial', 'assets/media/stock/600x600/img-23.jpg'],
-    ['Makrab & Sosial', 'assets/media/stock/600x600/img-12.jpg'],
-    ['Makrab & Sosial', 'assets/media/stock/600x600/img-16.jpg'],
-    ['Makrab & Sosial', 'assets/media/stock/600x600/img-20.jpg'],
-];
-
 $itemsList = ! empty($galleryItems) ? $galleryItems : (! empty($galleries) ? $galleries : []);
 $initialItems = ! empty($itemsList) ? array_slice($itemsList, 0, 8) : [];
 $remainingItems = ! empty($itemsList) && count($itemsList) > 8 ? array_slice($itemsList, 8) : [];
 
-$fallbackInitial = ! empty($galleryFallback) ? array_slice($galleryFallback, 0, 8) : [];
-$fallbackRemaining = ! empty($galleryFallback) && count($galleryFallback) > 8 ? array_slice($galleryFallback, 8) : [];
-
 $renderGalleryCard = static function ($gallery) {
     $cover = trim((string) ($gallery['image'] ?? $gallery['cover_image'] ?? $gallery['file_path'] ?? ''));
-    $imageUrl = $cover !== '' ? base_url(ltrim($cover, '/')) : base_url('assets/media/stock/600x400/img-1.jpg');
+    $imageUrl = base_url(ltrim($cover, '/'));
     $title = $gallery['title'] ?? $gallery['gallery_title'] ?? 'Dokumentasi HIMA SI';
     $caption = $gallery['caption'] ?? $gallery['description'] ?? '';
     ?>
     <div class="col-sm-6 col-lg-3">
         <article class="card card-flush h-100 border border-gray-200 overflow-hidden hover-elevate-up shadow-sm">
-            <a href="<?= esc($imageUrl, 'attr') ?>" data-fslightbox="landing-gallery">
-                <img src="<?= esc($imageUrl, 'attr') ?>" alt="<?= esc($title, 'attr') ?>" class="w-100 h-200px object-fit-cover">
-            </a>
+            <?php if ($cover !== ''): ?>
+                <a href="<?= esc($imageUrl, 'attr') ?>" data-fslightbox="landing-gallery">
+                    <img src="<?= esc($imageUrl, 'attr') ?>" alt="<?= esc($title, 'attr') ?>" class="w-100 h-200px object-fit-cover">
+                </a>
+            <?php else: ?>
+                <div class="d-flex flex-center bg-light w-100 h-200px" role="img" aria-label="Foto galeri belum tersedia">
+                    <i class="ki-duotone ki-picture fs-3x text-muted"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i>
+                </div>
+            <?php endif; ?>
             <div class="card-body p-5">
                 <h4 class="fs-5 fw-bold text-gray-900 mb-2"><?= esc($title) ?></h4>
                 <?php if (! empty($gallery['event_date'])): ?>
@@ -45,23 +29,6 @@ $renderGalleryCard = static function ($gallery) {
                 <?php if (! empty($caption)): ?>
                     <p class="text-muted fs-7 mb-0"><?= esc(mb_strimwidth(strip_tags((string) $caption), 0, 100, '...')) ?></p>
                 <?php endif; ?>
-            </div>
-        </article>
-    </div>
-    <?php
-};
-
-$renderFallbackCard = static function (array $item) {
-    [$category, $path] = $item;
-    $imageUrl = base_url(ltrim($path, '/'));
-    ?>
-    <div class="col-sm-6 col-lg-3">
-        <article class="card card-flush h-100 border border-gray-200 overflow-hidden hover-elevate-up shadow-sm">
-            <a href="<?= esc($imageUrl, 'attr') ?>" data-fslightbox="landing-gallery">
-                <img src="<?= esc($imageUrl, 'attr') ?>" alt="<?= esc($category, 'attr') ?>" class="w-100 h-200px object-fit-cover">
-            </a>
-            <div class="card-body p-5">
-                <span class="text-gray-900 fw-bold"><?= esc($category) ?></span>
             </div>
         </article>
     </div>
@@ -111,35 +78,6 @@ $renderFallbackCard = static function (array $item) {
                         </div>
                     <?php endif; ?>
 
-                <?php elseif (! $hasGalleryRecords): ?>
-                    <?php if ($fallbackInitial !== []): ?>
-                        <!-- 8 Foto Fallback Pertama -->
-                        <div class="row g-6">
-                            <?php foreach ($fallbackInitial as $item): ?>
-                                <?php $renderFallbackCard($item); ?>
-                            <?php endforeach; ?>
-                        </div>
-
-                        <?php if (! empty($fallbackRemaining)): ?>
-                            <!-- Sisa Foto Fallback yang Terbuka ke Bawah -->
-                            <div class="collapse" id="moreGalleriesCollapse">
-                                <div class="row g-6 mt-1">
-                                    <?php foreach ($fallbackRemaining as $item): ?>
-                                        <?php $renderFallbackCard($item); ?>
-                                    <?php endforeach; ?>
-                                </div>
-                            </div>
-
-                            <div class="text-center mt-12">
-                                <button type="button" class="btn btn-primary px-8 py-3" id="btnToggleMoreGalleries" data-bs-toggle="collapse" data-bs-target="#moreGalleriesCollapse" aria-expanded="false" aria-controls="moreGalleriesCollapse">
-                                    <span class="btn-text">Lihat Galeri Lainnya</span>
-                                    <i class="ki-duotone ki-down fs-4 ms-2"><span class="path1"></span><span class="path2"></span></i>
-                                </button>
-                            </div>
-                        <?php endif; ?>
-                    <?php else: ?>
-                        <p class="text-center text-muted mb-0">Belum ada galeri yang dipublikasikan.</p>
-                    <?php endif; ?>
                 <?php else: ?>
                     <p class="text-center text-muted mb-0">Belum ada galeri yang dipublikasikan.</p>
                 <?php endif; ?>
