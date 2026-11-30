@@ -12,10 +12,28 @@ class SeedLandingPageMenuData extends Migration
 {
     public function up()
     {
-        foreach (['landing_page_items', 'posts', 'faqs', 'galleries', 'gallery_items'] as $table) {
-            if (! $this->db->tableExists($table)) {
-                throw new RuntimeException('Tabel yang diperlukan tidak ditemukan: ' . $table);
+        if (! $this->db->tableExists('landing_page_items')) {
+            throw new RuntimeException('Tabel yang diperlukan tidak ditemukan: landing_page_items');
+        }
+
+        $legacyTables = ['posts', 'faqs', 'galleries', 'gallery_items'];
+        $existingLegacyTables = [];
+        foreach ($legacyTables as $table) {
+            if ($this->db->tableExists($table)) {
+                $existingLegacyTables[] = $table;
             }
+        }
+
+        if ($existingLegacyTables === []) {
+            $this->db->table('landing_page_items')
+                ->whereIn('section_key', ['news_fallback_rows', 'faq_fallback_rows', 'gallery_fallback_rows'])
+                ->delete();
+
+            return;
+        }
+
+        if (count($existingLegacyTables) !== count($legacyTables)) {
+            throw new RuntimeException('Skema tabel lama tidak lengkap; pemindahan data landing page dibatalkan.');
         }
 
         $this->db->transBegin();
