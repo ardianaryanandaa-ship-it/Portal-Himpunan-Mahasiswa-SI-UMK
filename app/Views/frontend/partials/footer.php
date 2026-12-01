@@ -35,9 +35,6 @@
 						<p class="fw-normal fs-5 text-gray-500 mb-4">
 							Terbuka untuk kolaborasi event IT, workshop bersama, publikasi media partner, dan program sponsorship industri.
 						</p>
-						<a href="#aspirations" class="btn btn-sm btn-outline btn-outline-dashed btn-outline-primary text-white" data-kt-scroll-toggle="true">
-							Hubungi Pihak HIMA SI
-						</a>
 					</div>
 					<!--end::Block Kerjasama-->
 				</div>
@@ -72,21 +69,9 @@
 						<!--begin::Links Medsos-->
 						<div class="d-flex fw-semibold flex-column">
 							<h4 class="fw-bold text-gray-400 mb-6 text-uppercase fs-6">Media Sosial</h4>
-							<a href="https://instagram.com" target="_blank" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
+							<a href="https://www.instagram.com/himaprosi_umk/" target="_blank" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
 								<img src="<?= base_url('assets/media/svg/brand-logos/instagram-2-1.svg') ?>" class="h-15px me-2" alt="" />
 								Instagram
-							</a>
-							<a href="https://youtube.com" target="_blank" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
-								<img src="<?= base_url('assets/media/svg/brand-logos/youtube-play.svg') ?>" class="h-15px me-2" alt="" onerror="this.style.display='none'" />
-								YouTube
-							</a>
-							<a href="https://github.com" target="_blank" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
-								<img src="<?= base_url('assets/media/svg/brand-logos/github.svg') ?>" class="h-15px me-2" alt="" />
-								GitHub
-							</a>
-							<a href="https://twitter.com" target="_blank" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
-								<img src="<?= base_url('assets/media/svg/brand-logos/twitter.svg') ?>" class="h-15px me-2" alt="" />
-								Twitter / X
 							</a>
 						</div>
 						<!--end::Links Medsos-->
