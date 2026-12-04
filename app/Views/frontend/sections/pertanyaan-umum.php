@@ -55,19 +55,114 @@
                 <!--begin::Help Banner-->
                 <div class="card bg-white border border-gray-200 rounded-4 p-8 mt-10 shadow-sm text-center">
                     <h4 class="fs-4 fw-bold text-gray-900 mb-2">Masih Memiliki Pertanyaan Lain?</h4>
-                    <p class="text-muted fs-6 mb-5">Pengurus kami siap membantu menjawab pertanyaan Anda melalui kanal komunikasi resmi kami.</p>
+                    <p class="text-muted fs-6 mb-5">Kirim pertanyaan Anda. Pengurus akan meninjau dan menambahkan jawabannya ke FAQ.</p>
+                    <?php if ($message = session()->getFlashdata('faq_question_success')): ?>
+                        <div class="alert alert-success mx-auto" role="status"><?= esc($message) ?></div>
+                    <?php endif; ?>
+                    <?php if ($message = session()->getFlashdata('faq_question_error')): ?>
+                        <div class="alert alert-danger mx-auto" role="alert"><?= esc($message) ?></div>
+                    <?php endif; ?>
                     <div class="d-flex flex-center flex-wrap gap-3">
-                        <a href="mailto:himasi@umk.ac.id" class="btn btn-sm btn-light-primary fw-semibold">
-                            <i class="ki-duotone ki-sms fs-4 me-2"><span class="path1"></span><span class="path2"></span></i>
-                            himasi@umk.ac.id
-                        </a>
-                        <a href="#aspirations" class="btn btn-sm btn-primary fw-semibold" data-kt-scroll-toggle="true">
-                            <i class="ki-duotone ki-messages fs-4 me-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i>
-                            Kirim Pertanyaan / Aspirasi
-                        </a>
+                        <button type="button" class="btn btn-sm btn-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#faqQuestionModal">
+                            <i class="ki-duotone ki-message-question fs-4 me-2"><span class="path1"></span><span class="path2"></span></i>
+                            Kirim Pertanyaan FAQ
+                        </button>
                     </div>
                 </div>
                 <!--end::Help Banner-->
+
+                <?php $faqQuestionErrors = session()->getFlashdata('faq_question_errors') ?? []; ?>
+                <div class="modal fade" id="faqQuestionModal" tabindex="-1" aria-labelledby="faqQuestionModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <form id="faqQuestionForm" method="post" action="<?= site_url('faq/tanya') ?>">
+                                <?= csrf_field() ?>
+                                <div class="modal-header">
+                                    <h3 class="modal-title fs-5 fw-bold" id="faqQuestionModalLabel">Kirim Pertanyaan FAQ</h3>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <p class="text-muted fs-7">Pertanyaan akan ditinjau pengurus. Setelah dijawab dan diterbitkan, pertanyaan akan tampil di bagian FAQ.</p>
+                                    <?php if ($faqQuestionErrors !== []): ?>
+                                        <div class="alert alert-danger" role="alert">
+                                            <?php foreach ($faqQuestionErrors as $error): ?>
+                                                <div><?= esc($error) ?></div>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    <?php endif; ?>
+                                    <label for="faq-question-input" class="form-label fw-semibold required">Pertanyaan Anda</label>
+                                    <textarea id="faq-question-input" name="question" class="form-control form-control-solid" rows="4" minlength="5" maxlength="255" required placeholder="Tuliskan pertanyaan Anda..."><?= esc(old('question')) ?></textarea>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                                    <button type="submit" class="btn btn-primary">Kirim Pertanyaan</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <?php if ($faqQuestionErrors !== []): ?>
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function () {
+                            bootstrap.Modal.getOrCreateInstance(document.getElementById('faqQuestionModal')).show();
+                        });
+                    </script>
+                <?php endif; ?>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        const form = document.getElementById('faqQuestionForm');
+                        if (!form) return;
+
+                        form.addEventListener('submit', async function (event) {
+                            event.preventDefault();
+
+                            const submitButton = form.querySelector('button[type="submit"]');
+                            const csrfField = form.querySelector('input[name="<?= csrf_token() ?>"]');
+                            const originalButtonText = submitButton.textContent;
+                            submitButton.disabled = true;
+                            submitButton.textContent = 'Mengirim...';
+
+                            try {
+                                const response = await fetch(form.action, {
+                                    method: 'POST',
+                                    headers: {
+                                        'X-Requested-With': 'XMLHttpRequest',
+                                        'Accept': 'application/json'
+                                    },
+                                    body: new FormData(form),
+                                    credentials: 'same-origin'
+                                });
+                                const result = await response.json();
+
+                                if (result.csrfHash && csrfField) {
+                                    csrfField.value = result.csrfHash;
+                                }
+                                if (!response.ok || !result.success) {
+                                    throw new Error(result.message || 'Pertanyaan belum dapat dikirim.');
+                                }
+
+                                bootstrap.Modal.getOrCreateInstance(document.getElementById('faqQuestionModal')).hide();
+                                form.reset();
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Pertanyaan Terkirim',
+                                    text: result.message,
+                                    confirmButtonText: 'OK'
+                                });
+                            } catch (error) {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Pengiriman Gagal',
+                                    text: error.message || 'Terjadi kesalahan. Silakan coba lagi.',
+                                    confirmButtonText: 'Coba Lagi'
+                                });
+                            } finally {
+                                submitButton.disabled = false;
+                                submitButton.textContent = originalButtonText;
+                            }
+                        });
+                    });
+                </script>
             </div>
         </div>
         <!--end::Row Accordion-->

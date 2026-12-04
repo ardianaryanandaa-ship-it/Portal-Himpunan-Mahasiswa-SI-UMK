@@ -58,8 +58,8 @@
 
 <?= $this->section('scripts') ?>
 <script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
+<script data-admin-modal-init>
+function initializeRecruitmentEditors() {
     const form = document.getElementById('recruitmentForm');
     if (!form) return;
 
@@ -71,7 +71,8 @@ document.addEventListener('DOMContentLoaded', function () {
     editors.forEach(function (config) {
         const container = document.querySelector(config.element);
         const hidden = document.querySelector(config.input);
-        if (!container || !hidden) return;
+        if (!container || !hidden || container.dataset.quillInitialized) return;
+        container.dataset.quillInitialized = 'true';
 
         const quill = new Quill(config.element, {
             theme: 'snow',
@@ -91,6 +92,12 @@ document.addEventListener('DOMContentLoaded', function () {
             hidden.value = quill.root.innerHTML;
         });
     });
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeRecruitmentEditors, { once: true });
+} else {
+    initializeRecruitmentEditors();
+}
 </script>
 <?= $this->endSection() ?>

@@ -22,7 +22,7 @@ class AuthFilter implements FilterInterface
 
         // Ambil ulang role dari database agar perubahan hak akses langsung berlaku.
         $user = model(PenggunaModel::class)
-            ->select('users.id, users.role_id, users.username, users.full_name, roles.slug AS role_slug, roles.name AS role_name')
+            ->select('users.id, users.role_id, users.username, users.full_name, users.avatar, roles.slug AS role_slug, roles.name AS role_name')
             ->join('roles', 'roles.id = users.role_id', 'left')
             ->where('users.id', $userId)
             ->where('users.is_active', 1)
@@ -51,6 +51,7 @@ class AuthFilter implements FilterInterface
             'user_id'       => $user['id'],
             'role_id'       => $user['role_id'],
             'user_name'     => $user['full_name'],
+            'user_avatar'   => $user['avatar'],
             'username'      => $user['username'],
             'role_slug'     => $user['role_slug'],
             'role_name'     => $user['role_name'] ?: role_label($user['role_slug']),

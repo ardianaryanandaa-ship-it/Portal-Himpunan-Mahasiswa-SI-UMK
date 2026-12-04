@@ -14,6 +14,7 @@ $routes->post('logout', 'Backend\AuthController::logout', ['filter' => 'auth']);
 
 // Form aspirasi publik (honeypot + throttler di controller)
 $routes->post('aspirasi', 'Backend\AspirasiController::store', ['filter' => 'honeypot']);
+$routes->post('faq/tanya', 'Backend\FaqController::submitQuestion', ['filter' => 'honeypot']);
 
 // Panel admin
 $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Backend'], static function ($routes) {
@@ -46,6 +47,15 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->post('(:num)/status', 'AspirasiController::updateStatus/$1', ['filter' => 'permission:aspirasi.manage']);
         $routes->post('(:num)/publish', 'AspirasiController::togglePublish/$1', ['filter' => 'permission:aspirasi.manage']);
         $routes->post('(:num)/delete', 'AspirasiController::delete/$1', ['filter' => 'permission:aspirasi.manage']);
+    });
+
+    $routes->group('faq', ['filter' => 'permission:faq.view'], static function ($routes) {
+        $routes->get('/', 'FaqController::index');
+        $routes->get('tambah', 'FaqController::create', ['filter' => 'permission:faq.manage']);
+        $routes->post('tambah', 'FaqController::store', ['filter' => 'permission:faq.manage']);
+        $routes->get('(:num)/edit', 'FaqController::edit/$1', ['filter' => 'permission:faq.manage']);
+        $routes->post('(:num)/edit', 'FaqController::update/$1', ['filter' => 'permission:faq.manage']);
+        $routes->post('(:num)/hapus', 'FaqController::delete/$1', ['filter' => 'permission:faq.manage']);
     });
 
     $routes->group('berita', ['filter' => 'permission:berita.view'], static function ($routes) {

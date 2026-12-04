@@ -129,6 +129,7 @@ class DatabaseSeeder extends Seeder
         $permissions = [
             'dashboard.view',
             'aspirasi.view', 'aspirasi.manage',
+            'faq.view', 'faq.manage',
             'berita.view', 'berita.manage',
             'galeri.view', 'galeri.manage',
             'struktur.view', 'struktur.manage',

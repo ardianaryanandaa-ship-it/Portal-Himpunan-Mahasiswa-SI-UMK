@@ -55,3 +55,19 @@
     </div>
 </form>
 <?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
+(function () {
+    const formSelector = 'form[action*="/admin/peran"][method="post"]';
+
+    document.addEventListener('submit', function (event) {
+        const form = event.target;
+        if (event.defaultPrevented || !(form instanceof HTMLFormElement) || !form.matches(formSelector)) return;
+
+        event.preventDefault();
+        window.BackendAjax.submitForm(form);
+    });
+})();
+</script>
+<?= $this->endSection() ?>

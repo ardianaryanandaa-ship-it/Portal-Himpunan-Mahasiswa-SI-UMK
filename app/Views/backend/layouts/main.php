@@ -27,9 +27,9 @@
         <?= $this->include('backend/layouts/partials/sidebar') ?>
 
         <div class="admin-main">
-            <?= $this->include('backend/layouts/partials/topbar') ?>
+            <?= $this->include('backend/layouts/partials/header') ?>
 
-            <main class="admin-content">
+            <main class="admin-content" id="adminContent">
                 <?php if ($message = session()->getFlashdata('message')): ?>
                     <div class="alert alert-success d-flex align-items-center" role="status">
                         <i class="ki-duotone ki-check-circle fs-2 text-success me-3"><span class="path1"></span><span class="path2"></span></i>
@@ -67,9 +67,24 @@
         </div>
     </div>
 
+    <div class="modal fade admin-ajax-modal" id="adminAjaxModal" tabindex="-1" aria-hidden="true" aria-labelledby="adminAjaxModalTitle">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title fs-4 fw-bold" id="adminAjaxModalTitle">Kelola Data</h2>
+                    <button type="button" class="btn btn-sm btn-icon btn-light" data-bs-dismiss="modal" aria-label="Tutup">
+                        <i class="ki-duotone ki-cross fs-2"><span class="path1"></span><span class="path2"></span></i>
+                    </button>
+                </div>
+                <div class="modal-body" id="adminAjaxModalBody"></div>
+            </div>
+        </div>
+    </div>
+
     <script src="<?= base_url('assets/plugins/global/plugins.bundle.js') ?>"></script>
     <script src="<?= base_url('assets/js/scripts.bundle.js') ?>"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="<?= base_url('assets/js/backend-ajax-helper.js') ?>"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const sidebar = document.getElementById('adminSidebar');
@@ -86,29 +101,6 @@
                 backdrop?.classList.toggle('show');
             });
             backdrop?.addEventListener('click', closeSidebar);
-
-            document.querySelectorAll('.js-confirm-submit').forEach(function (form) {
-                form.addEventListener('submit', function (event) {
-                    event.preventDefault();
-                    const submitButton = form.querySelector('[type="submit"]');
-                    Swal.fire({
-                        icon: 'question',
-                        title: form.dataset.confirmTitle || 'Konfirmasi',
-                        text: form.dataset.confirmText || 'Lanjutkan tindakan ini?',
-                        showCancelButton: true,
-                        confirmButtonText: form.dataset.confirmButton || 'Ya, lanjutkan',
-                        cancelButtonText: 'Batal',
-                        reverseButtons: true
-                    }).then(function (result) {
-                        if (!result.isConfirmed) return;
-                        if (submitButton) {
-                            submitButton.disabled = true;
-                            submitButton.innerHTML = 'Memproses...';
-                        }
-                        form.submit();
-                    });
-                });
-            });
         });
     </script>
     <?= $this->renderSection('scripts') ?>

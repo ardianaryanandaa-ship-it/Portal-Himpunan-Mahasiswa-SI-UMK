@@ -120,9 +120,165 @@ body.admin-body {
     background: #fff;
 }
 
+.admin-profile-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.admin-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-profile-trigger {
+    border: 0;
+    background: transparent;
+    text-align: left;
+}
+
+.admin-profile-trigger:hover,
+.admin-profile-trigger:focus-visible {
+    background: #f4f7fb;
+}
+
+.admin-profile-dropdown {
+    width: 270px;
+    max-width: calc(100vw - 1.5rem);
+    margin-top: .65rem !important;
+    padding: .5rem;
+    overflow: hidden;
+    border: 1px solid #e7edf4;
+    border-radius: .85rem;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, .14);
+}
+
+.admin-profile-dropdown-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .7rem;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.admin-profile-dropdown-identity {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-profile-dropdown-actions {
+    display: grid;
+    gap: .25rem;
+    padding-top: .45rem;
+}
+
+.admin-profile-dropdown-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: .75rem;
+    padding: .6rem .7rem;
+    border: 0;
+    border-radius: .6rem;
+    background: transparent;
+    color: #3f4254;
+    font-size: .875rem;
+    text-align: left;
+    text-decoration: none;
+}
+
+.admin-profile-dropdown-item:hover,
+.admin-profile-dropdown-item:focus-visible {
+    background: #f4f7fb;
+    color: #181c32;
+}
+
+.admin-profile-dropdown-icon {
+    display: flex;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: .55rem;
+    background: #eef6ff;
+    color: #3e97ff;
+}
+
+.admin-profile-dropdown-logout {
+    color: #f1416c;
+}
+
+.admin-profile-dropdown-logout .admin-profile-dropdown-icon {
+    background: #fff5f8;
+    color: #f1416c;
+}
+
+.admin-profile-dropdown-logout:hover,
+.admin-profile-dropdown-logout:focus-visible {
+    background: #fff5f8;
+    color: #d9214e;
+}
+
+.admin-ajax-modal .modal-content {
+    overflow: hidden;
+    border: 0;
+    border-radius: .9rem;
+    box-shadow: 0 1.5rem 4rem rgba(15, 23, 42, .2);
+}
+
+.admin-ajax-modal .modal-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom-color: #edf1f6;
+}
+
+.admin-ajax-modal .modal-body {
+    padding: 1.5rem;
+}
+
+.admin-ajax-modal .modal-body > .card,
+.admin-ajax-modal .modal-body > .row > [class*="col-"] > .card {
+    border-radius: .75rem;
+}
+
 .admin-content {
+    position: relative;
     flex: 1;
     padding: 1.5rem 1rem;
+    transition: opacity .18s ease;
+}
+
+.admin-content-refreshing {
+    opacity: .58;
+    pointer-events: none;
+}
+
+.admin-content-refresh-status {
+    position: absolute;
+    top: .75rem;
+    right: 1rem;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .65rem .9rem;
+    border: 1px solid #e7edf4;
+    border-radius: .65rem;
+    background: #fff;
+    box-shadow: 0 .4rem 1.2rem rgba(15, 23, 42, .1);
+    color: #5e6278;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-content {
+        transition: none;
+    }
 }
 
 @media (min-width: 992px) {

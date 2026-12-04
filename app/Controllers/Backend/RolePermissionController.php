@@ -11,6 +11,8 @@ class RolePermissionController extends BaseController
         'dashboard.view'    => 'Dashboard',
         'aspirasi.view'     => 'Lihat aspirasi',
         'aspirasi.manage'   => 'Kelola aspirasi',
+        'faq.view'          => 'Lihat FAQ',
+        'faq.manage'        => 'Kelola FAQ',
         'berita.view'       => 'Lihat berita',
         'berita.manage'     => 'Kelola berita',
         'galeri.view'       => 'Lihat galeri',

@@ -142,3 +142,35 @@ $cards = [
 </div>
 
 <?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
+(function () {
+    const aspirationPath = new URL(<?= json_encode(site_url('admin/aspirasi')) ?>, window.location.href).pathname.replace(/\/$/, '');
+    const formSelector = 'form[action*="/admin/aspirasi/"][method="post"]';
+
+    function isAspirationsDetailLink(link) {
+        const path = new URL(link.href, window.location.href).pathname;
+        return path.startsWith(aspirationPath + '/') && /^\d+\/?$/.test(path.slice(aspirationPath.length + 1));
+    }
+
+    document.addEventListener('click', function (event) {
+        const target = event.target instanceof Element ? event.target : event.target.parentElement;
+        const link = target && target.closest('a[href]');
+        if (!link || !isAspirationsDetailLink(link) || event.defaultPrevented || link.target) return;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        window.BackendAjax.openModal(link.href);
+    });
+
+    document.addEventListener('submit', function (event) {
+        const form = event.target;
+        if (event.defaultPrevented || !(form instanceof HTMLFormElement) || !form.matches(formSelector)) return;
+
+        event.preventDefault();
+        window.BackendAjax.submitForm(form);
+    });
+})();
+</script>
+<?= $this->endSection() ?>

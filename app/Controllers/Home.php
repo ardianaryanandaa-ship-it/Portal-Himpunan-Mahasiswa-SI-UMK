@@ -6,6 +6,7 @@ use App\Controllers\Backend\GalleryController;
 use App\Libraries\LandingPageContent;
 use App\Models\AspirasiModel;
 use App\Models\EventModel;
+use App\Models\FaqModel;
 use App\Models\NewsModel;
 use App\Models\WorkProgramModel;
 
@@ -18,6 +19,11 @@ class Home extends BaseController
             ->where('deleted_at', null)
             ->orderBy('published_at', 'DESC')
             ->findAll(3);
+        $faqs = model(FaqModel::class)
+            ->where('status', 'published')
+            ->orderBy('sort_order', 'ASC')
+            ->orderBy('id', 'ASC')
+            ->findAll();
         $galleryData = GalleryController::publishedForLanding();
 
         $latestNews = model(NewsModel::class)
@@ -52,8 +58,8 @@ class Home extends BaseController
             'galleries' => $galleryData['galleries'],
             'hasGalleryRecords' => $galleryData['hasGalleryRecords'],
             'galleryItems' => $galleryData['galleryItems'],
-            'faqs' => [],
-            'hasFaqRecords' => false,
+            'faqs' => $faqs,
+            'hasFaqRecords' => ! empty($faqs),
             'publishedAspirations' => $publishedAspirations,
         ]);
     }

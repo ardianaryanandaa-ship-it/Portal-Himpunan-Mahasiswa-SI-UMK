@@ -83,3 +83,30 @@
     </div>
 </div>
 <?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
+(function () {
+    const linkSelector = 'a[href*="/admin/proker/tambah"], a[href*="/admin/proker/"][href*="/edit"]';
+    const formSelector = 'form[action*="/admin/proker/"][method="post"]';
+
+    document.addEventListener('click', function (event) {
+        const target = event.target instanceof Element ? event.target : event.target.parentElement;
+        const link = target && target.closest(linkSelector);
+        if (!link || event.defaultPrevented || link.target || link.hasAttribute('download')) return;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        window.BackendAjax.openModal(link.href);
+    });
+
+    document.addEventListener('submit', function (event) {
+        const form = event.target;
+        if (event.defaultPrevented || !(form instanceof HTMLFormElement) || !form.matches(formSelector)) return;
+
+        event.preventDefault();
+        window.BackendAjax.submitForm(form);
+    });
+})();
+</script>
+<?= $this->endSection() ?>
