@@ -2,8 +2,8 @@
 
 <?= $this->section('content') ?>
     <div class="text-start mb-10">
-        <h1 class="text-gray-900 mb-3">Masuk ke Panel</h1>
-        <div class="text-gray-500 fw-semibold fs-6">Gunakan username atau email dan kata sandi akun pengurus.</div>
+        <h1 class="auth-login-heading">Masuk ke Panel</h1>
+        <div class="auth-login-description">Gunakan username atau email dan kata sandi akun pengurus.</div>
     </div>
 
     <?php if ($message = session()->getFlashdata('error')): ?>
@@ -22,7 +22,7 @@
         <div class="alert alert-success" role="status"><?= esc($message) ?></div>
     <?php endif; ?>
 
-    <form method="post" action="<?= site_url('login') ?>">
+    <form method="post" action="<?= site_url('login') ?>" class="auth-login-form">
         <?= csrf_field() ?>
 
         <div class="fv-row mb-8">
@@ -37,10 +37,10 @@
                    required maxlength="255" autocomplete="current-password">
         </div>
 
-        <button type="submit" class="btn btn-lg btn-primary w-100">Masuk</button>
+        <button type="submit" class="btn btn-lg btn-primary w-100 auth-login-submit">Masuk</button>
     </form>
 
     <div class="text-center mt-8">
-        <a href="<?= site_url('/') ?>" class="text-muted text-hover-primary fs-7">&larr; Kembali ke halaman utama</a>
+        <a href="<?= site_url('/') ?>" class="auth-login-back fs-7">&larr; Kembali ke halaman utama</a>
     </div>
 <?= $this->endSection() ?>

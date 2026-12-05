@@ -24,7 +24,7 @@ class Organization extends BaseConfig
     public string $youtube = 'https://youtube.com/@himasi.umk';
     public string $github = 'https://github.com/himasi-umk';
     public string $tiktok = '';
-    public string $logo = 'gambar/images-removebg-preview.png';
+    public string $logo = 'gambar/images.png';
     public string $favicon = 'favicon.ico';
 
     /**

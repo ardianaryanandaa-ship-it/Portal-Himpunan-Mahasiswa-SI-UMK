@@ -61,7 +61,7 @@ $isActive     = static fn (string $prefix): bool => $currentUri === $prefix || s
 
         <?php if (has_permission('struktur.view')): ?>
             <a class="admin-link <?= $isActive('admin/divisi') ? 'active' : '' ?>" href="<?= site_url('admin/divisi') ?>">
-                <i class="ki-duotone ki-hierarchy-2"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+                <i class="ki-duotone ki-tree"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
                 Struktur Organisasi
             </a>
         <?php endif; ?>
