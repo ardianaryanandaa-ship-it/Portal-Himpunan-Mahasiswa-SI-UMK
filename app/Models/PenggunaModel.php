@@ -16,6 +16,7 @@ class PenggunaModel extends Model
         'role_id',
         'username',
         'email',
+        'whatsapp_number',
         'password',
         'full_name',
         'avatar',

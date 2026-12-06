@@ -28,7 +28,7 @@ $organization = config('Organization');
 <body id="kt_body" class="auth-page">
     <div class="auth-shell d-flex flex-column flex-lg-row">
         <main class="auth-form-panel" aria-label="Formulir autentikasi">
-            <div class="auth-form-content">
+            <div class="auth-form-content <?= esc($authLayoutClass ?? '', 'attr') ?>">
                 <a href="<?= site_url('/') ?>" class="auth-form-brand">
                     <span class="auth-form-brand-logo">
                         <img src="<?= esc($organization->logoUrl(), 'attr') ?>" alt="Logo <?= esc($organization->name, 'attr') ?>">
@@ -65,6 +65,50 @@ $organization = config('Organization');
     <!--begin::Global Javascript Bundle-->
     <script src="<?= base_url('assets/plugins/global/plugins.bundle.js') ?>"></script>
     <script src="<?= base_url('assets/js/scripts.bundle.js') ?>"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <?php if ($popupSuccess = session()->getFlashdata('popup_success')): ?>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Kode Terkirim',
+                    text: <?= json_encode((string) $popupSuccess) ?>,
+                    confirmButtonText: 'Masukkan Kode',
+                    confirmButtonColor: '#087f9d'
+                });
+            });
+        </script>
+    <?php endif; ?>
+    <?php if ($popupError = session()->getFlashdata('popup_error')): ?>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Pengiriman Gagal',
+                    text: <?= json_encode((string) $popupError) ?>,
+                    confirmButtonText: 'Tutup',
+                    confirmButtonColor: '#dc3545'
+                });
+            });
+        </script>
+    <?php endif; ?>
+    <script>
+        document.querySelectorAll('[data-password-toggle]').forEach(function (toggle) {
+            toggle.addEventListener('click', function () {
+                var input = document.getElementById(toggle.dataset.passwordToggle);
+                if (!input) {
+                    return;
+                }
+
+                var isVisible = input.type === 'text';
+                input.type = isVisible ? 'password' : 'text';
+                toggle.setAttribute('aria-pressed', isVisible ? 'false' : 'true');
+                toggle.setAttribute('aria-label', isVisible ? 'Tampilkan kata sandi' : 'Sembunyikan kata sandi');
+                toggle.classList.toggle('is-active', !isVisible);
+                input.focus();
+            });
+        });
+    </script>
     <?= $this->renderSection('js') ?>
 </body>
 </html>

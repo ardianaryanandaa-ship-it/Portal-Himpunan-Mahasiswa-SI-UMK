@@ -12,12 +12,12 @@ class Organization extends BaseConfig
     public string $name = 'HIMA SI';
     public string $fullName = 'Himpunan Mahasiswa Sistem Informasi';
     public string $tagline = 'Bersama Membangun Generasi Digital';
-    public string $period = '2025/2026';
+    public string $period = '2026/2027';
     public string $university = 'Universitas Muria Kudus';
     public string $faculty = 'Fakultas Teknik';
     public string $programStudy = 'Sistem Informasi';
     public string $email = 'himasi@umk.ac.id';
-    public string $whatsapp = '6281234567890';
+    public string $whatsapp = '6289501225205';
     public string $address = 'Gedung PKM Lantai 2, Kampus UMK Gondangmanis, Bae, Kudus, Jawa Tengah 59327';
     public string $mapsUrl = 'https://maps.google.com/?q=Universitas+Muria+Kudus';
     public string $instagram = 'https://instagram.com/himasi.umk';

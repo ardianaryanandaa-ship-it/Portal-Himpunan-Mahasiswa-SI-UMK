@@ -15,9 +15,11 @@ final class PermissionFilterTest extends CIUnitTestCase
     {
         parent::setUp();
 
+        config('Encryption')->key = 'unit-test-permission-encryption-key';
+        helper('auth');
         session()->set([
             'role_slug'   => 'user',
-            'permissions' => ['aspirasi.view'],
+            'permissions' => [encrypt_permission('aspirasi.view')],
         ]);
     }
 
@@ -35,6 +37,15 @@ final class PermissionFilterTest extends CIUnitTestCase
         $result = (new PermissionFilter())->before($request, ['aspirasi.view']);
 
         $this->assertNull($result);
+    }
+
+    public function testPermissionIsEncryptedInSessionAndStillAuthorized(): void
+    {
+        $encryptedPermission = session('permissions')[0];
+
+        $this->assertNotSame('aspirasi.view', $encryptedPermission);
+        $this->assertSame('aspirasi.view', decrypt_permission($encryptedPermission));
+        $this->assertTrue(has_permission('aspirasi.view'));
     }
 
     public function testReturns403WhenPermissionIsNotAssigned(): void

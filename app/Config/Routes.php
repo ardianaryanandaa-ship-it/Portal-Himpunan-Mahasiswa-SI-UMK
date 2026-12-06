@@ -11,6 +11,9 @@ $routes->get('landing', 'Home::index', ['as' => 'landing', 'filter' => 'honeypot
 $routes->get('login', 'Backend\AuthController::showLoginForm');
 $routes->post('login', 'Backend\AuthController::attemptLogin');
 $routes->post('logout', 'Backend\AuthController::logout', ['filter' => 'auth']);
+$routes->get('lupa-sandi', 'Backend\AuthController::showForgotPassword');
+$routes->get('daftar-akun', 'Backend\AuthController::showRegistration');
+$routes->post('daftar-akun', 'Backend\AuthController::register');
 
 // Form aspirasi publik (honeypot + throttler di controller)
 $routes->post('aspirasi', 'Backend\AspirasiController::store', ['filter' => 'honeypot']);

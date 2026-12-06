@@ -27,6 +27,25 @@ if (! function_exists('is_logged_in')) {
     }
 }
 
+if (! function_exists('encrypt_permission')) {
+    function encrypt_permission(string $permission): string
+    {
+        return base64_encode(service('encrypter')->encrypt($permission));
+    }
+}
+
+if (! function_exists('decrypt_permission')) {
+    function decrypt_permission(string $permission): string
+    {
+        $encrypted = base64_decode($permission, true);
+        if ($encrypted === false) {
+            throw new InvalidArgumentException('Format permission terenkripsi tidak valid.');
+        }
+
+        return service('encrypter')->decrypt($encrypted);
+    }
+}
+
 if (! function_exists('has_role')) {
     /**
      * Cek apakah pengguna memiliki salah satu role yang diminta.
@@ -46,7 +65,12 @@ if (! function_exists('has_permission')) {
             return true;
         }
 
-        $permissions = (array) session('permissions');
+        $permissions = [];
+        foreach ((array) session('permissions') as $encryptedPermission) {
+            if (is_string($encryptedPermission)) {
+                $permissions[] = decrypt_permission($encryptedPermission);
+            }
+        }
 
         if (in_array($permission, $permissions, true)) {
             return true;
@@ -78,3 +102,24 @@ if (! function_exists('organization')) {
         return config(Organization::class);
     }
 }
+
+if (! function_exists('normalize_whatsapp_number')) {
+    function normalize_whatsapp_number(string $number): ?string
+    {
+        $number = trim($number);
+        $digits = preg_replace('/\D+/', '', $number) ?? '';
+
+        if (str_starts_with($number, '+')) {
+            // Keep the supplied international country code.
+        } elseif (str_starts_with($digits, '0')) {
+            $digits = '62' . substr($digits, 1);
+        } elseif (str_starts_with($digits, '8')) {
+            $digits = '62' . $digits;
+        } elseif (! str_starts_with($digits, '62')) {
+            return null;
+        }
+
+        return preg_match('/^[1-9][0-9]{9,14}$/', $digits) === 1 ? $digits : null;
+    }
+}
+

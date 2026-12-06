@@ -2,6 +2,7 @@
 
 namespace App\Filters;
 
+use App\Controllers\Backend\RolePermissionController;
 use App\Models\PenggunaModel;
 use CodeIgniter\Filters\FilterInterface;
 use CodeIgniter\HTTP\RequestInterface;
@@ -34,10 +35,12 @@ class AuthFilter implements FilterInterface
             return redirect()->to(site_url('login'))->with('error', 'Sesi berakhir. Silakan masuk kembali.');
         }
 
-        $permissions = [];
+        $permissionNames = [];
         $db = db_connect();
-        if ($db->tableExists('role_permissions')) {
-            $permissions = array_column(
+        if ($user['role_slug'] === 'super-admin') {
+            $permissionNames = array_keys(RolePermissionController::PERMISSIONS);
+        } elseif ($db->tableExists('role_permissions')) {
+            $permissionNames = array_column(
                 $db->table('role_permissions')
                     ->select('permission')
                     ->where('role_id', (int) $user['role_id'])
@@ -46,6 +49,7 @@ class AuthFilter implements FilterInterface
                 'permission'
             );
         }
+        $permissions = array_map('encrypt_permission', $permissionNames);
 
         $session->set([
             'user_id'       => $user['id'],

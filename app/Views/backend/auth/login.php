@@ -32,15 +32,28 @@
         </div>
 
         <div class="fv-row mb-8">
-            <label for="password" class="form-label fs-6 fw-bold text-gray-900">Kata sandi</label>
-            <input id="password" name="password" type="password" class="form-control form-control-lg form-control-solid"
-                   required maxlength="255" autocomplete="current-password">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <label for="password" class="form-label fs-6 fw-bold text-gray-900 mb-0">Kata sandi</label>
+                <a href="<?= site_url('lupa-sandi') ?>" class="auth-login-link">Lupa sandi?</a>
+            </div>
+            <div class="auth-password-field">
+                <input id="password" name="password" type="password" class="form-control form-control-lg form-control-solid"
+                       required maxlength="255" autocomplete="current-password">
+                <button type="button" class="auth-password-toggle" data-password-toggle="password" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                    <i class="ki-duotone ki-eye fs-4"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+                </button>
+            </div>
         </div>
 
         <button type="submit" class="btn btn-lg btn-primary w-100 auth-login-submit">Masuk</button>
     </form>
 
-    <div class="text-center mt-8">
+    <div class="auth-register-prompt text-center mt-7">
+        Belum punya akun?
+        <a href="<?= site_url('daftar-akun') ?>" class="auth-login-link">Daftar akun</a>
+    </div>
+
+    <div class="text-center mt-6">
         <a href="<?= site_url('/') ?>" class="auth-login-back fs-7">&larr; Kembali ke halaman utama</a>
     </div>
 <?= $this->endSection() ?>
