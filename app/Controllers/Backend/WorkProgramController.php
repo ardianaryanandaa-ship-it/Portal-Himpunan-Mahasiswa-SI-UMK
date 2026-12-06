@@ -24,8 +24,7 @@ class WorkProgramController extends BaseController
 
         return view('backend/programs/index', [
             'title'      => 'Program Kerja',
-            'programs'   => $model->orderBy('work_programs.target_date', 'ASC')->paginate(12, 'proker'),
-            'pager'      => $model->pager,
+            'programs'   => $model->orderBy('work_programs.target_date', 'ASC')->findAll(),
             'divisions'  => model(DivisionModel::class)->orderBy('sort_order', 'ASC')->findAll(),
             'status'     => $status,
             'divisionId' => $divisionId,

@@ -38,43 +38,46 @@
         <h2 class="card-title fw-bold">Daftar Aspirasi</h2>
     </div>
     <div class="card-body pt-2">
-        <form method="get" action="<?= site_url('admin/aspirasi') ?>" class="row g-3 mb-5">
-            <div class="col-md-4">
-                <input type="search" name="q" value="<?= esc($keyword) ?>" class="form-control form-control-solid" placeholder="Cari subjek, pesan, nama, NIM...">
-            </div>
-            <div class="col-md-3">
-                <select name="status" class="form-select form-select-solid">
-                    <option value="">Semua status</option>
-                    <?php foreach ($statuses as $value => $label): ?>
-                        <option value="<?= esc($value, 'attr') ?>" <?= $filterStatus === $value ? 'selected' : '' ?>><?= esc($label) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            <div class="col-md-3">
-                <select name="category" class="form-select form-select-solid">
-                    <option value="">Semua kategori</option>
-                    <?php foreach ($categories as $value => $label): ?>
-                        <option value="<?= esc($value, 'attr') ?>" <?= $filterCategory === $value ? 'selected' : '' ?>><?= esc($label) ?></option>
-                    <?php endforeach; ?>
-                </select>
-            </div>
-            <div class="col-md-2 d-flex gap-2">
-                <button type="submit" class="btn btn-primary flex-grow-1">Filter</button>
-                <a href="<?= site_url('admin/aspirasi') ?>" class="btn btn-light">Reset</a>
-            </div>
+        <form method="get" action="<?= site_url('admin/aspirasi') ?>" class="admin-filter-form">
+            <input type="search" name="q" value="<?= esc($keyword) ?>" class="form-control form-control-sm form-control-solid" placeholder="Cari subjek, pesan, nama, NIM...">
+            <select name="status" class="form-select form-select-sm form-select-solid">
+                <option value="">Semua status</option>
+                <?php foreach ($statuses as $value => $label): ?>
+                    <option value="<?= esc($value, 'attr') ?>" <?= $filterStatus === $value ? 'selected' : '' ?>><?= esc($label) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <select name="category" class="form-select form-select-sm form-select-solid">
+                <option value="">Semua kategori</option>
+                <?php foreach ($categories as $value => $label): ?>
+                    <option value="<?= esc($value, 'attr') ?>" <?= $filterCategory === $value ? 'selected' : '' ?>><?= esc($label) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+            <a href="<?= site_url('admin/aspirasi') ?>" class="btn btn-sm btn-light">Reset</a>
         </form>
 
+        <?php if (has_permission('aspirasi.manage')): ?>
+            <?= view('backend/layouts/partials/selection_toolbar', ['action' => site_url('admin/aspirasi/hapus-pilihan')]) ?>
+        <?php endif; ?>
         <div class="table-responsive">
-            <table class="table table-row-dashed align-middle gy-5">
+            <table class="table table-row-dashed align-middle gy-5 js-admin-datatable" <?= has_permission('aspirasi.manage') ? 'data-selection-url="' . esc(site_url('admin/aspirasi/hapus-pilihan'), 'attr') . '"' : '' ?>>
                 <thead>
                     <tr class="fw-bold fs-8 text-uppercase text-gray-500">
+                        <?php if (has_permission('aspirasi.manage')): ?>
+                            <th class="no-sort admin-select-column">
+                                <label class="admin-select-all">
+                                    <input type="checkbox" class="form-check-input" data-select-all aria-label="Pilih semua aspirasi" <?= $aspirations === [] ? 'disabled' : '' ?>>
+                                    <span>Pilih</span>
+                                </label>
+                            </th>
+                        <?php endif; ?>
                         <th>Tanggal</th>
                         <th>Pengirim</th>
                         <th>Judul</th>
                         <th>Kategori</th>
                         <th>Status</th>
                         <th>Tampilan</th>
-                        <th class="text-end">Aksi</th>
+                        <th class="text-end no-sort">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -84,6 +87,9 @@
                         $sender = (int) $aspiration['is_anonymous'] === 1 ? 'Anonim' : ($aspiration['name'] ?: 'Tanpa Nama');
                         ?>
                         <tr>
+                            <?php if (has_permission('aspirasi.manage')): ?>
+                                <td class="admin-select-column"><input type="checkbox" class="form-check-input" data-row-select value="<?= (int) $aspiration['id'] ?>" aria-label="Pilih aspirasi"></td>
+                            <?php endif; ?>
                             <td class="text-gray-700 fs-7"><?= esc(date('d/m/Y H:i', strtotime($aspiration['created_at']))) ?></td>
                             <td>
                                 <div class="fw-bold text-gray-900"><?= esc($sender) ?></div>
@@ -102,17 +108,18 @@
                                 <?php endif; ?>
                             </td>
                             <td class="text-end">
-                                <a href="<?= site_url('admin/aspirasi/' . $aspiration['id']) ?>" class="btn btn-sm btn-light-primary">Detail</a>
+                                <a href="<?= site_url('admin/aspirasi/' . $aspiration['id']) ?>" class="btn btn-sm btn-icon btn-light-primary" title="Lihat detail" aria-label="Lihat detail aspirasi <?= esc($aspiration['subject'], 'attr') ?>">
+                                    <i class="ki-duotone ki-eye fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+                                </a>
                             </td>
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($aspirations === []): ?>
-                        <tr><td colspan="7" class="text-center text-muted py-10">Tidak ada aspirasi sesuai filter.</td></tr>
+                        <tr><td colspan="<?= has_permission('aspirasi.manage') ? '8' : '7' ?>" class="text-center text-muted py-10">Tidak ada aspirasi sesuai filter.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>
         </div>
-        <div class="mt-5"><?= $pager->links() ?></div>
     </div>
 </div>
 <?= $this->endSection() ?>

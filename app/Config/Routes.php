@@ -35,6 +35,7 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->post('(:num)/edit', 'UserController::update/$1');
         $routes->post('(:num)/toggle', 'UserController::toggleActive/$1');
         $routes->post('(:num)/hapus', 'UserController::delete/$1');
+        $routes->post('hapus-pilihan', 'SelectionController::users');
         $routes->post('(:num)/reset-password', 'UserController::resetPassword/$1');
     });
 
@@ -50,6 +51,7 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->post('(:num)/status', 'AspirasiController::updateStatus/$1', ['filter' => 'permission:aspirasi.manage']);
         $routes->post('(:num)/publish', 'AspirasiController::togglePublish/$1', ['filter' => 'permission:aspirasi.manage']);
         $routes->post('(:num)/delete', 'AspirasiController::delete/$1', ['filter' => 'permission:aspirasi.manage']);
+        $routes->post('hapus-pilihan', 'SelectionController::aspirations', ['filter' => 'permission:aspirasi.manage']);
     });
 
     $routes->group('faq', ['filter' => 'permission:faq.view'], static function ($routes) {
@@ -59,6 +61,7 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->get('(:num)/edit', 'FaqController::edit/$1', ['filter' => 'permission:faq.manage']);
         $routes->post('(:num)/edit', 'FaqController::update/$1', ['filter' => 'permission:faq.manage']);
         $routes->post('(:num)/hapus', 'FaqController::delete/$1', ['filter' => 'permission:faq.manage']);
+        $routes->post('hapus-pilihan', 'SelectionController::faqs', ['filter' => 'permission:faq.manage']);
     });
 
     $routes->group('berita', ['filter' => 'permission:berita.view'], static function ($routes) {
@@ -68,6 +71,7 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->get('(:num)/edit', 'NewsController::edit/$1', ['filter' => 'permission:berita.manage']);
         $routes->post('(:num)/edit', 'NewsController::update/$1', ['filter' => 'permission:berita.manage']);
         $routes->post('(:num)/hapus', 'NewsController::delete/$1', ['filter' => 'permission:berita.manage']);
+        $routes->post('hapus-pilihan', 'SelectionController::news', ['filter' => 'permission:berita.manage']);
     });
 
     $routes->group('galeri', ['filter' => 'permission:galeri.view'], static function ($routes) {
@@ -87,6 +91,7 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->get('(:num)/edit', 'DivisionController::edit/$1', ['filter' => 'permission:struktur.manage']);
         $routes->post('(:num)/edit', 'DivisionController::update/$1', ['filter' => 'permission:struktur.manage']);
         $routes->post('(:num)/hapus', 'DivisionController::delete/$1', ['filter' => 'permission:struktur.manage']);
+        $routes->post('hapus-pilihan', 'SelectionController::divisions', ['filter' => 'permission:struktur.manage']);
 
         $routes->get('anggota', 'MemberController::index');
         $routes->get('anggota/tambah', 'MemberController::create', ['filter' => 'permission:struktur.manage']);
@@ -95,6 +100,7 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->post('anggota/(:num)/edit', 'MemberController::update/$1', ['filter' => 'permission:struktur.manage']);
         $routes->post('anggota/(:num)/toggle', 'MemberController::toggleActive/$1', ['filter' => 'permission:struktur.manage']);
         $routes->post('anggota/(:num)/hapus', 'MemberController::delete/$1', ['filter' => 'permission:struktur.manage']);
+        $routes->post('anggota/hapus-pilihan', 'SelectionController::members', ['filter' => 'permission:struktur.manage']);
     });
 
     $routes->group('proker', ['filter' => 'permission:proker.view'], static function ($routes) {
@@ -104,6 +110,7 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->get('(:num)/edit', 'WorkProgramController::edit/$1', ['filter' => 'permission:proker.manage']);
         $routes->post('(:num)/edit', 'WorkProgramController::update/$1', ['filter' => 'permission:proker.manage']);
         $routes->post('(:num)/hapus', 'WorkProgramController::delete/$1', ['filter' => 'permission:proker.manage']);
+        $routes->post('hapus-pilihan', 'SelectionController::workPrograms', ['filter' => 'permission:proker.manage']);
     });
 
     $routes->get('event', 'EventController::index', ['filter' => 'permission:event.view']);
@@ -112,6 +119,7 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
     $routes->get('event/(:num)/edit', 'EventController::edit/$1', ['filter' => 'permission:event.manage']);
     $routes->post('event/(:num)/edit', 'EventController::update/$1', ['filter' => 'permission:event.manage']);
     $routes->post('event/(:num)/hapus', 'EventController::delete/$1', ['filter' => 'permission:event.manage']);
+    $routes->post('event/hapus-pilihan', 'SelectionController::events', ['filter' => 'permission:event.manage']);
 
     $routes->group('rekrutmen', ['filter' => 'permission:rekrutmen.view'], static function ($routes) {
         $routes->get('/', 'RecruitmentController::index');
@@ -120,5 +128,6 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->get('(:num)/edit', 'RecruitmentController::edit/$1', ['filter' => 'permission:rekrutmen.manage']);
         $routes->post('(:num)/edit', 'RecruitmentController::update/$1', ['filter' => 'permission:rekrutmen.manage']);
         $routes->post('(:num)/hapus', 'RecruitmentController::delete/$1', ['filter' => 'permission:rekrutmen.manage']);
+        $routes->post('hapus-pilihan', 'SelectionController::recruitmentPeriods', ['filter' => 'permission:rekrutmen.manage']);
     });
 });

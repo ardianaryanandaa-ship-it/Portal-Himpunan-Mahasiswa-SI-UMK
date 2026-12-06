@@ -32,8 +32,7 @@ class UserController extends BaseController
 
         return view('backend/users/index', [
             'title'   => 'Kelola Pengguna',
-            'users'   => $model->orderBy('users.full_name', 'ASC')->paginate(10, 'users'),
-            'pager'   => $model->pager,
+            'users'   => $model->orderBy('users.full_name', 'ASC')->findAll(),
             'keyword' => $keyword,
         ]);
     }

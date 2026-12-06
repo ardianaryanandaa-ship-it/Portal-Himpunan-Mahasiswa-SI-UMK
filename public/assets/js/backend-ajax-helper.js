@@ -92,6 +92,7 @@
             const pageTitle = sourceDocument.querySelector('title');
             if (pageTitle) document.title = pageTitle.textContent;
             updateCsrfInputs(sourceDocument);
+            document.dispatchEvent(new CustomEvent('admin:content-refreshed'));
             notifySuccess(successMessage);
         } finally {
             currentContent.classList.remove('admin-content-refreshing');

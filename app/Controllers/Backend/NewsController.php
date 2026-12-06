@@ -27,8 +27,7 @@ class NewsController extends BaseController
 
         return view('backend/news/index', [
             'title'   => 'Kelola Berita',
-            'news'    => $model->orderBy('created_at', 'DESC')->paginate(10, 'news'),
-            'pager'   => $model->pager,
+            'news'    => $model->orderBy('created_at', 'DESC')->findAll(),
             'keyword' => $keyword,
             'status'  => $status,
         ]);

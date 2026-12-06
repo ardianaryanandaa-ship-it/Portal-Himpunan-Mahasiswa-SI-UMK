@@ -27,8 +27,7 @@ class FaqController extends BaseController
 
         return view('backend/faq/index', [
             'title'   => 'Kelola FAQ',
-            'faqs'    => $model->orderBy('sort_order', 'ASC')->orderBy('id', 'DESC')->paginate(10, 'faqs'),
-            'pager'   => $model->pager,
+            'faqs'    => $model->orderBy('sort_order', 'ASC')->orderBy('id', 'DESC')->findAll(),
             'keyword' => $keyword,
             'status'  => $status,
         ]);

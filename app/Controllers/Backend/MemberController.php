@@ -29,8 +29,7 @@ class MemberController extends BaseController
 
         return view('backend/members/index', [
             'title'      => 'Anggota Organisasi',
-            'members'    => $model->orderBy('members.division_id', 'ASC')->orderBy('members.sort_order', 'ASC')->paginate(15, 'anggota'),
-            'pager'      => $model->pager,
+            'members'    => $model->orderBy('members.division_id', 'ASC')->orderBy('members.sort_order', 'ASC')->findAll(),
             'divisions'  => model(DivisionModel::class)->orderBy('sort_order', 'ASC')->findAll(),
             'divisionId' => $divisionId,
             'keyword'    => $keyword,

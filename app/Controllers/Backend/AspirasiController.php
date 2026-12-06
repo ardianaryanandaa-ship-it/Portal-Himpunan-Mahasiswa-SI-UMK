@@ -124,12 +124,11 @@ class AspirasiController extends BaseController
             $model->where('category', $category);
         }
 
-        $aspirations = $model->orderBy('created_at', 'DESC')->paginate(10, 'aspirasi');
+        $aspirations = $model->orderBy('created_at', 'DESC')->findAll();
 
         return view('backend/aspirasi/index', [
             'title'        => 'Kelola Aspirasi',
             'aspirations'  => $aspirations,
-            'pager'        => $model->pager,
             'keyword'      => $keyword,
             'filterStatus' => $status,
             'filterCategory' => $category,

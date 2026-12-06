@@ -10,9 +10,9 @@
 <div class="card card-flush">
     <div class="card-header border-0 pt-6 flex-wrap gap-3">
         <h2 class="card-title fw-bold">Daftar Event</h2>
-        <form method="get" class="d-flex flex-wrap gap-2">
+        <form method="get" class="admin-filter-form">
             <input type="search" name="q" value="<?= esc($keyword) ?>" class="form-control form-control-sm form-control-solid" placeholder="Cari judul/lokasi...">
-            <select name="status" class="form-select form-select-sm form-select-solid" style="width:auto">
+            <select name="status" class="form-select form-select-sm form-select-solid">
                 <option value="">Semua status</option>
                 <?php foreach ($statuses as $value => $label): ?>
                     <option value="<?= esc($value, 'attr') ?>" <?= $status === $value ? 'selected' : '' ?>><?= esc($label) ?></option>
@@ -23,19 +23,33 @@
         </form>
     </div>
     <div class="card-body pt-0">
+        <?php if (has_permission('event.manage')): ?>
+            <?= view('backend/layouts/partials/selection_toolbar', ['action' => site_url('admin/event/hapus-pilihan')]) ?>
+        <?php endif; ?>
         <div class="table-responsive">
-            <table class="table table-row-dashed gy-5 align-middle">
+            <table class="table table-row-dashed gy-5 align-middle js-admin-datatable" <?= has_permission('event.manage') ? 'data-selection-url="' . esc(site_url('admin/event/hapus-pilihan'), 'attr') . '"' : '' ?>>
                 <thead>
                     <tr class="fw-bold fs-8 text-uppercase text-gray-500">
+                        <?php if (has_permission('event.manage')): ?>
+                            <th class="no-sort admin-select-column">
+                                <label class="admin-select-all">
+                                    <input type="checkbox" class="form-check-input" data-select-all aria-label="Pilih semua event" <?= $events === [] ? 'disabled' : '' ?>>
+                                    <span>Pilih</span>
+                                </label>
+                            </th>
+                        <?php endif; ?>
                         <th>Event</th>
                         <th>Jadwal</th>
                         <th>Status</th>
-                        <th class="text-end">Aksi</th>
+                        <th class="text-end no-sort">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($events as $event): ?>
                         <tr>
+                            <?php if (has_permission('event.manage')): ?>
+                                <td class="admin-select-column"><input type="checkbox" class="form-check-input" data-row-select value="<?= (int) $event['id'] ?>" aria-label="Pilih event"></td>
+                            <?php endif; ?>
                             <td>
                                 <div class="d-flex align-items-center gap-3">
                                     <?php if (! empty($event['poster'])): ?>
@@ -69,10 +83,14 @@
                             <td class="text-end">
                                 <div class="d-flex justify-content-end flex-wrap gap-2">
                                     <?php if (has_permission('event.manage')): ?>
-                                        <a href="<?= site_url('admin/event/' . $event['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                                        <a href="<?= site_url('admin/event/' . $event['id'] . '/edit') ?>" class="btn btn-sm btn-icon btn-light-primary" title="Edit" aria-label="Edit event <?= esc($event['title'], 'attr') ?>">
+                                            <i class="ki-duotone ki-notepad-edit fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                        </a>
                                         <form method="post" action="<?= site_url('admin/event/' . $event['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus event?" data-confirm-text="Event akan dihapus (soft delete) beserta datanya tidak lagi tampil." data-confirm-button="Ya, hapus">
                                             <?= csrf_field() ?>
-                                            <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                            <button type="submit" class="btn btn-sm btn-icon btn-light-danger" title="Hapus" aria-label="Hapus event <?= esc($event['title'], 'attr') ?>">
+                                                <i class="ki-duotone ki-trash fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                            </button>
                                         </form>
                                     <?php endif; ?>
                                 </div>
@@ -80,12 +98,11 @@
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($events === []): ?>
-                        <tr><td colspan="4" class="text-center text-muted py-10">Belum ada event.</td></tr>
+                        <tr><td colspan="<?= has_permission('event.manage') ? '5' : '4' ?>" class="text-center text-muted py-10">Belum ada event.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>
         </div>
-        <div class="mt-5"><?= $pager->links() ?></div>
     </div>
 </div>
 <?= $this->endSection() ?>

@@ -12,7 +12,7 @@
 <div class="card card-flush">
     <div class="card-header border-0 pt-6 flex-wrap gap-3">
         <h2 class="card-title fw-bold">Daftar Pengguna</h2>
-        <form method="get" action="<?= site_url('admin/pengguna') ?>" class="d-flex gap-2">
+        <form method="get" action="<?= site_url('admin/pengguna') ?>" class="admin-filter-form">
             <input type="search" name="q" value="<?= esc($keyword) ?>" class="form-control form-control-sm form-control-solid" placeholder="Cari nama, username, email...">
             <button class="btn btn-sm btn-light-primary" type="submit">Cari</button>
             <?php if ($keyword !== ''): ?>
@@ -21,20 +21,28 @@
         </form>
     </div>
     <div class="card-body pt-0">
+        <?= view('backend/layouts/partials/selection_toolbar', ['action' => site_url('admin/pengguna/hapus-pilihan')]) ?>
         <div class="table-responsive">
-            <table class="table table-row-dashed gy-5 align-middle">
+            <table class="table table-row-dashed gy-5 align-middle js-admin-datatable" data-selection-url="<?= esc(site_url('admin/pengguna/hapus-pilihan'), 'attr') ?>">
                 <thead>
                     <tr class="fw-bold fs-8 text-uppercase text-gray-500">
+                        <th class="no-sort admin-select-column">
+                            <label class="admin-select-all">
+                                <input type="checkbox" class="form-check-input" data-select-all aria-label="Pilih semua pengguna" <?= $users === [] ? 'disabled' : '' ?>>
+                                <span>Pilih</span>
+                            </label>
+                        </th>
                         <th>Pengguna</th>
                         <th>Role</th>
                         <th>Status</th>
                         <th>Login Terakhir</th>
-                        <th class="text-end">Aksi</th>
+                        <th class="text-end no-sort">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($users as $user): ?>
                         <tr>
+                            <td class="admin-select-column"><input type="checkbox" class="form-check-input" data-row-select value="<?= (int) $user['id'] ?>" <?= (int) $user['id'] === (int) session('user_id') ? 'disabled' : '' ?> aria-label="Pilih pengguna"></td>
                             <td>
                                 <div class="d-flex align-items-center gap-3">
                                     <?php if (! empty($user['avatar'])): ?>
@@ -63,15 +71,21 @@
                             </td>
                             <td class="text-end">
                                 <div class="d-flex justify-content-end gap-2">
-                                    <a href="<?= site_url('admin/pengguna/' . $user['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                                    <a href="<?= site_url('admin/pengguna/' . $user['id'] . '/edit') ?>" class="btn btn-sm btn-icon btn-light-primary" title="Edit" aria-label="Edit pengguna <?= esc($user['full_name'], 'attr') ?>">
+                                        <i class="ki-duotone ki-notepad-edit fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                    </a>
                                     <?php if ((int) $user['id'] !== (int) session('user_id')): ?>
                                         <form method="post" action="<?= site_url('admin/pengguna/' . $user['id'] . '/toggle') ?>" class="js-confirm-submit" data-confirm-title="Ubah status pengguna?" data-confirm-text="Status aktif pengguna akan diubah.">
                                             <?= csrf_field() ?>
-                                            <button type="submit" class="btn btn-sm btn-light-warning"><?= (int) $user['is_active'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?></button>
+                                            <button type="submit" class="btn btn-sm btn-icon btn-light-warning" title="<?= (int) $user['is_active'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>" aria-label="<?= (int) $user['is_active'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?> pengguna <?= esc($user['full_name'], 'attr') ?>">
+                                                <i class="ki-duotone <?= (int) $user['is_active'] === 1 ? 'ki-toggle-on' : 'ki-toggle-off' ?> fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                            </button>
                                         </form>
                                         <form method="post" action="<?= site_url('admin/pengguna/' . $user['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus pengguna?" data-confirm-text="Pengguna akan dihapus (soft delete)." data-confirm-button="Ya, hapus">
                                             <?= csrf_field() ?>
-                                            <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                            <button type="submit" class="btn btn-sm btn-icon btn-light-danger" title="Hapus" aria-label="Hapus pengguna <?= esc($user['full_name'], 'attr') ?>">
+                                                <i class="ki-duotone ki-trash fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                            </button>
                                         </form>
                                     <?php endif; ?>
                                 </div>
@@ -79,12 +93,11 @@
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($users === []): ?>
-                        <tr><td colspan="5" class="text-center text-muted py-10">Tidak ada pengguna ditemukan.</td></tr>
+                        <tr><td colspan="6" class="text-center text-muted py-10">Tidak ada pengguna ditemukan.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>
         </div>
-        <div class="mt-5"><?= $pager->links() ?></div>
     </div>
 </div>
 <?= $this->endSection() ?>

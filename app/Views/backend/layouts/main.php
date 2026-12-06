@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700">
     <link href="<?= base_url('assets/plugins/global/plugins.bundle.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/style.bundle.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/plugins/custom/datatables/datatables.bundle.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/backend-custom.css') ?>" rel="stylesheet">
     <?= $this->renderSection('styles') ?>
 </head>
@@ -39,6 +40,12 @@
                 <?php if ($message = session()->getFlashdata('error')): ?>
                     <div class="alert alert-danger d-flex align-items-center" role="alert">
                         <i class="ki-duotone ki-information fs-2 text-danger me-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+                        <span><?= esc($message) ?></span>
+                    </div>
+                <?php endif; ?>
+                <?php if ($message = session()->getFlashdata('warning')): ?>
+                    <div class="alert alert-warning d-flex align-items-center" role="status">
+                        <i class="ki-duotone ki-information fs-2 text-warning me-3"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
                         <span><?= esc($message) ?></span>
                     </div>
                 <?php endif; ?>
@@ -83,6 +90,8 @@
 
     <script src="<?= base_url('assets/plugins/global/plugins.bundle.js') ?>"></script>
     <script src="<?= base_url('assets/js/scripts.bundle.js') ?>"></script>
+    <script src="<?= base_url('assets/plugins/custom/datatables/datatables.bundle.js') ?>"></script>
+    <script src="<?= base_url('assets/js/backend-datatables.js') ?>"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="<?= base_url('assets/js/backend-ajax-helper.js') ?>"></script>
     <script>

@@ -39,8 +39,7 @@ class EventController extends BaseController
 
         return view('backend/events/index', [
             'title'   => 'Event & Kegiatan',
-            'events'  => $model->orderBy('start_at', 'DESC')->paginate(10, 'event'),
-            'pager'   => $model->pager,
+            'events'  => $model->orderBy('start_at', 'DESC')->findAll(),
             'keyword' => $keyword,
             'status'  => $status,
             'statuses' => self::STATUSES,

@@ -27,8 +27,7 @@ class RecruitmentController extends BaseController
 
         return view('backend/recruitment/index', [
             'title'    => 'Rekrutmen Anggota',
-            'periods'  => $model->orderBy('start_date', 'DESC')->paginate(10, 'rekrutmen'),
-            'pager'    => $model->pager,
+            'periods'  => $model->orderBy('start_date', 'DESC')->findAll(),
             'statuses' => self::PERIOD_STATUSES,
         ]);
     }

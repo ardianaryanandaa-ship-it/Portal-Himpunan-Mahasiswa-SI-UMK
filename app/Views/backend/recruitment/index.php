@@ -12,19 +12,33 @@
         <h2 class="card-title fw-bold">Periode Rekrutmen</h2>
     </div>
     <div class="card-body pt-0">
+        <?php if (has_permission('rekrutmen.manage')): ?>
+            <?= view('backend/layouts/partials/selection_toolbar', ['action' => site_url('admin/rekrutmen/hapus-pilihan')]) ?>
+        <?php endif; ?>
         <div class="table-responsive">
-            <table class="table table-row-dashed gy-5 align-middle">
+            <table class="table table-row-dashed gy-5 align-middle js-admin-datatable" <?= has_permission('rekrutmen.manage') ? 'data-selection-url="' . esc(site_url('admin/rekrutmen/hapus-pilihan'), 'attr') . '"' : '' ?>>
                 <thead>
                     <tr class="fw-bold fs-8 text-uppercase text-gray-500">
+                        <?php if (has_permission('rekrutmen.manage')): ?>
+                            <th class="no-sort admin-select-column">
+                                <label class="admin-select-all">
+                                    <input type="checkbox" class="form-check-input" data-select-all aria-label="Pilih semua periode rekrutmen" <?= $periods === [] ? 'disabled' : '' ?>>
+                                    <span>Pilih</span>
+                                </label>
+                            </th>
+                        <?php endif; ?>
                         <th>Periode</th>
                         <th>Rentang Pendaftaran</th>
                         <th>Status</th>
-                        <th class="text-end">Aksi</th>
+                        <th class="text-end no-sort">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($periods as $period): ?>
                         <tr>
+                            <?php if (has_permission('rekrutmen.manage')): ?>
+                                <td class="admin-select-column"><input type="checkbox" class="form-check-input" data-row-select value="<?= (int) $period['id'] ?>" aria-label="Pilih periode rekrutmen"></td>
+                            <?php endif; ?>
                             <td>
                                 <div class="fw-bold text-gray-900"><?= esc($period['title']) ?></div>
                             </td>
@@ -43,10 +57,14 @@
                             <td class="text-end">
                                 <div class="d-flex justify-content-end flex-wrap gap-2">
                                     <?php if (has_permission('rekrutmen.manage')): ?>
-                                        <a href="<?= site_url('admin/rekrutmen/' . $period['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                                        <a href="<?= site_url('admin/rekrutmen/' . $period['id'] . '/edit') ?>" class="btn btn-sm btn-icon btn-light-primary" title="Edit" aria-label="Edit periode rekrutmen <?= esc($period['title'], 'attr') ?>">
+                                            <i class="ki-duotone ki-notepad-edit fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                        </a>
                                         <form method="post" action="<?= site_url('admin/rekrutmen/' . $period['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus periode?" data-confirm-text="Periode rekrutmen akan dihapus (soft delete)." data-confirm-button="Ya, hapus">
                                             <?= csrf_field() ?>
-                                            <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                            <button type="submit" class="btn btn-sm btn-icon btn-light-danger" title="Hapus" aria-label="Hapus periode rekrutmen <?= esc($period['title'], 'attr') ?>">
+                                                <i class="ki-duotone ki-trash fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                            </button>
                                         </form>
                                     <?php endif; ?>
                                 </div>
@@ -54,12 +72,11 @@
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($periods === []): ?>
-                        <tr><td colspan="4" class="text-center text-muted py-10">Belum ada periode rekrutmen.</td></tr>
+                        <tr><td colspan="<?= has_permission('rekrutmen.manage') ? '5' : '4' ?>" class="text-center text-muted py-10">Belum ada periode rekrutmen.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>
         </div>
-        <div class="mt-5"><?= $pager->links() ?></div>
     </div>
 </div>
 <?= $this->endSection() ?>

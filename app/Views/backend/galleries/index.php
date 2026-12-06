@@ -33,14 +33,20 @@
                     <?php endif; ?>
                     <div class="d-flex flex-wrap gap-2">
                         <?php if (has_permission('galeri.manage')): ?>
-                            <a href="<?= site_url('admin/galeri/' . $gallery['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                            <a href="<?= site_url('admin/galeri/' . $gallery['id'] . '/edit') ?>" class="btn btn-sm btn-icon btn-light-primary" title="Edit" aria-label="Edit galeri <?= esc($gallery['title'], 'attr') ?>">
+                                <i class="ki-duotone ki-notepad-edit fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                            </a>
                             <form method="post" action="<?= site_url('admin/galeri/' . $gallery['id'] . '/toggle') ?>">
                                 <?= csrf_field() ?>
-                                <button type="submit" class="btn btn-sm btn-light-warning"><?= (int) $gallery['is_active'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?></button>
+                                <button type="submit" class="btn btn-sm btn-icon btn-light-warning" title="<?= (int) $gallery['is_active'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?>" aria-label="<?= (int) $gallery['is_active'] === 1 ? 'Nonaktifkan' : 'Aktifkan' ?> galeri <?= esc($gallery['title'], 'attr') ?>">
+                                    <i class="ki-duotone <?= (int) $gallery['is_active'] === 1 ? 'ki-toggle-on' : 'ki-toggle-off' ?> fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                </button>
                             </form>
                             <form method="post" action="<?= site_url('admin/galeri/' . $gallery['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus galeri?" data-confirm-text="Foto akan dihapus dari galeri." data-confirm-button="Ya, hapus">
                                 <?= csrf_field() ?>
-                                <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                <button type="submit" class="btn btn-sm btn-icon btn-light-danger" title="Hapus" aria-label="Hapus galeri <?= esc($gallery['title'], 'attr') ?>">
+                                    <i class="ki-duotone ki-trash fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                </button>
                             </form>
                         <?php endif; ?>
                     </div>

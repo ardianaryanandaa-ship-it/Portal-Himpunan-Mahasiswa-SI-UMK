@@ -13,9 +13,9 @@
 <div class="card card-flush">
     <div class="card-header border-0 pt-6 flex-wrap gap-3">
         <h2 class="card-title fw-bold">Daftar FAQ</h2>
-        <form method="get" class="d-flex flex-wrap gap-2">
+        <form method="get" class="admin-filter-form">
             <input type="search" name="q" value="<?= esc($keyword) ?>" class="form-control form-control-sm form-control-solid" placeholder="Cari FAQ...">
-            <select name="status" class="form-select form-select-sm form-select-solid" style="width:auto">
+            <select name="status" class="form-select form-select-sm form-select-solid">
                 <option value="">Semua status</option>
                 <option value="pending" <?= $status === 'pending' ? 'selected' : '' ?>>Menunggu</option>
                 <option value="published" <?= $status === 'published' ? 'selected' : '' ?>>Terbit</option>
@@ -26,20 +26,34 @@
         </form>
     </div>
     <div class="card-body pt-0">
+        <?php if (has_permission('faq.manage')): ?>
+            <?= view('backend/layouts/partials/selection_toolbar', ['action' => site_url('admin/faq/hapus-pilihan')]) ?>
+        <?php endif; ?>
         <div class="table-responsive">
-            <table class="table table-row-dashed gy-5 align-middle">
+            <table class="table table-row-dashed gy-5 align-middle js-admin-datatable" <?= has_permission('faq.manage') ? 'data-selection-url="' . esc(site_url('admin/faq/hapus-pilihan'), 'attr') . '"' : '' ?>>
                 <thead>
                     <tr class="fw-bold fs-8 text-uppercase text-gray-500">
+                        <?php if (has_permission('faq.manage')): ?>
+                            <th class="no-sort admin-select-column">
+                                <label class="admin-select-all">
+                                    <input type="checkbox" class="form-check-input" data-select-all aria-label="Pilih semua FAQ" <?= $faqs === [] ? 'disabled' : '' ?>>
+                                    <span>Pilih</span>
+                                </label>
+                            </th>
+                        <?php endif; ?>
                         <th>Pertanyaan dan Jawaban</th>
                         <th>Kategori</th>
                         <th>Urutan</th>
                         <th>Status</th>
-                        <th class="text-end">Aksi</th>
+                        <th class="text-end no-sort">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($faqs as $faq): ?>
                         <tr>
+                            <?php if (has_permission('faq.manage')): ?>
+                                <td class="admin-select-column"><input type="checkbox" class="form-check-input" data-row-select value="<?= (int) $faq['id'] ?>" aria-label="Pilih FAQ"></td>
+                            <?php endif; ?>
                             <td>
                                 <div class="fw-bold text-gray-900"><?= esc($faq['question']) ?></div>
                                 <div class="text-muted fs-7 text-truncate" style="max-width:560px"><?= $faq['answer'] !== '' ? esc($faq['answer']) : 'Menunggu jawaban admin.' ?></div>
@@ -58,10 +72,14 @@
                             <td class="text-end">
                                 <?php if (has_permission('faq.manage')): ?>
                                     <div class="d-flex justify-content-end gap-2">
-                                        <a href="<?= site_url('admin/faq/' . $faq['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                                        <a href="<?= site_url('admin/faq/' . $faq['id'] . '/edit') ?>" class="btn btn-sm btn-icon btn-light-primary" title="Edit" aria-label="Edit FAQ">
+                                            <i class="ki-duotone ki-notepad-edit fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                        </a>
                                         <form method="post" action="<?= site_url('admin/faq/' . $faq['id'] . '/hapus') ?>" class="js-confirm-submit" data-confirm-title="Hapus FAQ?" data-confirm-text="FAQ akan dihapus." data-confirm-button="Ya, hapus">
                                             <?= csrf_field() ?>
-                                            <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                            <button type="submit" class="btn btn-sm btn-icon btn-light-danger" title="Hapus" aria-label="Hapus FAQ">
+                                                <i class="ki-duotone ki-trash fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                            </button>
                                         </form>
                                     </div>
                                 <?php endif; ?>
@@ -69,12 +87,11 @@
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($faqs === []): ?>
-                        <tr><td colspan="5" class="text-center text-muted py-10">Belum ada FAQ.</td></tr>
+                        <tr><td colspan="<?= has_permission('faq.manage') ? '6' : '5' ?>" class="text-center text-muted py-10">Belum ada FAQ.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>
         </div>
-        <div class="mt-5"><?= $pager->links('faqs') ?></div>
     </div>
 </div>
 <?= $this->endSection() ?>

@@ -1,7 +1,6 @@
 <?= $this->extend('backend/layouts/main') ?>
 
 <?= $this->section('styles') ?>
-<link href="<?= base_url('assets/plugins/custom/datatables/datatables.bundle.css') ?>" rel="stylesheet">
 <style>
     #tabel-galeri .gallery-cover-wrap {
         display: block;
@@ -27,7 +26,6 @@
     }
 </style>
 <?= $this->endSection() ?>
-
 <?= $this->section('content') ?>
 <div class="card card-flush">
     <div class="card-header border-0 pt-6">
@@ -38,7 +36,7 @@
     </div>
     <div class="card-body pt-0">
         <div class="table-responsive">
-            <table id="tabel-galeri" class="table table-row-dashed align-middle gy-5">
+            <table id="tabel-galeri" class="table table-row-dashed align-middle gy-5 js-admin-datatable">
                 <thead>
                     <tr class="fw-bold fs-7 text-uppercase text-gray-500">
                         <th>Galeri</th>
@@ -46,7 +44,7 @@
                         <th>Media</th>
                         <th>Status</th>
                         <th>Urutan</th>
-                        <th class="text-end">Aksi</th>
+                        <th class="text-end no-sort">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -80,14 +78,18 @@
                             <td class="text-end">
                                 <form action="<?= site_url('admin/galeri/' . $gallery['id'] . '/publish') ?>" method="post" class="d-inline">
                                     <?= csrf_field() ?>
-                                    <button type="submit" class="btn btn-sm <?= (int) $gallery['is_published'] === 1 ? 'btn-light-warning' : 'btn-light-success' ?>">
-                                        <?= (int) $gallery['is_published'] === 1 ? 'Sembunyikan' : 'Publikasikan' ?>
+                                    <button type="submit" class="btn btn-sm btn-icon <?= (int) $gallery['is_published'] === 1 ? 'btn-light-warning' : 'btn-light-success' ?>" title="<?= (int) $gallery['is_published'] === 1 ? 'Sembunyikan' : 'Publikasikan' ?>" aria-label="<?= (int) $gallery['is_published'] === 1 ? 'Sembunyikan' : 'Publikasikan' ?> galeri <?= esc($gallery['title'], 'attr') ?>">
+                                        <i class="ki-duotone <?= (int) $gallery['is_published'] === 1 ? 'ki-eye-slash' : 'ki-eye' ?> fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
                                     </button>
                                 </form>
-                                <a href="<?= site_url('admin/galeri/' . $gallery['id'] . '/edit') ?>" class="btn btn-sm btn-light-primary">Edit</a>
+                                <a href="<?= site_url('admin/galeri/' . $gallery['id'] . '/edit') ?>" class="btn btn-sm btn-icon btn-light-primary" title="Edit" aria-label="Edit galeri <?= esc($gallery['title'], 'attr') ?>">
+                                    <i class="ki-duotone ki-notepad-edit fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                </a>
                                 <form action="<?= site_url('admin/galeri/' . $gallery['id'] . '/delete') ?>" method="post" class="d-inline" onsubmit="return confirm('Hapus galeri beserta seluruh media?');">
                                     <?= csrf_field() ?>
-                                    <button type="submit" class="btn btn-sm btn-light-danger">Hapus</button>
+                                    <button type="submit" class="btn btn-sm btn-icon btn-light-danger" title="Hapus" aria-label="Hapus galeri <?= esc($gallery['title'], 'attr') ?>">
+                                        <i class="ki-duotone ki-trash fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                    </button>
                                 </form>
                             </td>
                         </tr>
@@ -97,38 +99,4 @@
         </div>
     </div>
 </div>
-<?= $this->endSection() ?>
-
-<?= $this->section('scripts') ?>
-<script src="<?= base_url('assets/plugins/custom/datatables/datatables.bundle.js') ?>"></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const table = document.querySelector('#tabel-galeri');
-    if (!table) return;
-
-    new DataTable(table, {
-        language: {
-            search: 'Cari:',
-            lengthMenu: 'Tampilkan _MENU_ data',
-            info: 'Menampilkan _START_ sampai _END_ dari _TOTAL_ data',
-            infoEmpty: 'Tidak ada data',
-            infoFiltered: '(difilter dari _MAX_ data)',
-            zeroRecords: 'Data galeri tidak ditemukan',
-            emptyTable: 'Belum ada galeri aktivitas',
-            paginate: {
-                first: 'Pertama',
-                previous: 'Sebelumnya',
-                next: 'Berikutnya',
-                last: 'Terakhir'
-            }
-        },
-        pageLength: 10,
-        lengthMenu: [10, 25, 50, 100],
-        order: [],
-        columnDefs: [
-            { orderable: false, targets: 5 }
-        ]
-    });
-});
-</script>
 <?= $this->endSection() ?>

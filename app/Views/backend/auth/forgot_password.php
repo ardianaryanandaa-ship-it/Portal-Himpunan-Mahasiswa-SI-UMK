@@ -21,9 +21,9 @@
         <a href="<?= esc($whatsappUrl, 'attr') ?>" class="btn btn-lg btn-primary auth-login-submit" target="_blank" rel="noopener">
             Hubungi Admin via WhatsApp
         </a>
-        <a href="<?= esc($emailUrl, 'attr') ?>" class="btn btn-lg btn-light-primary">
+        <!-- <a href="<?= esc($emailUrl, 'attr') ?>" class="btn btn-lg btn-light-primary">
             Hubungi Admin via Email
-        </a>
+        </a> -->
     </div>
 
     <div class="text-center mt-8">
