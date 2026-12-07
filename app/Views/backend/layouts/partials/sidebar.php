@@ -22,6 +22,16 @@ $isActive     = static fn (string $prefix): bool => $currentUri === $prefix || s
         <?php endif; ?>
 
         <?php if (has_permission('aspirasi.view') || has_permission('rekrutmen.view')): ?>
+            <div class="admin-menu-label">Master Data</div>
+        <?php endif; ?>
+        <?php if (has_permission('struktur.view')): ?>
+            <a class="admin-link <?= $isActive('admin/divisi') ? 'active' : '' ?>" href="<?= site_url('admin/divisi') ?>">
+                <i class="ki-duotone ki-tree"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+                Struktur Organisasi
+            </a>
+        <?php endif; ?>
+
+        <?php if (has_permission('aspirasi.view') || has_permission('rekrutmen.view')): ?>
             <div class="admin-menu-label">Layanan</div>
         <?php endif; ?>
         <?php if (has_permission('aspirasi.view')): ?>
@@ -56,13 +66,6 @@ $isActive     = static fn (string $prefix): bool => $currentUri === $prefix || s
             <a class="admin-link <?= $isActive('admin/galeri') ? 'active' : '' ?>" href="<?= site_url('admin/galeri') ?>">
                 <i class="ki-duotone ki-picture"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i>
                 Galeri
-            </a>
-        <?php endif; ?>
-
-        <?php if (has_permission('struktur.view')): ?>
-            <a class="admin-link <?= $isActive('admin/divisi') ? 'active' : '' ?>" href="<?= site_url('admin/divisi') ?>">
-                <i class="ki-duotone ki-tree"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
-                Struktur Organisasi
             </a>
         <?php endif; ?>
 
