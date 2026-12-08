@@ -2,6 +2,7 @@
 
 use App\Filters\PermissionFilter;
 use App\Filters\RoleFilter;
+use App\Controllers\Backend\RolePermissionController;
 use CodeIgniter\HTTP\IncomingRequest;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\Test\CIUnitTestCase;
@@ -46,6 +47,18 @@ final class PermissionFilterTest extends CIUnitTestCase
         $this->assertNotSame('aspirasi.view', $encryptedPermission);
         $this->assertSame('aspirasi.view', decrypt_permission($encryptedPermission));
         $this->assertTrue(has_permission('aspirasi.view'));
+    }
+
+    public function testRecruitmentApplicantPermissionsAreSeparateAndAvailableToRoleSettings(): void
+    {
+        $printPermission = 'rekrutmen.applications.print';
+        $deletePermission = 'rekrutmen.applications.delete';
+        session()->set('permissions', [encrypt_permission($printPermission)]);
+
+        $this->assertTrue(has_permission($printPermission));
+        $this->assertFalse(has_permission($deletePermission));
+        $this->assertArrayHasKey($printPermission, RolePermissionController::PERMISSIONS);
+        $this->assertArrayHasKey($deletePermission, RolePermissionController::PERMISSIONS);
     }
 
     public function testReturns403WhenPermissionIsNotAssigned(): void

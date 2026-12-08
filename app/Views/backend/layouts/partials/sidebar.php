@@ -41,10 +41,10 @@ $isActive     = static fn (string $prefix): bool => $currentUri === $prefix || s
             </a>
         <?php endif; ?>
         <?php if (has_permission('rekrutmen.view')): ?>
-            <!-- <a class="admin-link <?= $isActive('admin/rekrutmen') ? 'active' : '' ?>" href="<?= site_url('admin/rekrutmen') ?>">
+            <a class="admin-link <?= $isActive('admin/rekrutmen') ? 'active' : '' ?>" href="<?= site_url('admin/rekrutmen') ?>">
                 <i class="ki-duotone ki-people"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i>
                 Rekrutmen
-            </a> -->
+            </a>
         <?php endif; ?>
 
         <?php if (has_permission('berita.view') || has_permission('galeri.view') || has_permission('faq.view')): ?>

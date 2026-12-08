@@ -1,4 +1,8 @@
- <?= $this->include('frontend/partials/header', ['isLanding' => true]) ?>
+<?php
+$currentUri = trim(uri_string(), '/');
+$isLanding = $currentUri === '' || $currentUri === 'landing';
+?>
+<?= $this->include('frontend/partials/header', ['isLanding' => $isLanding]) ?>
 <!--begin::Main-->
 <!-- Layout utama menyatukan header, navbar, hero, konten section, dan footer halaman. -->
 <!--begin::Root-->
@@ -6,14 +10,13 @@
 	<?= $this->include('frontend/partials/navbar') ?>
 
 	<!--begin::Header Section-->
-	<div class="mb-0" id="home">
-		<!--begin::Wrapper-->
-		<div class="hero-photo-bg">
-			<?= $this->include('frontend/sections/beranda') ?>
+	<?php if ($isLanding): ?>
+		<div class="mb-0" id="home">
+			<div class="hero-photo-bg">
+				<?= $this->include('frontend/sections/beranda') ?>
+			</div>
 		</div>
-		<!--end::Wrapper-->
-	</div>
-	<!--end::Header Section-->
+	<?php endif; ?>
 
 	<!--begin::Content Section-->
 	<?= $this->renderSection('content') ?>

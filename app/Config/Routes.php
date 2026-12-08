@@ -18,6 +18,10 @@ $routes->post('daftar-akun', 'Backend\AuthController::register');
 // Form aspirasi publik (honeypot + throttler di controller)
 $routes->post('aspirasi', 'Backend\AspirasiController::store', ['filter' => 'honeypot']);
 $routes->post('faq/tanya', 'Backend\FaqController::submitQuestion', ['filter' => 'honeypot']);
+$routes->get('rekrutmen', 'Frontend\RecruitmentController::index');
+$routes->get('rekrutmen/(:segment)', 'Frontend\RecruitmentController::show/$1');
+$routes->post('rekrutmen/(:segment)', 'Frontend\RecruitmentController::submit/$1', ['filter' => 'honeypot']);
+$routes->get('proker/(:num)', 'Frontend\WorkProgramController::show/$1');
 
 // Panel admin
 $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Backend'], static function ($routes) {
@@ -123,6 +127,13 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
 
     $routes->group('rekrutmen', ['filter' => 'permission:rekrutmen.view'], static function ($routes) {
         $routes->get('/', 'RecruitmentController::index');
+        $routes->get('(:num)/pelamar', 'RecruitmentController::applications/$1');
+        $routes->get('(:num)/pelamar/cetak', 'RecruitmentController::printApplications/$1', ['filter' => 'permission:rekrutmen.applications.print']);
+        $routes->get('(:num)/pelamar/(:num)', 'RecruitmentController::application/$1/$2');
+        $routes->get('(:num)/pelamar/(:num)/cv', 'RecruitmentController::downloadCv/$1/$2');
+        $routes->get('(:num)/pelamar/(:num)/ktm', 'RecruitmentController::downloadKtm/$1/$2');
+        $routes->post('(:num)/pelamar/(:num)/status', 'RecruitmentController::updateApplicationStatus/$1/$2', ['filter' => 'permission:rekrutmen.manage']);
+        $routes->post('(:num)/pelamar/(:num)/hapus', 'RecruitmentController::deleteApplication/$1/$2', ['filter' => 'permission:rekrutmen.applications.delete']);
         $routes->get('tambah', 'RecruitmentController::create', ['filter' => 'permission:rekrutmen.manage']);
         $routes->post('tambah', 'RecruitmentController::store', ['filter' => 'permission:rekrutmen.manage']);
         $routes->get('(:num)/edit', 'RecruitmentController::edit/$1', ['filter' => 'permission:rekrutmen.manage']);

@@ -25,6 +25,8 @@ class RolePermissionController extends BaseController
         'event.manage'      => 'Kelola event dan peserta',
         'rekrutmen.view'    => 'Lihat rekrutmen',
         'rekrutmen.manage'  => 'Kelola rekrutmen',
+        'rekrutmen.applications.print'  => 'Cetak seluruh data pelamar',
+        'rekrutmen.applications.delete' => 'Hapus data pelamar',
     ];
 
     public function index()

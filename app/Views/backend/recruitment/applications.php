@@ -1,3 +1,109 @@
+<?= $this->extend('backend/layouts/main') ?>
+
+<?= $this->section('content') ?>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-6">
+    <div>
+        <h2 class="fs-3 fw-bold text-gray-900 mb-1"><?= esc($period['title']) ?></h2>
+        <div class="text-muted">Daftar pelamar open recruitment</div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <?php if (has_permission('rekrutmen.applications.print')): ?>
+            <a href="<?= site_url('admin/rekrutmen/' . $period['id'] . '/pelamar/cetak') ?>" target="_blank" rel="noopener" class="btn btn-light-primary">
+                <i class="ki-duotone ki-printer fs-4 me-1" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                Cetak seluruh pelamar
+            </a>
+        <?php endif; ?>
+        <a href="<?= site_url('admin/rekrutmen') ?>" class="btn btn-light">Kembali ke periode</a>
+    </div>
+</div>
+
+<div class="card card-flush">
+    <div class="card-body pt-6">
+        <form method="get" action="<?= site_url('admin/rekrutmen/' . $period['id'] . '/pelamar') ?>" class="admin-filter-form mb-6">
+            <input type="search" name="q" value="<?= esc($keyword) ?>" class="form-control form-control-sm form-control-solid" placeholder="Cari nama, NIM, email...">
+            <select name="status" class="form-select form-select-sm form-select-solid">
+                <option value="">Semua status</option>
+                <?php foreach ($statuses as $value => $label): ?>
+                    <option value="<?= esc($value, 'attr') ?>" <?= $filterStatus === $value ? 'selected' : '' ?>><?= esc($label) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+            <a href="<?= site_url('admin/rekrutmen/' . $period['id'] . '/pelamar') ?>" class="btn btn-sm btn-light">Reset</a>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-row-dashed align-middle gy-5">
+                <thead>
+                    <tr class="fw-bold fs-8 text-uppercase text-gray-500">
+                        <th>Pendaftar</th>
+                        <th>Kontak</th>
+                        <th>Tanggal mendaftar</th>
+                        <th>Berkas</th>
+                        <th>Status seleksi</th>
+                        <th class="text-end">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php $statusColors = ['pending' => 'warning', 'document_review' => 'info', 'interview' => 'primary', 'accepted' => 'success', 'rejected' => 'danger']; ?>
+                    <?php foreach ($applications as $application): ?>
+                        <?php
+                        $listQuery = array_filter(['q' => $keyword, 'status' => $filterStatus], static fn ($value) => $value !== '');
+                        $queryString = $listQuery !== [] ? '?' . http_build_query($listQuery) : '';
+                        $detailUrl = site_url('admin/rekrutmen/' . $period['id'] . '/pelamar/' . $application['id']) . $queryString;
+                        $deleteUrl = site_url('admin/rekrutmen/' . $period['id'] . '/pelamar/' . $application['id'] . '/hapus') . $queryString;
+                        ?>
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-gray-900"><?= esc($application['name']) ?></div>
+                                <div class="text-muted fs-7">NIM <?= esc($application['nim']) ?></div>
+                                <div class="text-muted fs-8"><?= esc($application['study_program'] ?: '-') ?></div>
+                                <?php if (! empty($application['motivation'])): ?>
+                                    <div class="text-muted fs-8 mt-2" style="max-width:420px">
+                                        <?= esc(mb_substr(trim((string) $application['motivation']), 0, 120)) ?><?= mb_strlen(trim((string) $application['motivation'])) > 120 ? '...' : '' ?>
+                                    </div>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <a href="mailto:<?= esc($application['email'], 'attr') ?>" class="d-block"><?= esc($application['email']) ?></a>
+                                <a href="tel:<?= esc($application['phone'], 'attr') ?>" class="text-muted fs-8"><?= esc($application['phone']) ?></a>
+                            </td>
+                            <td class="text-muted fs-7 text-nowrap">
+                                <?= ! empty($application['created_at']) ? esc(date('d/m/Y H:i', strtotime($application['created_at']))) : '-' ?>
+                            </td>
+                            <td>
+                                <span class="badge badge-light-<?= ! empty($application['cv']) ? 'success' : 'secondary' ?> mb-1">CV <?= ! empty($application['cv']) ? 'tersedia' : 'belum ada' ?></span>
+                                <span class="badge badge-light-<?= ! empty($application['ktm']) ? 'success' : 'secondary' ?>">KTM <?= ! empty($application['ktm']) ? 'tersedia' : 'belum ada' ?></span>
+                            </td>
+                            <td><span class="badge badge-light-<?= esc($statusColors[$application['status']] ?? 'secondary') ?>"><?= esc($statuses[$application['status']] ?? ucfirst($application['status'])) ?></span></td>
+                            <td class="text-end">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                    <a href="<?= esc($detailUrl, 'attr') ?>" class="btn btn-sm btn-icon btn-light-primary" title="Lihat detail" aria-label="Lihat detail pelamar <?= esc($application['name'], 'attr') ?>">
+                                        <i class="ki-duotone ki-eye fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+                                    </a>
+                                    <?php if (has_permission('rekrutmen.applications.delete')): ?>
+                                        <form method="post" action="<?= esc($deleteUrl, 'attr') ?>" class="js-confirm-submit" data-confirm-title="Hapus pelamar?" data-confirm-text="Data pelamar beserta berkas CV dan KTM akan dihapus permanen." data-confirm-button="Ya, hapus">
+                                            <?= csrf_field() ?>
+                                            <button type="submit" class="btn btn-sm btn-icon btn-light-danger" title="Hapus" aria-label="Hapus pelamar <?= esc($application['name'], 'attr') ?>">
+                                                <i class="ki-duotone ki-trash fs-4" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+                                            </button>
+                                        </form>
+                                    <?php endif; ?>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    <?php if ($applications === []): ?>
+                        <tr><td colspan="6" class="text-center text-muted py-10">Belum ada pelamar sesuai filter.</td></tr>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
 (function () {
     const modalElement = document.getElementById('adminAjaxModal');
     const modalTitle = document.getElementById('adminAjaxModalTitle');
@@ -55,6 +161,20 @@
         }
     }
 
+    function notifyWarning(message) {
+        if (window.Swal) {
+            window.Swal.fire({
+                toast: true,
+                position: 'top-end',
+                icon: 'warning',
+                title: message,
+                showConfirmButton: false,
+                timer: 3500,
+                timerProgressBar: true
+            });
+        }
+    }
+
     async function refreshAdminContent(successMessage) {
         const currentContent = document.getElementById('adminContent');
         if (!currentContent) {
@@ -93,7 +213,12 @@
             if (pageTitle) document.title = pageTitle.textContent;
             updateCsrfInputs(sourceDocument);
             document.dispatchEvent(new CustomEvent('admin:content-refreshed'));
-            notifySuccess(successMessage);
+            const warningMessage = getFeedback(sourceDocument, '.alert-warning');
+            if (warningMessage) {
+                notifyWarning(warningMessage);
+            } else {
+                notifySuccess(successMessage || 'Perubahan berhasil disimpan.');
+            }
         } finally {
             currentContent.classList.remove('admin-content-refreshing');
             currentContent.removeAttribute('aria-busy');
@@ -110,6 +235,15 @@
     function updateCsrfInputs(sourceDocument) {
         const token = sourceDocument.querySelector('input[type="hidden"][name*="csrf"]');
         if (!token) return;
+
+        window.document.querySelectorAll('input[type="hidden"][name*="csrf"]').forEach(function (input) {
+            input.name = token.name;
+            input.value = token.value;
+        });
+    }
+
+    function updateCsrfToken(token) {
+        if (!token || typeof token.name !== 'string' || typeof token.value !== 'string') return;
 
         window.document.querySelectorAll('input[type="hidden"][name*="csrf"]').forEach(function (input) {
             input.name = token.name;
@@ -262,6 +396,7 @@
 
             if (response.headers.get('content-type')?.includes('application/json')) {
                 const result = JSON.parse(responseMarkup);
+                updateCsrfToken(result.csrf);
                 if (!response.ok || result.success === false) {
                     throw new Error(result.message || 'Data tidak dapat disimpan.');
                 }
@@ -334,3 +469,18 @@
         submitForm: submitForm
     };
 })();
+</script>
+<script>
+(function () {
+    const formSelector = 'form[action*="/admin/rekrutmen/"][method="post"]';
+
+    document.addEventListener('submit', function (event) {
+        const form = event.target;
+        if (event.defaultPrevented || !(form instanceof HTMLFormElement) || !form.matches(formSelector)) return;
+
+        event.preventDefault();
+        window.BackendAjax.submitForm(form);
+    });
+})();
+</script>
+<?= $this->endSection() ?>

@@ -11,7 +11,7 @@ class RecruitmentApplicationModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $allowedFields    = [
-        'period_id', 'name', 'nim', 'email', 'phone', 'study_program', 'motivation', 'cv', 'status',
+        'period_id', 'name', 'nim', 'email', 'phone', 'study_program', 'motivation', 'cv', 'ktm', 'status',
     ];
     protected $useTimestamps = true;
     protected $createdField  = 'created_at';

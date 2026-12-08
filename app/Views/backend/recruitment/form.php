@@ -2,6 +2,14 @@
 
 <?php $isEdit = $period !== null; ?>
 <?php $action = $isEdit ? site_url('admin/rekrutmen/' . $period['id'] . '/edit') : site_url('admin/rekrutmen/tambah'); ?>
+<?php
+$periodContent = (string) ($period['description'] ?? '');
+$periodRequirements = trim((string) ($period['requirements'] ?? ''));
+if ($periodRequirements !== '') {
+    $periodContent .= ($periodContent !== '' ? '<hr>' : '') . '<h3>Persyaratan</h3>' . $periodRequirements;
+}
+$periodContent = \App\Libraries\HtmlSanitizer::clean((string) old('description', $periodContent));
+?>
 
 <?= $this->section('styles') ?>
 <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
@@ -17,13 +25,10 @@
                     <label class="form-label fw-semibold required">Judul Periode</label>
                     <input type="text" name="title" class="form-control form-control-solid mb-5" maxlength="200" required value="<?= esc(old('title', $period['title'] ?? '')) ?>">
 
-                    <label class="form-label fw-semibold">Deskripsi</label>
-                    <div class="bg-white rounded border mb-5" style="min-height:200px" id="descriptionEditor"><?= $period['description'] ?? '' ?></div>
-                    <input type="hidden" name="description" id="descriptionInput" value="<?= esc(old('description', $period['description'] ?? '')) ?>">
-
-                    <label class="form-label fw-semibold">Persyaratan</label>
-                    <div class="bg-white rounded border" style="min-height:200px" id="requirementsEditor"><?= $period['requirements'] ?? '' ?></div>
-                    <input type="hidden" name="requirements" id="requirementsInput" value="<?= esc(old('requirements', $period['requirements'] ?? '')) ?>">
+                    <label for="descriptionEditor" class="form-label fw-semibold">Deskripsi dan Persyaratan</label>
+                    <div class="bg-white rounded border" style="min-height:240px" id="descriptionEditor"><?= $periodContent ?></div>
+                    <input type="hidden" name="description" id="descriptionInput" value="<?= esc($periodContent, 'attr') ?>">
+                    <div class="form-text mb-5">Cantumkan informasi rekrutmen dan persyaratan dalam satu konten.</div>
                 </div>
                 <div class="col-lg-4">
                     <div class="card bg-light border-0 mb-5">
@@ -63,34 +68,28 @@ function initializeRecruitmentEditors() {
     const form = document.getElementById('recruitmentForm');
     if (!form) return;
 
-    const editors = [
-        { element: '#descriptionEditor', input: '#descriptionInput' },
-        { element: '#requirementsEditor', input: '#requirementsInput' }
-    ];
+    const container = document.querySelector('#descriptionEditor');
+    const hidden = document.querySelector('#descriptionInput');
+    if (!container || !hidden || container.dataset.quillInitialized) return;
+    container.dataset.quillInitialized = 'true';
 
-    editors.forEach(function (config) {
-        const container = document.querySelector(config.element);
-        const hidden = document.querySelector(config.input);
-        if (!container || !hidden || container.dataset.quillInitialized) return;
-        container.dataset.quillInitialized = 'true';
+    const quill = new Quill('#descriptionEditor', {
+        theme: 'snow',
+        modules: {
+            toolbar: [
+                [{ header: [2, 3, false] }],
+                ['bold', 'italic', 'underline'],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                ['link'],
+                ['clean']
+            ]
+        },
+        placeholder: 'Tuliskan deskripsi rekrutmen dan persyaratan di sini...'
+    });
 
-        const quill = new Quill(config.element, {
-            theme: 'snow',
-            modules: {
-                toolbar: [
-                    [{ header: [2, 3, false] }],
-                    ['bold', 'italic', 'underline'],
-                    [{ list: 'ordered' }, { list: 'bullet' }],
-                    ['link'],
-                    ['clean']
-                ]
-            }
-        });
-
-        quill.root.innerHTML = hidden.value || '';
-        form.addEventListener('submit', function () {
-            hidden.value = quill.root.innerHTML;
-        });
+    quill.root.innerHTML = hidden.value || '';
+    form.addEventListener('submit', function () {
+        hidden.value = quill.root.innerHTML;
     });
 }
 

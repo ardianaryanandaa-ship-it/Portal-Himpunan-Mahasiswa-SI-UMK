@@ -8,6 +8,7 @@ use App\Models\AspirasiModel;
 use App\Models\EventModel;
 use App\Models\FaqModel;
 use App\Models\NewsModel;
+use App\Models\RecruitmentPeriodModel;
 use App\Models\WorkProgramModel;
 
 class Home extends BaseController
@@ -45,6 +46,12 @@ class Home extends BaseController
             ->orderBy('work_programs.id', 'ASC')
             ->findAll();
 
+        $recruitmentPeriods = model(RecruitmentPeriodModel::class)
+            ->where('status', 'published')
+            ->where('end_date >=', date('Y-m-d'))
+            ->orderBy('start_date', 'ASC')
+            ->findAll();
+
         return view('frontend/pages/home', [
             'title' => 'Beranda - Himpunan Mahasiswa Sistem Informasi',
             'news' => $latestNews,
@@ -53,6 +60,7 @@ class Home extends BaseController
             'hasEventRecords' => ! empty($events),
             'workPrograms' => $workPrograms,
             'hasProgramRecords' => ! empty($workPrograms),
+            'recruitmentPeriods' => $recruitmentPeriods,
             'achievements' => [],
             'achievementCount' => 0,
             'galleries' => $galleryData['galleries'],

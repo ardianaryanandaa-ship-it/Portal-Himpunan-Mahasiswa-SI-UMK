@@ -10,7 +10,9 @@ class WorkProgramModel extends Model
     protected $primaryKey       = 'id';
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
-    protected $allowedFields    = ['division_id', 'title', 'description', 'target_date', 'status'];
+    protected $allowedFields    = [
+        'division_id', 'title', 'description', 'objectives', 'target_date', 'status',
+    ];
     protected $useTimestamps    = true;
     protected $createdField     = 'created_at';
     protected $updatedField     = 'updated_at';

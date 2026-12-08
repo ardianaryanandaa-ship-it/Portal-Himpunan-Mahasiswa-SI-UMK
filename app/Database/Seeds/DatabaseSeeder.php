@@ -136,6 +136,7 @@ class DatabaseSeeder extends Seeder
             'proker.view', 'proker.manage',
             'event.view', 'event.manage',
             'rekrutmen.view', 'rekrutmen.manage',
+            'rekrutmen.applications.print', 'rekrutmen.applications.delete',
         ];
 
         foreach ($permissions as $permission) {

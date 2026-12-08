@@ -7,6 +7,10 @@
   overflow: hidden;
 }
 
+.program-card-header {
+  background: var(--hima-blue-600);
+}
+
 #programs::before {
   content: "";
   position: absolute;

@@ -13,15 +13,9 @@ class DivisionController extends BaseController
     {
         $divisions = model(DivisionModel::class)->orderBy('sort_order', 'ASC')->orderBy('name', 'ASC')->findAll();
 
-        $memberCounts = [];
-        foreach (model(MemberModel::class)->select('division_id, COUNT(*) AS total')->groupBy('division_id')->findAll() as $row) {
-            $memberCounts[(int) $row['division_id']] = (int) $row['total'];
-        }
-
         return view('backend/divisions/index', [
-            'title'        => 'Struktur Organisasi',
-            'divisions'    => $divisions,
-            'memberCounts' => $memberCounts,
+            'title'     => 'Struktur Organisasi',
+            'divisions' => $divisions,
         ]);
     }
 

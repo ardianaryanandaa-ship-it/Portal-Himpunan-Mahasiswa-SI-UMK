@@ -1,4 +1,9 @@
 <!--begin::Header-->
+<?php
+$currentUri = trim(uri_string(), '/');
+$isLanding = $currentUri === '' || $currentUri === 'landing';
+$sectionLink = static fn (string $section): string => $isLanding ? '#' . $section : site_url('/#' . $section);
+?>
 					<div class="landing-header-spacer">
 						<div class="landing-header" data-kt-sticky="true" data-kt-sticky-name="landing-header" data-kt-sticky-offset="{default: '200px', lg: '300px'}">
 						<!--begin::Container-->
@@ -35,47 +40,47 @@
 										<div class="menu menu-column flex-nowrap menu-rounded menu-xl-row menu-title-gray-600 menu-state-title-primary nav nav-flush fs-6 fw-semibold" id="kt_landing_menu">
 											<!--begin::Menu item-->
 											<div class="menu-item">
-												<a class="menu-link nav-link py-3 px-2" href="#kt_body" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Beranda</a>
+												<a class="menu-link nav-link py-3 px-2" href="<?= esc($sectionLink('kt_body'), 'attr') ?>" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Beranda</a>
 											</div>
 											<!--end::Menu item-->
 											<!--begin::Menu item-->
 											<div class="menu-item">
-												<a class="menu-link nav-link py-3 px-2" href="#about" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Tentang</a>
+												<a class="menu-link nav-link py-3 px-2" href="<?= esc($sectionLink('about'), 'attr') ?>" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Tentang</a>
 											</div>
 											<!--end::Menu item-->
 											<!--begin::Menu item-->
 											<div class="menu-item">
-												<a class="menu-link nav-link py-3 px-2" href="#vision-mission" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Visi&amp;Misi</a>
+												<a class="menu-link nav-link py-3 px-2" href="<?= esc($sectionLink('vision-mission'), 'attr') ?>" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Visi&amp;Misi</a>
 											</div>
 											<!--end::Menu item-->
 											<!--begin::Menu item-->
 											<div class="menu-item">
-												<a class="menu-link nav-link py-3 px-2" href="#team" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Pengurus</a>
+												<a class="menu-link nav-link py-3 px-2" href="<?= esc($sectionLink('team'), 'attr') ?>" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Pengurus</a>
 											</div>
 											<!--end::Menu item-->
 											<!--begin::Menu item-->
 											<div class="menu-item">
-												<a class="menu-link nav-link py-3 px-2" href="#programs" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Program</a>
+												<a class="menu-link nav-link py-3 px-2" href="<?= esc($sectionLink('programs'), 'attr') ?>" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Program</a>
 											</div>
 											<!--end::Menu item-->
 											<!--begin::Menu item-->
 											<div class="menu-item">
-												<a class="menu-link nav-link py-3 px-2" href="#events" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Kegiatan</a>
+												<a class="menu-link nav-link py-3 px-2" href="<?= esc($sectionLink('events'), 'attr') ?>" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Kegiatan</a>
 											</div>
 											<!--end::Menu item-->
 											<!--begin::Menu item-->
 											<div class="menu-item">
-												<a class="menu-link nav-link py-3 px-2" href="#portfolio" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Galeri</a>
+												<a class="menu-link nav-link py-3 px-2" href="<?= esc($sectionLink('portfolio'), 'attr') ?>" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Galeri</a>
 											</div>
 											<!--end::Menu item-->
 											<!--begin::Menu item-->
 											<div class="menu-item">
-												<a class="menu-link nav-link py-3 px-2" href="#news" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Berita</a>
+												<a class="menu-link nav-link py-3 px-2" href="<?= esc($sectionLink('news'), 'attr') ?>" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Berita</a>
 											</div>
 											<!--end::Menu item-->
 											<!--begin::Menu item-->
 											<div class="menu-item">
-												<a class="menu-link nav-link py-3 px-2" href="#faq" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">FAQ</a>
+												<a class="menu-link nav-link py-3 px-2" href="<?= esc($sectionLink('faq'), 'attr') ?>" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">FAQ</a>
 											</div>
 											<!--end::Menu item-->
 										</div>
@@ -85,7 +90,7 @@
 								<!--end::Menu wrapper-->
 								<!--begin::Toolbar-->
 								<div class="landing-header-actions ms-1">
-									<a href="#aspirations" class="btn btn-primary" data-kt-scroll-toggle="true">Aspirasi</a>
+									<a href="<?= esc($sectionLink('aspirations'), 'attr') ?>" class="btn btn-primary" data-kt-scroll-toggle="true">Aspirasi</a>
 								</div>
 								<!--end::Toolbar-->
 							</div>

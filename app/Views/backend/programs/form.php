@@ -13,8 +13,11 @@
                     <label class="form-label fw-semibold required">Judul Program Kerja</label>
                     <input type="text" name="title" class="form-control form-control-solid mb-5" maxlength="200" required value="<?= esc(old('title', $program['title'] ?? '')) ?>">
 
-                    <label class="form-label fw-semibold">Deskripsi</label>
-                    <textarea name="description" class="form-control form-control-solid" rows="6" placeholder="Tujuan dan bentuk kegiatan..."><?= esc(old('description', $program['description'] ?? '')) ?></textarea>
+                    <label class="form-label fw-semibold <?= $isEdit ? '' : 'required' ?>">Deskripsi Program</label>
+                    <textarea name="description" class="form-control form-control-solid mb-5" rows="4" <?= $isEdit ? '' : 'minlength="30" required' ?> maxlength="5000" placeholder="Jelaskan latar belakang dan gambaran umum program kerja..."><?= esc(old('description', $program['description'] ?? '')) ?></textarea>
+
+                    <label class="form-label fw-semibold">Tujuan Program</label>
+                    <textarea name="objectives" class="form-control form-control-solid mb-5" rows="3" placeholder="Apa yang ingin dicapai melalui program ini?"><?= esc(old('objectives', $program['objectives'] ?? '')) ?></textarea>
                 </div>
                 <div class="col-lg-4">
                     <div class="card bg-light border-0 mb-5">
@@ -27,8 +30,9 @@
                                 <?php endforeach; ?>
                             </select>
 
-                            <label class="form-label fw-semibold">Target Pelaksanaan</label>
+                            <label class="form-label fw-semibold">Tanggal Target Pelaksanaan</label>
                             <input type="date" name="target_date" class="form-control form-control-solid mb-5" value="<?= esc(old('target_date', $program['target_date'] ?? '')) ?>">
+                            <div class="form-text mb-5">Kosongkan jika tanggal belum ditentukan.</div>
 
                             <label class="form-label fw-semibold required">Status</label>
                             <select name="status" class="form-select form-select-solid">

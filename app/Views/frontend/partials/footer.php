@@ -71,7 +71,11 @@
 							<h4 class="fw-bold text-gray-400 mb-6 text-uppercase fs-6">Media Sosial</h4>
 							<a href="https://www.instagram.com/himaprosi_umk/" target="_blank" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
 								<img src="<?= base_url('assets/media/svg/brand-logos/instagram-2-1.svg') ?>" class="h-15px me-2" alt="" />
-								Instagram
+								Instagram HIMA SI
+							</a>
+							<a href="https://www.instagram.com/insys.fest/" target="_blank" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
+								<img src="<?= base_url('assets/media/svg/brand-logos/instagram-2-1.svg') ?>" class="h-15px me-2" alt="" />
+								Insys Fest
 							</a>
 						</div>
 						<!--end::Links Medsos-->

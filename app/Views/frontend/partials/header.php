@@ -27,7 +27,12 @@ if ($isLanding) {
 		'galeri' => 'frontend-galeri.css',
 		'struktur' => 'frontend-struktur.css',
 		'proker' => 'frontend-program.css',
+		'rekrutmen' => 'frontend-recruitment.css',
 	];
+
+	if ($currentMenu === 'rekrutmen') {
+		$frontendStylesheets[] = 'frontend-beranda.css';
+	}
 
 	if (isset($pageStylesheets[$currentMenu])) {
 		$frontendStylesheets[] = $pageStylesheets[$currentMenu];
@@ -50,7 +55,7 @@ if ($isLanding) {
 		<link href="<?= base_url('assets/plugins/global/plugins.bundle.css') ?>" rel="stylesheet" type="text/css" />
 		<link href="<?= base_url('assets/css/style.bundle.css') ?>" rel="stylesheet" type="text/css" />
 		<?php foreach ($frontendStylesheets as $stylesheet): ?>
-			<link href="<?= base_url('assets/css/' . $stylesheet . '?v=20261124-4') ?>" rel="stylesheet" type="text/css" />
+			<link href="<?= base_url('assets/css/' . $stylesheet . '?v=20261208-1') ?>" rel="stylesheet" type="text/css" />
 		<?php endforeach; ?>
 		<!--end::Global Stylesheets Bundle-->
 		<script>if (window.top != window.self) { window.top.location.replace(window.self.location.href); }</script>
