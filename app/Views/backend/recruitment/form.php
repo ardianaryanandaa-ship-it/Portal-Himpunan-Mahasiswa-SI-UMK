@@ -28,7 +28,7 @@ $periodContent = \App\Libraries\HtmlSanitizer::clean((string) old('description',
                     <label for="descriptionEditor" class="form-label fw-semibold">Deskripsi dan Persyaratan</label>
                     <div class="bg-white rounded border" style="min-height:240px" id="descriptionEditor"><?= $periodContent ?></div>
                     <input type="hidden" name="description" id="descriptionInput" value="<?= esc($periodContent, 'attr') ?>">
-                    <div class="form-text mb-5">Cantumkan informasi rekrutmen dan persyaratan dalam satu konten.</div>
+                    <div class="form-text mb-5">Masukkan informasi rekrutmen pada bagian awal. Untuk persyaratan, tambahkan judul “Persyaratan” dan gunakan daftar agar mudah dibaca pada halaman publik.</div>
                 </div>
                 <div class="col-lg-4">
                     <div class="card bg-light border-0 mb-5">

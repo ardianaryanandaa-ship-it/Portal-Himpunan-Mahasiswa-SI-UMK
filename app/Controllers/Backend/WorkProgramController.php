@@ -50,7 +50,6 @@ class WorkProgramController extends BaseController
             'division_id' => $this->request->getPost('division_id') ?: null,
             'title'       => trim((string) $this->request->getPost('title')),
             'description' => trim((string) $this->request->getPost('description')),
-            'objectives'  => trim((string) $this->request->getPost('objectives')),
             'target_date' => $this->request->getPost('target_date') ?: null,
             'status'      => (string) $this->request->getPost('status'),
         ]);
@@ -91,7 +90,6 @@ class WorkProgramController extends BaseController
             'division_id' => $this->request->getPost('division_id') ?: null,
             'title'       => trim((string) $this->request->getPost('title')),
             'description' => trim((string) $this->request->getPost('description')),
-            'objectives'  => trim((string) $this->request->getPost('objectives')),
             'target_date' => $this->request->getPost('target_date') ?: null,
             'status'      => (string) $this->request->getPost('status'),
         ]);
@@ -119,7 +117,6 @@ class WorkProgramController extends BaseController
         $rules = [
             'title'       => 'required|max_length[200]',
             'description' => 'required|min_length[30]|max_length[5000]',
-            'objectives'  => 'permit_empty',
             'target_date' => 'permit_empty|valid_date[Y-m-d]',
             'status'      => 'required|in_list[planned,ongoing,done]',
         ];

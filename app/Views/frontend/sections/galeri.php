@@ -8,26 +8,43 @@ $renderGalleryCard = static function ($gallery) {
     $cover = trim((string) ($gallery['image'] ?? $gallery['cover_image'] ?? $gallery['file_path'] ?? ''));
     $imageUrl = base_url(ltrim($cover, '/'));
     $title = $gallery['title'] ?? $gallery['gallery_title'] ?? 'Dokumentasi HIMA SI';
-    $caption = $gallery['caption'] ?? $gallery['description'] ?? '';
+    $caption = trim((string) ($gallery['caption'] ?? $gallery['description'] ?? ''));
+    $captionPreview = mb_strimwidth($caption, 0, 100, '...');
+    $hasLongCaption = mb_strlen($caption) > 100;
     ?>
-    <div class="col-sm-6 col-lg-3">
-        <article class="card card-flush h-100 border border-gray-200 overflow-hidden hover-elevate-up shadow-sm">
+    <div class="col-sm-6 col-lg-4 col-xl-3">
+        <article class="gallery-card h-100">
             <?php if ($cover !== ''): ?>
-                <a href="<?= esc($imageUrl, 'attr') ?>" data-fslightbox="landing-gallery">
-                    <img src="<?= esc($imageUrl, 'attr') ?>" alt="<?= esc($title, 'attr') ?>" class="w-100 h-200px object-fit-cover">
-                </a>
+                <div class="gallery-card-media">
+                    <a href="<?= esc($imageUrl, 'attr') ?>" class="gallery-card-image-link" data-fslightbox="landing-gallery" aria-label="Perbesar foto: <?= esc($title, 'attr') ?>">
+                        <img src="<?= esc($imageUrl, 'attr') ?>" alt="<?= esc($title, 'attr') ?>" class="gallery-card-image" loading="lazy" decoding="async">
+                        <span class="gallery-card-image-action">Lihat foto <span aria-hidden="true">&rarr;</span></span>
+                    </a>
+                </div>
             <?php else: ?>
-                <div class="d-flex flex-center bg-light w-100 h-200px" role="img" aria-label="Foto galeri belum tersedia">
+                <div class="gallery-card-media gallery-card-placeholder" role="img" aria-label="Foto galeri belum tersedia">
                     <i class="ki-duotone ki-picture fs-3x text-muted"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i>
                 </div>
             <?php endif; ?>
-            <div class="card-body p-5">
-                <h4 class="fs-5 fw-bold text-gray-900 mb-2"><?= esc($title) ?></h4>
+            <div class="gallery-card-body">
+                <h3 class="gallery-card-title"><?= esc($title) ?></h3>
                 <?php if (! empty($gallery['event_date'])): ?>
-                    <span class="text-muted fs-7 d-block mb-3"><?= esc(date('d M Y', strtotime($gallery['event_date']))) ?></span>
+                    <span class="gallery-card-date"><?= esc(date('d M Y', strtotime($gallery['event_date']))) ?></span>
                 <?php endif; ?>
-                <?php if (! empty($caption)): ?>
-                    <p class="text-muted fs-7 mb-0"><?= esc(mb_strimwidth(strip_tags((string) $caption), 0, 100, '...')) ?></p>
+                <?php if ($caption !== ''): ?>
+                    <div class="gallery-card-caption-content">
+                        <p class="gallery-card-caption">
+                            <?php if ($hasLongCaption): ?>
+                                <span class="gallery-card-caption-preview"><?= esc($captionPreview) ?></span>
+                                <span class="gallery-card-caption-full" hidden><?= esc($caption) ?></span>
+                            <?php else: ?>
+                                <span><?= esc($caption) ?></span>
+                            <?php endif; ?>
+                        </p>
+                        <?php if ($hasLongCaption): ?>
+                            <button type="button" class="gallery-card-caption-toggle" aria-expanded="false">Baca selengkapnya</button>
+                        <?php endif; ?>
+                    </div>
                 <?php endif; ?>
             </div>
         </article>
@@ -35,71 +52,85 @@ $renderGalleryCard = static function ($gallery) {
     <?php
 };
 ?>
-<div class="py-10 py-lg-20" id="portfolio">
-    <div class="container">
-        <div class="card" style="filter: drop-shadow(0px 0px 40px rgba(68, 81, 96, 0.08))">
-            <div class="card-body p-lg-20">
-                <div class="text-center mb-5 mb-lg-10">
-                    <span class="badge badge-light-primary fs-7 fw-bold mb-3 px-4 py-2 text-uppercase">
-                        Dokumentasi &amp; Jejak Karya
-                    </span>
-                    <h3 class="fs-2hx text-gray-900 mb-5" data-kt-scroll-offset="{default: 100, lg: 250}">
-                        Galeri Aktivitas HIMA SI
-                    </h3>
-                    <div class="fs-5 text-muted fw-semibold max-w-700px mx-auto">
-                        Momen-momen berharga dan kebersamaan dalam setiap agenda, kompetisi, dan program kerja HIMA SI UMK.
-                    </div>
-                </div>
+<section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="container position-relative">
+        <div class="portfolio-header">
+            <div class="portfolio-heading-copy">
+                <span class="portfolio-eyebrow">DOKUMENTASI &amp; JEJAK KARYA</span>
+                <h2 id="portfolio-title">Cerita di balik setiap kegiatan</h2>
+                <p>Momen kebersamaan, karya, dan pengalaman HIMA SI yang terangkum dalam satu galeri.</p>
+            </div>
+            <?php if (! empty($itemsList)): ?>
+                <span class="portfolio-count"><?= esc(count($itemsList)) ?> dokumentasi</span>
+            <?php endif; ?>
+        </div>
 
-                <?php if (! empty($initialItems)): ?>
-                    <!-- 8 Foto Pertama -->
-                    <div class="row g-6">
-                        <?php foreach ($initialItems as $item): ?>
+        <?php if (! empty($initialItems)): ?>
+            <div class="row g-5 g-xl-6">
+                <?php foreach ($initialItems as $item): ?>
+                    <?php $renderGalleryCard($item); ?>
+                <?php endforeach; ?>
+            </div>
+
+            <?php if (! empty($remainingItems)): ?>
+                <div class="collapse" id="moreGalleriesCollapse">
+                    <div class="row g-5 g-xl-6 mt-0">
+                        <?php foreach ($remainingItems as $item): ?>
                             <?php $renderGalleryCard($item); ?>
                         <?php endforeach; ?>
                     </div>
+                </div>
 
-                    <?php if (! empty($remainingItems)): ?>
-                        <!-- Foto Tambahan yang Terbuka ke Bawah Saat Diklik -->
-                        <div class="collapse" id="moreGalleriesCollapse">
-                            <div class="row g-6 mt-1">
-                                <?php foreach ($remainingItems as $item): ?>
-                                    <?php $renderGalleryCard($item); ?>
-                                <?php endforeach; ?>
-                            </div>
-                        </div>
-
-                        <!-- Tombol Buka/Tutup Galeri Lainnya ke Bawah -->
-                        <div class="text-center mt-12">
-                            <button type="button" class="btn btn-primary px-8 py-3" id="btnToggleMoreGalleries" data-bs-toggle="collapse" data-bs-target="#moreGalleriesCollapse" aria-expanded="false" aria-controls="moreGalleriesCollapse">
-                                <span class="btn-text">Lihat Galeri Lainnya</span>
-                                <i class="ki-duotone ki-down fs-4 ms-2"><span class="path1"></span><span class="path2"></span></i>
-                            </button>
-                        </div>
-                    <?php endif; ?>
-
-                <?php else: ?>
-                    <p class="text-center text-muted mb-0">Belum ada galeri yang dipublikasikan.</p>
-                <?php endif; ?>
+                <div class="portfolio-more">
+                    <button type="button" class="portfolio-more-button" id="btnToggleMoreGalleries" data-bs-toggle="collapse" data-bs-target="#moreGalleriesCollapse" aria-expanded="false" aria-controls="moreGalleriesCollapse">
+                        <span class="btn-text">Lihat galeri lainnya</span>
+                        <i class="ki-duotone ki-down fs-4"><span class="path1"></span><span class="path2"></span></i>
+                    </button>
+                </div>
+            <?php endif; ?>
+        <?php else: ?>
+            <div class="portfolio-empty-state">
+                <span class="portfolio-empty-icon" aria-hidden="true"><i class="ki-duotone ki-picture fs-2x"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i></span>
+                <h3>Galeri sedang disiapkan</h3>
+                <p>Dokumentasi kegiatan HIMA SI akan ditampilkan di sini.</p>
             </div>
-        </div>
+        <?php endif; ?>
     </div>
-</div>
+</section>
 <!--end::Gallery Section-->
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('click', function (event) {
+        const toggle = event.target.closest('.gallery-card-caption-toggle');
+        if (!toggle) {
+            return;
+        }
+
+        const captionContent = toggle.closest('.gallery-card-caption-content');
+        const caption = captionContent.querySelector('.gallery-card-caption');
+        const preview = captionContent.querySelector('.gallery-card-caption-preview');
+        const full = captionContent.querySelector('.gallery-card-caption-full');
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+
+        preview.hidden = !expanded;
+        full.hidden = expanded;
+        caption.classList.toggle('is-expanded', !expanded);
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.textContent = expanded ? 'Baca selengkapnya' : 'Lebih sedikit';
+    });
+
     const btnToggleGalleries = document.getElementById('btnToggleMoreGalleries');
     const collapseGalleriesEl = document.getElementById('moreGalleriesCollapse');
     if (btnToggleGalleries && collapseGalleriesEl) {
         collapseGalleriesEl.addEventListener('show.bs.collapse', function () {
-            btnToggleGalleries.innerHTML = '<span class="btn-text">Sembunyikan Galeri</span><i class="ki-duotone ki-up fs-4 ms-2"><span class="path1"></span><span class="path2"></span></i>';
+            btnToggleGalleries.innerHTML = '<span class="btn-text">Sembunyikan galeri</span><i class="ki-duotone ki-up fs-4"><span class="path1"></span><span class="path2"></span></i>';
             if (typeof refreshFsLightbox === 'function') {
                 refreshFsLightbox();
             }
         });
         collapseGalleriesEl.addEventListener('hide.bs.collapse', function () {
-            btnToggleGalleries.innerHTML = '<span class="btn-text">Lihat Galeri Lainnya</span><i class="ki-duotone ki-down fs-4 ms-2"><span class="path1"></span><span class="path2"></span></i>';
+            btnToggleGalleries.innerHTML = '<span class="btn-text">Lihat galeri lainnya</span><i class="ki-duotone ki-down fs-4"><span class="path1"></span><span class="path2"></span></i>';
         });
     }
 });

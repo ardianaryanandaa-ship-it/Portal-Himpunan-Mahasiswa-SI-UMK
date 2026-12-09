@@ -43,32 +43,89 @@
         <section class="recruitment-process" aria-labelledby="recruitment-process-title">
             <div class="recruitment-section-heading">
                 <span class="recruitment-section-kicker">LANGKAH PENDAFTARAN</span>
-                <h2 id="recruitment-process-title">Prosesnya sederhana dan transparan</h2>
-                <p>Ikuti tiga langkah berikut untuk mengajukan pendaftaran.</p>
+                <h2 id="recruitment-process-title">Tahapan pendaftaran</h2>
+                <p>Silakan ikuti tahapan berikut untuk melengkapi pendaftaran dan memantau proses seleksi.</p>
             </div>
             <ol class="recruitment-steps">
                 <li class="recruitment-step">
                     <span class="recruitment-step-number">01</span>
                     <div>
-                        <h3>Pilih periode</h3>
-                        <p>Pilih periode yang sedang dibuka atau yang akan datang.</p>
+                        <h3>Pilih periode pendaftaran</h3>
+                        <p>Tinjau periode yang tersedia, kemudian pilih periode yang sesuai.</p>
                     </div>
                 </li>
                 <li class="recruitment-step">
                     <span class="recruitment-step-number">02</span>
                     <div>
-                        <h3>Lengkapi pendaftaran</h3>
-                        <p>Baca persyaratan, isi data dengan benar, lalu kirim formulir.</p>
+                        <h3>Lengkapi formulir pendaftaran</h3>
+                        <p>Isi seluruh informasi yang diminta dengan benar serta unggah CV dan KTM sesuai persyaratan.</p>
                     </div>
                 </li>
                 <li class="recruitment-step">
                     <span class="recruitment-step-number">03</span>
                     <div>
-                        <h3>Ikuti proses seleksi</h3>
-                        <p>Pengurus akan menghubungi Anda melalui kontak yang didaftarkan.</p>
+                        <h3>Pantau status seleksi</h3>
+                        <p>Gunakan fitur cek status dengan NIM yang telah didaftarkan untuk mengetahui perkembangan seleksi.</p>
                     </div>
                 </li>
             </ol>
+        </section>
+
+        <section class="recruitment-status-check" aria-labelledby="recruitment-status-title">
+            <div class="recruitment-status-check-copy">
+                <span class="recruitment-section-kicker">INFORMASI STATUS PENDAFTARAN</span>
+                <h2 id="recruitment-status-title">Pemantauan status seleksi</h2>
+                <p>Masukkan Nomor Induk Mahasiswa (NIM) yang tercantum pada formulir pendaftaran untuk mengetahui perkembangan seleksi.</p>
+            </div>
+            <form method="post" action="<?= site_url('rekrutmen/cek-status') ?>" class="recruitment-status-form">
+                <?= csrf_field() ?>
+                <label for="recruitment-status-nim" class="form-label fw-semibold">Nomor Induk Mahasiswa (NIM)</label>
+                <div class="input-group">
+                    <input
+                        id="recruitment-status-nim"
+                        name="nim"
+                        type="text"
+                        inputmode="numeric"
+                        pattern="[0-9]+"
+                        maxlength="30"
+                        class="form-control form-control-solid"
+                        placeholder="Masukkan NIM terdaftar"
+                        value="<?= esc($statusNim ?? '') ?>"
+                        required
+                    >
+                    <button type="submit" class="btn btn-primary">Periksa Status</button>
+                </div>
+                <div class="form-text">Informasi yang ditampilkan mencakup tahapan seleksi dan periode pendaftaran terkait.</div>
+            </form>
+
+            <?php if (! empty($statusMessage)): ?>
+                <div class="alert alert-warning recruitment-status-message mb-0" role="status"><?= esc($statusMessage) ?></div>
+            <?php endif; ?>
+
+            <?php if (! empty($statusResults)): ?>
+                <div class="recruitment-status-results" role="status" aria-live="polite">
+                    <?php
+                    $statusColors = [
+                        'pending' => 'warning',
+                        'document_review' => 'info',
+                        'interview' => 'primary',
+                        'accepted' => 'success',
+                        'rejected' => 'danger',
+                    ];
+                    ?>
+                    <?php foreach ($statusResults as $statusResult): ?>
+                        <div class="recruitment-status-result">
+                            <div>
+                                <span class="recruitment-status-result-label">Periode pendaftaran</span>
+                                <strong><?= esc(mb_convert_case((string) $statusResult['period_title'], MB_CASE_TITLE, 'UTF-8')) ?></strong>
+                            </div>
+                            <span class="badge badge-light-<?= esc($statusColors[$statusResult['status']] ?? 'secondary') ?> fs-7">
+                                <?= esc($applicationStatuses[$statusResult['status']] ?? ucfirst($statusResult['status'])) ?>
+                            </span>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
         </section>
 
         <section class="recruitment-periods" aria-labelledby="recruitment-periods-title">
@@ -88,7 +145,24 @@
                     <?php foreach ($periods as $period): ?>
                         <?php
                         $isOpen = $period['start_date'] <= date('Y-m-d');
-                        $description = trim(strip_tags((string) ($period['description'] ?? '')));
+                        $descriptionHtml = (string) ($period['description'] ?? '');
+                        $descriptionParts = preg_split(
+                            '/<h[2-4]\b[^>]*>\s*Persyaratan\s*<\/h[2-4]>/i',
+                            $descriptionHtml,
+                            2
+                        );
+                        $descriptionHtml = $descriptionParts[0] ?? $descriptionHtml;
+                        $descriptionText = preg_replace(
+                            '/<\/?(?:p|h[1-6]|li|div|br|hr)\b[^>]*>/i',
+                            ' ',
+                            $descriptionHtml
+                        ) ?? $descriptionHtml;
+                        $description = html_entity_decode(
+                            strip_tags($descriptionText),
+                            ENT_QUOTES | ENT_HTML5,
+                            'UTF-8'
+                        );
+                        $description = trim(preg_replace('/\s+/', ' ', $description) ?? $description);
                         $dateRange = date('d/m/Y', strtotime($period['start_date'])) . ' - ' . date('d/m/Y', strtotime($period['end_date']));
                         ?>
                         <div class="col-lg-6">

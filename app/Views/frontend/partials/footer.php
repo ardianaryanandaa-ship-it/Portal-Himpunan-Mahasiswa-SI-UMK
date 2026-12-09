@@ -1,4 +1,5 @@
 <!--begin::Footer Section-->
+<?php $organization = config('Organization'); ?>
 <div class="mb-0">
 	<!--begin::Curve top-->
 	<div class="landing-curve landing-dark-color">
@@ -24,7 +25,7 @@
 						</p>
 						<div class="d-flex align-items-center text-gray-400 fs-6">
 							<i class="ki-duotone ki-sms fs-4 text-primary me-2"><span class="path1"></span><span class="path2"></span></i>
-							Email Resmi: <a href="mailto:himasi@umk.ac.id" class="text-white text-hover-primary ms-2 fw-semibold">himasi@umk.ac.id</a>
+							Email Resmi: <a href="mailto:<?= esc($organization->email, 'attr') ?>" class="text-white text-hover-primary ms-2 fw-semibold"><?= esc($organization->email) ?></a>
 						</div>
 					</div>
 					<!--end::Block Sekretariat-->
@@ -71,11 +72,19 @@
 							<h4 class="fw-bold text-gray-400 mb-6 text-uppercase fs-6">Media Sosial</h4>
 							<a href="https://www.instagram.com/himaprosi_umk/" target="_blank" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
 								<img src="<?= base_url('assets/media/svg/brand-logos/instagram-2-1.svg') ?>" class="h-15px me-2" alt="" />
-								Instagram HIMA SI
+								himaprosi_umk
 							</a>
 							<a href="https://www.instagram.com/insys.fest/" target="_blank" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
 								<img src="<?= base_url('assets/media/svg/brand-logos/instagram-2-1.svg') ?>" class="h-15px me-2" alt="" />
 								Insys Fest
+							</a>
+							<a href="https://www.youtube.com/@himaprosiumk7753" target="_blank" rel="noopener noreferrer" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
+								<i class="ki-duotone ki-youtube fs-4 me-2" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+								HIMAPRO SI UMK
+							</a>
+							<a href="<?= esc($organization->tiktok, 'attr') ?>" target="_blank" rel="noopener noreferrer" class="text-white opacity-50 text-hover-primary fs-6 mb-4 d-flex align-items-center">
+								<i class="ki-duotone ki-tiktok fs-4 me-2" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
+								himaprosi.umk
 							</a>
 						</div>
 						<!--end::Links Medsos-->

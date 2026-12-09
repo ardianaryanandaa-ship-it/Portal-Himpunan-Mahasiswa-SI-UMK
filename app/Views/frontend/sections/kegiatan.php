@@ -2,6 +2,14 @@
 <?php
 $initialEvents = ! empty($events) ? array_slice($events, 0, 3) : [];
 $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events, 3) : [];
+$indonesianMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+$formatIndonesianDate = static function (int $timestamp, bool $includeTime = false) use ($indonesianMonths): string {
+    $formattedDate = date('j', $timestamp)
+        . ' ' . $indonesianMonths[(int) date('n', $timestamp)]
+        . ' ' . date('Y', $timestamp);
+
+    return $includeTime ? $formattedDate . ', ' . date('H:i', $timestamp) : $formattedDate;
+};
 ?>
 <div class="py-10 py-lg-20" id="events">
     <!--begin::Container-->
@@ -38,16 +46,22 @@ $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events,
                     $isUpcoming = $startTime > time();
                     $modalTarget = '#modalEvent' . (int) $event['id'];
                     $excerpt = trim(strip_tags((string) ($event['description'] ?? '')));
+                    $poster = trim((string) ($event['poster'] ?? ''));
+                    $posterUrl = $poster !== '' ? base_url(ltrim($poster, '/')) : base_url('gambar/foto-bersama-hima-si.jpeg');
                     ?>
                     <div class="col-lg-4 col-md-6">
                         <article class="card card-flush h-100 border border-gray-200 overflow-hidden shadow-sm hover-elevate-up d-flex flex-column justify-content-between">
                             <div>
+                                <div class="event-card-image">
+                                    <img src="<?= esc($posterUrl, 'attr') ?>" alt="<?= esc($event['title'], 'attr') ?>">
+                                </div>
                                 <div class="bg-primary text-white p-6 d-flex align-items-center justify-content-between">
                                     <div class="d-flex align-items-center">
                                         <i class="ki-duotone ki-calendar fs-2tx text-white me-3"><span class="path1"></span><span class="path2"></span></i>
                                         <div>
-                                            <span class="fs-3 fw-boldest d-block text-white"><?= esc(strtoupper(date('d M', $startTime))) ?></span>
-                                            <span class="fs-7 opacity-75">Tahun <?= esc(date('Y', $startTime)) ?></span>
+                                            <span class="fs-8 fw-semibold opacity-75 d-block">WAKTU PELAKSANAAN</span>
+                                            <span class="fs-3 fw-boldest d-block text-white"><?= esc(strtoupper(date('d', $startTime) . ' ' . $indonesianMonths[(int) date('n', $startTime)])) ?></span>
+                                            <span class="fs-7 opacity-75"><?= esc(date('Y', $startTime)) ?> · Pukul <?= esc(date('H:i', $startTime)) ?> WIB</span>
                                         </div>
                                     </div>
                                     <span class="badge badge-light-<?= $isUpcoming ? 'primary' : 'secondary' ?> fs-7 fw-bold">
@@ -87,16 +101,22 @@ $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events,
                             $isUpcoming = $startTime > time();
                             $modalTarget = '#modalEvent' . (int) $event['id'];
                             $excerpt = trim(strip_tags((string) ($event['description'] ?? '')));
+                            $poster = trim((string) ($event['poster'] ?? ''));
+                            $posterUrl = $poster !== '' ? base_url(ltrim($poster, '/')) : base_url('gambar/foto-bersama-hima-si.jpeg');
                             ?>
                             <div class="col-lg-4 col-md-6">
                                 <article class="card card-flush h-100 border border-gray-200 overflow-hidden shadow-sm hover-elevate-up d-flex flex-column justify-content-between">
                                     <div>
+                                        <div class="event-card-image">
+                                            <img src="<?= esc($posterUrl, 'attr') ?>" alt="<?= esc($event['title'], 'attr') ?>">
+                                        </div>
                                         <div class="bg-primary text-white p-6 d-flex align-items-center justify-content-between">
                                             <div class="d-flex align-items-center">
                                                 <i class="ki-duotone ki-calendar fs-2tx text-white me-3"><span class="path1"></span><span class="path2"></span></i>
                                                 <div>
-                                                    <span class="fs-3 fw-boldest d-block text-white"><?= esc(strtoupper(date('d M', $startTime))) ?></span>
-                                                    <span class="fs-7 opacity-75">Tahun <?= esc(date('Y', $startTime)) ?></span>
+                                                    <span class="fs-8 fw-semibold opacity-75 d-block">WAKTU PELAKSANAAN</span>
+                                                    <span class="fs-3 fw-boldest d-block text-white"><?= esc(strtoupper(date('d', $startTime) . ' ' . $indonesianMonths[(int) date('n', $startTime)])) ?></span>
+                                                    <span class="fs-7 opacity-75"><?= esc(date('Y', $startTime)) ?> · Pukul <?= esc(date('H:i', $startTime)) ?> WIB</span>
                                                 </div>
                                             </div>
                                             <span class="badge badge-light-<?= $isUpcoming ? 'primary' : 'secondary' ?> fs-7 fw-bold">
@@ -146,7 +166,6 @@ $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events,
             $recruitmentIsOpen = $nextRecruitment['start_date'] <= date('Y-m-d');
             $recruitmentStart = strtotime($nextRecruitment['start_date']);
             $recruitmentEnd = strtotime($nextRecruitment['end_date']);
-            $indonesianMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             $recruitmentStartDate = date('j', $recruitmentStart) . ' ' . $indonesianMonths[(int) date('n', $recruitmentStart)] . ' ' . date('Y', $recruitmentStart);
             $recruitmentEndDate = date('j', $recruitmentEnd) . ' ' . $indonesianMonths[(int) date('n', $recruitmentEnd)] . ' ' . date('Y', $recruitmentEnd);
             $recruitmentDescription = trim(strip_tags((string) ($nextRecruitment['description'] ?? '')));
@@ -226,7 +245,7 @@ $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events,
                             </h3>
                             <div class="text-muted fs-7 mt-2 d-flex align-items-center">
                                 <i class="ki-duotone ki-calendar fs-5 me-1"><span class="path1"></span><span class="path2"></span></i>
-                                <?= esc(date('d F Y, H:i', $startTime)) ?> WIB
+                                <?= esc($formatIndonesianDate($startTime, true)) ?> WIB
                             </div>
                         </div>
                         <div class="btn btn-sm btn-icon btn-active-color-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
@@ -245,9 +264,9 @@ $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events,
                                 <div class="bg-light rounded p-4 h-100">
                                     <div class="text-muted fs-8 mb-1">Waktu Pelaksanaan</div>
                                     <div class="fw-semibold text-gray-900 fs-7">
-                                        <?= esc(date('d F Y, H:i', $startTime)) ?> WIB
+                                        <?= esc($formatIndonesianDate($startTime, true)) ?> WIB
                                         <?php if (! empty($event['end_at'])): ?>
-                                            <br><small class="text-muted">s/d <?= esc(date('d F Y, H:i', strtotime($event['end_at']))) ?> WIB</small>
+                                            <br><small class="text-muted">s/d <?= esc($formatIndonesianDate(strtotime($event['end_at']), true)) ?> WIB</small>
                                         <?php endif; ?>
                                     </div>
                                 </div>
@@ -270,7 +289,7 @@ $remainingEvents = ! empty($events) && count($events) > 3 ? array_slice($events,
                                 <div class="col-sm-6">
                                     <div class="bg-light rounded p-4 h-100">
                                         <div class="text-muted fs-8 mb-1">Batas Pendaftaran</div>
-                                        <div class="fw-semibold text-danger fs-7"><?= esc(date('d/m/Y H:i', strtotime($event['registration_deadline']))) ?> WIB</div>
+                                        <div class="fw-semibold text-danger fs-7"><?= esc($formatIndonesianDate(strtotime($event['registration_deadline']), true)) ?> WIB</div>
                                     </div>
                                 </div>
                             <?php endif; ?>

@@ -4,9 +4,18 @@
 <?php
 $periodContent = (string) ($period['description'] ?? '');
 $periodRequirements = trim((string) ($period['requirements'] ?? ''));
-if ($periodRequirements !== '') {
+if (
+    $periodRequirements !== ''
+    && ! preg_match('/<h[2-4]\b[^>]*>\s*Persyaratan\s*<\/h[2-4]>/i', $periodContent)
+) {
     $periodContent .= ($periodContent !== '' ? '<hr>' : '') . '<h3>Persyaratan</h3>' . $periodRequirements;
 }
+$periodContent = \App\Libraries\HtmlSanitizer::clean($periodContent);
+$periodContent = preg_replace(
+    '/<p\b[^>]*>(?:\s|&nbsp;|&#160;|&#xA0;|<br\s*\/?>)*<\/p>/i',
+    '',
+    $periodContent
+) ?? $periodContent;
 ?>
 <main class="py-10 py-lg-20">
     <div class="container">
@@ -40,7 +49,7 @@ if ($periodRequirements !== '') {
                         <?php endif; ?>
                         <?php if (trim($periodContent) !== ''): ?>
                             <h2 class="fs-5 fw-bold mt-6">Deskripsi dan persyaratan</h2>
-                            <div class="text-gray-700"><?= \App\Libraries\HtmlSanitizer::clean($periodContent) ?></div>
+                            <div class="text-gray-700 recruitment-period-content"><?= $periodContent ?></div>
                         <?php endif; ?>
                     </div>
                 </div>

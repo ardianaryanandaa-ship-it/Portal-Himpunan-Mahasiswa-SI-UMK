@@ -8,12 +8,37 @@ var KTLandingPage = (function () {
     if (el && !el.hasAttribute("data-hero-text-init")) {
       el.setAttribute("data-hero-text-init", "true");
       // Daftar kalimat yang akan ditampilkan bergantian pada hero.
-      var strings = [
+      var defaultStrings = [
         "Masa Depan Teknologi",
         "Generasi yang Unggul",
         "Inovasi & Kreativitas",
         "Prestasi & Kolaborasi",
       ];
+      var configuredStrings = el.getAttribute("data-hero-texts");
+      var strings = configuredStrings ? JSON.parse(configuredStrings) : defaultStrings;
+      if (!Array.isArray(strings)) {
+        strings = defaultStrings;
+      }
+      strings = strings.filter(function (text) {
+        return typeof text === "string" && text.trim() !== "";
+      });
+      if (strings.length === 0) {
+        strings = defaultStrings;
+      }
+
+      var heroBackground = el.closest(".hero-photo-bg");
+      var configuredImage = el.getAttribute("data-hero-image");
+      if (heroBackground && configuredImage) {
+        heroBackground.style.setProperty(
+          "--hero-photo-image",
+          "url(" + JSON.stringify(configuredImage) + ")"
+        );
+      }
+
+      if (strings.length === 1) {
+        el.textContent = strings[0];
+        return;
+      }
 
       // Menyimpan urutan kalimat yang sedang ditampilkan.
       var index = 0;

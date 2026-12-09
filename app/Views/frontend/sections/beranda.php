@@ -1,5 +1,5 @@
 <?php
-$typedTexts = ['Masa Depan Teknologi', 'Generasi Unggul', 'Inovasi & Kreativitas', 'Prestasi & Kolaborasi'];
+$typedTexts = $heroTexts ?? \App\Models\HeroSlideModel::DEFAULT_TEXTS;
 $heroHighlights = [
     'Organisasi Mahasiswa',
     'Universitas Muria Kudus',
@@ -19,7 +19,12 @@ $heroHighlights = [
             <span class="hero-title-line">Bersama Membangun</span>
             <span class="hero-title-line hero-title-line-secondary">
                 <span>Generasi Digital &amp;</span>
-                <span class="hero-title-highlight" id="kt_landing_hero_text"><?= esc($typedTexts[0]) ?></span>
+                <span
+                    class="hero-title-highlight"
+                    id="kt_landing_hero_text"
+                    data-hero-texts="<?= esc(json_encode(array_values($typedTexts), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 'attr') ?>"
+                    data-hero-image="<?= esc($heroImage ?? base_url('gambar/foto-bersama-hima-si.jpeg'), 'attr') ?>"
+                ><?= esc($typedTexts[0]) ?></span>
             </span>
         </h1>
 

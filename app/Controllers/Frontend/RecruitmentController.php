@@ -13,6 +13,37 @@ class RecruitmentController extends BaseController
 {
     public function index()
     {
+        return $this->renderIndex();
+    }
+
+    public function checkStatus()
+    {
+        $nim = trim((string) $this->request->getPost('nim'));
+        if (! preg_match('/^[0-9]{1,30}$/', $nim)) {
+            return $this->renderIndex([], 'Masukkan NIM yang valid. NIM hanya dapat berisi angka.', $nim);
+        }
+
+        $throttlerKey = 'public-recruitment-status-' . sha1($this->request->getIPAddress());
+        if (! service('throttler')->check($throttlerKey, 5, 300)) {
+            return $this->renderIndex([], 'Batas pemeriksaan status telah tercapai. Silakan coba kembali beberapa menit lagi.', $nim);
+        }
+
+        $results = model(RecruitmentApplicationModel::class)
+            ->select('recruitment_applications.status, recruitment_applications.created_at, recruitment_periods.title AS period_title')
+            ->join('recruitment_periods', 'recruitment_periods.id = recruitment_applications.period_id')
+            ->where('recruitment_applications.nim', $nim)
+            ->orderBy('recruitment_applications.created_at', 'DESC')
+            ->findAll();
+
+        $message = $results === []
+            ? 'Data pendaftaran dengan NIM tersebut belum ditemukan. Pastikan NIM yang dimasukkan sesuai dengan NIM pada saat pendaftaran.'
+            : null;
+
+        return $this->renderIndex($results, $message, $nim);
+    }
+
+    private function renderIndex(?array $statusResults = null, ?string $statusMessage = null, string $nim = '')
+    {
         $periods = model(RecruitmentPeriodModel::class)
             ->where('status', 'published')
             ->where('end_date >=', date('Y-m-d'))
@@ -20,8 +51,12 @@ class RecruitmentController extends BaseController
             ->findAll();
 
         return view('frontend/recruitment/index', [
-            'title'   => 'Open Recruitment - HIMA SI',
-            'periods' => $periods,
+            'title'          => 'Open Recruitment - HIMA SI',
+            'periods'        => $periods,
+            'statusResults'  => $statusResults,
+            'statusMessage'  => $statusMessage,
+            'statusNim'      => $nim,
+            'applicationStatuses' => RecruitmentApplicationModel::STATUSES,
         ]);
     }
 

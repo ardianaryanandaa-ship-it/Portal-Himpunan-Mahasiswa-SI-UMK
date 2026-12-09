@@ -19,13 +19,7 @@ class RecruitmentController extends BaseController
         'closed'    => 'Ditutup',
     ];
 
-    private const APPLICATION_STATUSES = [
-        'pending'         => 'Menunggu ditinjau',
-        'document_review' => 'Seleksi berkas',
-        'interview'       => 'Wawancara',
-        'accepted'        => 'Diterima',
-        'rejected'        => 'Tidak diterima',
-    ];
+    private const APPLICATION_STATUSES = RecruitmentApplicationModel::STATUSES;
 
     private function periods(): RecruitmentPeriodModel
     {

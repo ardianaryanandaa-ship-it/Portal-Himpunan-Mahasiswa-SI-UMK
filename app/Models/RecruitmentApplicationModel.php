@@ -6,6 +6,14 @@ use CodeIgniter\Model;
 
 class RecruitmentApplicationModel extends Model
 {
+    public const STATUSES = [
+        'pending'         => 'Menunggu ditinjau',
+        'document_review' => 'Seleksi berkas',
+        'interview'       => 'Wawancara',
+        'accepted'        => 'Diterima',
+        'rejected'        => 'Tidak diterima',
+    ];
+
     protected $table            = 'recruitment_applications';
     protected $primaryKey       = 'id';
     protected $returnType       = 'array';

@@ -9,6 +9,13 @@
 
 .program-card-header {
   background: var(--hima-blue-600);
+  gap: 0.75rem;
+}
+
+.program-card-department {
+  max-width: 15rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
 }
 
 #programs::before {

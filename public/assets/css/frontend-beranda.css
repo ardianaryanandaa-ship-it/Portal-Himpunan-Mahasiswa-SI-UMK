@@ -27,7 +27,7 @@
       rgba(11, 34, 65, 0.78) 54%,
       rgba(18, 53, 93, 0.56) 100%
     ),
-    url("../../gambar/foto-bersama-hima-si.jpeg") center 42% / cover no-repeat;
+    var(--hero-photo-image, url("../../gambar/foto-bersama-hima-si.jpeg")) center 42% / cover no-repeat;
   background-attachment: scroll;
 }
 
@@ -61,7 +61,7 @@
         rgba(11, 34, 65, 0.78) 58%,
         rgba(18, 53, 93, 0.66) 100%
       ),
-      url("../../gambar/foto-bersama-hima-si.jpeg") center 38% / cover no-repeat;
+      var(--hero-photo-image, url("../../gambar/foto-bersama-hima-si.jpeg")) center 38% / cover no-repeat;
   }
   .hero-photo-bg {
     min-height: 700px;
@@ -72,7 +72,7 @@
         rgba(16, 42, 76, 0.72) 58%,
         rgba(23, 62, 112, 0.82) 100%
       ),
-      url("../../gambar/foto-bersama-hima-si.jpeg") center 35% / cover no-repeat;
+      var(--hero-photo-image, url("../../gambar/foto-bersama-hima-si.jpeg")) center 35% / cover no-repeat;
   }
 
   .hero-section-height {

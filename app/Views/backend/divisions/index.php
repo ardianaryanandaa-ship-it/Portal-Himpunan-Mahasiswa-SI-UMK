@@ -554,6 +554,104 @@ document.addEventListener('admin:content-refreshed', initializeAdminDataTables);
         });
     })();
     </script>
+    <script>
+    (function () {
+        const formSelector = 'form[action*="/admin/divisi/"]';
+        let previewObjectUrl = null;
+
+        function updatePreviewText(form) {
+            const name = form.querySelector('[name="name"]');
+            const description = form.querySelector('[name="description"]');
+            const type = form.querySelector('[name="division_type"]');
+            const categoryPreview = form.querySelector('[data-organization-poster-category]');
+            const titlePreview = form.querySelector('[data-organization-poster-title]');
+            const descriptionPreview = form.querySelector('[data-organization-poster-description]');
+
+            if (categoryPreview && type) {
+                categoryPreview.textContent = type.value === 'bph' ? 'BPH HIMA SI UMK' : 'DEPARTEMEN HIMA SI';
+            }
+            if (titlePreview && name) {
+                titlePreview.textContent = name.value.trim() || 'Nama Departemen';
+            }
+            if (descriptionPreview && description) {
+                descriptionPreview.textContent = description.value.trim() || 'Deskripsi departemen akan tampil di landing.';
+            }
+        }
+
+        document.addEventListener('input', function (event) {
+            const field = event.target;
+            if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return;
+
+            const form = field.closest(formSelector);
+            if (form) updatePreviewText(form);
+        });
+
+        document.addEventListener('change', function (event) {
+            const field = event.target;
+            if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement)) return;
+
+            const form = field.closest(formSelector);
+            if (!form) return;
+
+            if (field.matches('[name="division_type"]')) {
+                updatePreviewText(form);
+                return;
+            }
+
+            const previewImage = form.querySelector('[data-organization-poster-image]');
+            const placeholder = form.querySelector('[data-organization-poster-placeholder]');
+            const previewError = form.querySelector('[data-organization-poster-error]');
+
+            if (!previewImage || !placeholder) return;
+
+            if (field.matches('[data-organization-poster-input]')) {
+                const file = field.files && field.files[0];
+                if (!file) return;
+
+                if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+                previewObjectUrl = URL.createObjectURL(file);
+                const objectUrl = previewObjectUrl;
+
+                previewImage.hidden = false;
+                placeholder.hidden = true;
+                if (previewError) previewError.hidden = true;
+
+                const removeCheckbox = form.querySelector('[data-organization-poster-remove]');
+                if (removeCheckbox) removeCheckbox.checked = false;
+
+                previewImage.onload = function () {
+                    URL.revokeObjectURL(objectUrl);
+                    if (previewObjectUrl === objectUrl) previewObjectUrl = null;
+                };
+                previewImage.onerror = function () {
+                    URL.revokeObjectURL(objectUrl);
+                    if (previewObjectUrl === objectUrl) previewObjectUrl = null;
+                    previewImage.hidden = true;
+                    placeholder.textContent = 'File ini tidak dapat ditampilkan sebagai poster.';
+                    placeholder.hidden = false;
+                    if (previewError) previewError.hidden = false;
+                };
+                previewImage.src = objectUrl;
+                return;
+            }
+
+            if (field.matches('[data-organization-poster-remove]')) {
+                const fileInput = form.querySelector('[data-organization-poster-input]');
+                if (fileInput && fileInput.files.length > 0) return;
+
+                if (field.checked) {
+                    previewImage.hidden = true;
+                    placeholder.textContent = 'Poster ini akan dihapus saat disimpan.';
+                    placeholder.hidden = false;
+                } else if (previewImage.dataset.initialSrc) {
+                    previewImage.src = previewImage.dataset.initialSrc;
+                    previewImage.hidden = false;
+                    placeholder.hidden = true;
+                }
+            }
+        });
+    })();
+    </script>
     <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
@@ -579,6 +677,8 @@ document.addEventListener('admin:content-refreshed', initializeAdminDataTables);
                         <?php endif; ?>
                         <th>Urutan</th>
                         <th>Divisi</th>
+                        <th>Jenis</th>
+                        <th class="no-sort">Poster</th>
                         <th>Deskripsi</th>
                         <th class="text-end no-sort">Aksi</th>
                     </tr>
@@ -593,6 +693,16 @@ document.addEventListener('admin:content-refreshed', initializeAdminDataTables);
                             <?php endif; ?>
                             <td class="text-muted"><?= (int) $division['sort_order'] ?></td>
                             <td class="fw-bold text-gray-900"><?= esc($division['name']) ?></td>
+                            <td>
+                                <?= ($division['division_type'] ?? 'department') === 'bph' ? 'BPH' : 'Departemen' ?>
+                            </td>
+                            <td>
+                                <?php if (! empty($division['poster_image'])): ?>
+                                    <img src="<?= esc(base_url($division['poster_image']), 'attr') ?>" alt="" class="division-poster-table-thumb" loading="lazy">
+                                <?php else: ?>
+                                    <span class="division-poster-table-placeholder" aria-label="Poster belum ditambahkan">—</span>
+                                <?php endif; ?>
+                            </td>
                             <td class="text-muted fs-7"><?= esc(mb_strimwidth((string) $division['description'], 0, 120, '...')) ?></td>
                             <td class="text-end">
                                 <div class="d-flex justify-content-end gap-2">
@@ -612,7 +722,7 @@ document.addEventListener('admin:content-refreshed', initializeAdminDataTables);
                         </tr>
                     <?php endforeach; ?>
                     <?php if ($divisions === []): ?>
-                        <tr><td colspan="<?= has_permission('struktur.manage') ? '5' : '4' ?>" class="text-center text-muted py-10">Belum ada divisi.</td></tr>
+                        <tr><td colspan="<?= has_permission('struktur.manage') ? '7' : '6' ?>" class="text-center text-muted py-10">Belum ada divisi.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>

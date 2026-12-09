@@ -1,21 +1,19 @@
 <!--begin::Organization Section-->
 <!-- Struktur pengurus disajikan sebagai daftar kartu ringkas agar mudah dibaca dan tetap profesional. -->
 <?php
-$bph = [
-    ['Ketua', 'Memimpin organisasi dan mengoordinasikan arah kerja HIMA SI.'],
-    ['Wakil Ketua', 'Mendampingi Ketua dan membantu koordinasi kegiatan organisasi.'],
-    ['Bendahara 1', 'Membantu pengelolaan dan pencatatan keuangan organisasi.'],
-    ['Bendahara 2', 'Mendukung administrasi keuangan dan penyusunan laporan.'],
-    ['Sekre 1', 'Mendukung administrasi, persuratan, dan dokumentasi organisasi.'],
-    ['Sekre 2', 'Membantu pengarsipan dan kebutuhan administrasi kegiatan.'],
-];
-$departments = [
-    ['PSDM', 'Pengembangan Sumber Daya Mahasiswa', 'Berfokus pada pengembangan kapasitas, potensi, dan kebersamaan mahasiswa.'],
-    ['KAKA', 'Kajian Keilmuan', 'Mendorong kegiatan kajian dan pengembangan wawasan keilmuan Sistem Informasi.'],
-    ['HUBLU', 'Hubungan Luar', 'Menjalin komunikasi dan hubungan dengan pihak di luar HIMA SI.'],
-    ['MIKAT', 'Minat dan Bakat', 'Mewadahi minat, bakat, kreativitas, dan kegiatan nonakademik mahasiswa.'],
-    ['EKRAF', 'Ekonomi Kreatif', 'Mengembangkan kreativitas dan potensi ekonomi di lingkungan HIMA SI.'],
-];
+$bphMemberCount = $bphMemberCount ?? 0;
+$departmentMembers = $departmentMembers ?? [];
+$organizationDivisions = $organizationDivisions ?? [];
+$bphDivisions = array_values(array_filter(
+    $organizationDivisions,
+    static fn (array $division): bool => ($division['division_type'] ?? 'department') === 'bph'
+));
+$departments = array_values(array_filter(
+    $organizationDivisions,
+    static fn (array $division): bool => ($division['division_type'] ?? 'department') !== 'bph'
+));
+$organizationCards = array_merge($bphDivisions, $departments);
+
 ?>
 <div class="py-12 py-lg-20 organization-section" id="team">
     <div class="container">
@@ -33,46 +31,61 @@ $departments = [
 
         <div class="organization-subheading mb-7">
             <div>
-                <span class="organization-subheading-label">Pengurus Inti</span>
-                <h3 class="fs-3 fw-bold text-gray-900 mb-1">Badan Pengurus Harian</h3>
+                <span class="organization-subheading-label"><?= count($bphDivisions) ?> BPH · <?= count($departments) ?> Departemen</span>
+                <h3 class="fs-3 fw-bold text-gray-900 mb-1">Struktur Organisasi</h3>
             </div>
-            <span class="text-muted fs-6">Enam pengurus yang mengoordinasikan jalannya organisasi.</span>
+            <span class="text-muted fs-6">Kenali pengurus inti dan seluruh departemen HIMA SI.</span>
         </div>
 
-        <?php
-        ?>
-        <div class="row g-4 g-lg-5 mb-12">
-            <?php foreach ($bph as $index => [$position, $description]): ?>
-                <div class="col-sm-6 col-lg-4">
-                    <div class="organization-bph-card h-100">
-                        <span class="organization-card-number"><?= esc(str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT)) ?></span>
-                        <h4 class="text-gray-900 fw-bold fs-5 mb-2"><?= esc($position) ?></h4>
-                        <p class="text-muted fs-7 mb-0"><?= esc($description) ?></p>
-                    </div>
-                </div>
+        <div class="organization-poster-grid">
+            <?php foreach ($organizationCards as $division): ?>
+                <?php
+                $isBph = ($division['division_type'] ?? 'department') === 'bph';
+                $acronym = strtok(trim($division['name']), ' (');
+                $divisionRoster = $isBph ? [] : array_values(array_filter(
+                    $departmentMembers,
+                    static fn (array $member): bool => (int) $member['division_id'] === (int) $division['id']
+                ));
+                $memberCount = $isBph ? $bphMemberCount : count($divisionRoster);
+                $cardDescription = trim((string) ($division['description'] ?? ''));
+                if ($cardDescription === '' && $isBph) {
+                    $cardDescription = 'Mengenal susunan pengurus inti yang mengoordinasikan jalannya organisasi.';
+                }
+                $cardUrl = $isBph
+                    ? site_url('struktur/bph')
+                    : site_url('struktur/departemen/' . (int) $division['id']);
+                ?>
+                <a href="<?= $cardUrl ?>" class="organization-poster-card <?= $isBph ? 'organization-bph-poster-card' : 'organization-department-poster-card' ?>">
+                    <span class="organization-poster-image">
+                        <?php if (! empty($division['poster_image'])): ?>
+                            <img src="<?= esc(base_url($division['poster_image']), 'attr') ?>" alt="Poster <?= esc($division['name'], 'attr') ?>" loading="lazy">
+                        <?php else: ?>
+                            <span class="organization-poster-placeholder" aria-hidden="true">
+                                <i class="ki-duotone ki-people fs-2x"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+                                <strong><?= esc($acronym) ?></strong>
+                            </span>
+                        <?php endif; ?>
+                    </span>
+                    <span class="organization-poster-copy">
+                        <span class="organization-subheading-label"><?= $isBph ? 'BPH HIMA SI UMK' : 'Departemen ' . esc($acronym) ?></span>
+                        <strong><?= esc($division['name']) ?></strong>
+                        <span class="organization-poster-description"><?= esc($cardDescription) ?></span>
+                        <span class="organization-poster-meta">
+                            <?= $memberCount ?> <?= $isBph ? 'pengurus aktif' : 'anggota aktif' ?>
+                            <span aria-hidden="true">·</span>
+                            Lihat seluruh anggota
+                        </span>
+                    </span>
+                    <span class="organization-poster-arrow" aria-hidden="true">
+                        <i class="ki-duotone ki-arrow-right fs-2"><span class="path1"></span><span class="path2"></span></i>
+                    </span>
+                </a>
             <?php endforeach; ?>
-        </div>
-
-        <div class="organization-subheading mb-7">
-            <div>
-                <span class="organization-subheading-label">Lima Departemen</span>
-                <h3 class="fs-3 fw-bold text-gray-900 mb-1">Departemen HIMA SI</h3>
-            </div>
-            <span class="text-muted fs-6">Bidang kerja yang mendukung pengembangan mahasiswa dan organisasi.</span>
-        </div>
-
-        <?php
-        ?>
-        <div class="row g-4">
-            <?php foreach ($departments as [$acronym, $name, $description]): ?>
-                <div class="col-md-6 col-lg-4">
-                    <div class="organization-department-card h-100">
-                        <div class="organization-department-code"><?= esc($acronym) ?></div>
-                        <h4 class="fs-5 fw-bold text-gray-900 mb-1"><?= esc($name) ?></h4>
-                        <p class="text-muted fs-7 mb-0"><?= esc($description) ?></p>
-                    </div>
+            <?php if ($organizationCards === []): ?>
+                <div class="organization-empty-state">
+                    <p class="text-muted mb-0">Informasi departemen sedang diperbarui.</p>
                 </div>
-            <?php endforeach; ?>
+            <?php endif; ?>
         </div>
     </div>
 </div>

@@ -28,6 +28,137 @@ body {
   background: #f8fafc;
 }
 
+.landing-header-inner {
+  min-height: 82px;
+  gap: 20px;
+}
+
+.landing-brand-group,
+.landing-header-actions {
+  flex: 0 0 auto;
+}
+
+.landing-nav-wrapper {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hima-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--hima-blue-950);
+}
+
+.hima-brand-logo {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.hima-brand-logo img {
+  position: absolute;
+  top: 66%;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: 150px;
+  transform: translate(-50%, -50%);
+}
+
+.hima-brand-logo--footer {
+  width: 32px;
+  height: 32px;
+}
+
+.hima-brand-logo--footer img {
+  height: 75px;
+}
+
+.hima-brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.hima-brand-copy strong {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.hima-brand-copy small {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+@media (max-width: 991.98px) {
+  .landing-header-inner {
+    min-height: 76px;
+    gap: 12px;
+  }
+
+  .hima-brand-logo:not(.hima-brand-logo--footer) {
+    width: 56px;
+    height: 56px;
+  }
+
+  .hima-brand-logo:not(.hima-brand-logo--footer) img {
+    height: 132px;
+  }
+
+  .hima-brand-copy strong {
+    font-size: 18px;
+  }
+
+  .hima-brand-copy small {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .landing-brand-group {
+    min-width: 0;
+  }
+
+  .hima-brand {
+    gap: 8px;
+  }
+
+  .hima-brand-logo:not(.hima-brand-logo--footer) {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hima-brand-logo:not(.hima-brand-logo--footer) img {
+    height: 104px;
+  }
+
+  .hima-brand-copy strong {
+    font-size: 14px;
+  }
+
+  .hima-brand-copy small {
+    display: none;
+  }
+
+  .landing-header .btn-primary {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+
+  #kt_landing_menu_toggle {
+    margin-right: 8px !important;
+  }
+}
+
 .landing-header .btn-primary,
 .btn-primary {
   background: var(--hima-blue-700) !important;

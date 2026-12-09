@@ -25,9 +25,13 @@ $isActive     = static fn (string $prefix): bool => $currentUri === $prefix || s
             <div class="admin-menu-label">Master Data</div>
         <?php endif; ?>
         <?php if (has_permission('struktur.view')): ?>
-            <a class="admin-link <?= $isActive('admin/divisi') ? 'active' : '' ?>" href="<?= site_url('admin/divisi') ?>">
+            <a class="admin-link <?= $currentUri === 'admin/divisi' ? 'active' : '' ?>" href="<?= site_url('admin/divisi') ?>">
                 <i class="ki-duotone ki-tree"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
                 Struktur Organisasi
+            </a>
+            <a class="admin-link <?= $isActive('admin/divisi/anggota') ? 'active' : '' ?>" href="<?= site_url('admin/divisi/anggota') ?>">
+                <i class="ki-duotone ki-people"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i>
+                Anggota Organisasi
             </a>
         <?php endif; ?>
 
@@ -47,8 +51,14 @@ $isActive     = static fn (string $prefix): bool => $currentUri === $prefix || s
             </a>
         <?php endif; ?>
 
-        <?php if (has_permission('berita.view') || has_permission('galeri.view') || has_permission('faq.view')): ?>
+        <?php if (has_permission('berita.view') || has_permission('galeri.view') || has_permission('faq.view') || has_role('super-admin')): ?>
             <div class="admin-menu-label">Konten</div>
+        <?php endif; ?>
+        <?php if (has_role('super-admin')): ?>
+            <a class="admin-link <?= $isActive('admin/slider') ? 'active' : '' ?>" href="<?= site_url('admin/slider') ?>">
+                <i class="ki-duotone ki-slider-horizontal"><span class="path1"></span><span class="path2"></span></i>
+                Slider Beranda
+            </a>
         <?php endif; ?>
         <?php if (has_permission('faq.view')): ?>
             <a class="admin-link <?= $isActive('admin/faq') ? 'active' : '' ?>" href="<?= site_url('admin/faq') ?>">

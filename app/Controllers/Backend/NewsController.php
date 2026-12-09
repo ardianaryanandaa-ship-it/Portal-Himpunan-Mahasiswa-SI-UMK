@@ -6,6 +6,7 @@ use App\Controllers\BaseController;
 use App\Libraries\HtmlSanitizer;
 use App\Libraries\Slugger;
 use App\Libraries\Uploader;
+use App\Models\NewsImageModel;
 use App\Models\NewsModel;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use RuntimeException;
@@ -60,15 +61,19 @@ class NewsController extends BaseController
         ];
 
         try {
+            $galleryImages = $this->uploadGalleryImages();
             $thumbnail = (new Uploader())->image($this->request->getFile('thumbnail'), 'news');
             if ($thumbnail !== null) {
                 $data['thumbnail'] = $thumbnail;
             }
         } catch (RuntimeException $exception) {
+            $this->removeUploadedImages($galleryImages ?? []);
             return redirect()->back()->withInput()->with('error', $exception->getMessage());
         }
 
         $model->insert($data);
+        $newsId = (int) $model->getInsertID();
+        $this->saveGalleryImages($newsId, $galleryImages);
 
         return redirect()->to(site_url('admin/berita'))->with('message', 'Berita berhasil ditambahkan.');
     }
@@ -83,6 +88,11 @@ class NewsController extends BaseController
         return view('backend/news/form', [
             'title' => 'Edit Berita',
             'news'  => $news,
+            'galleryImages' => model(NewsImageModel::class)
+                ->where('news_id', $id)
+                ->orderBy('sort_order', 'ASC')
+                ->orderBy('id', 'ASC')
+                ->findAll(),
         ]);
     }
 
@@ -111,16 +121,42 @@ class NewsController extends BaseController
             $data['published_at'] = date('Y-m-d H:i:s');
         }
 
+        $removeThumbnailPath = null;
         try {
+            $galleryImages = $this->uploadGalleryImages();
             $thumbnail = (new Uploader())->image($this->request->getFile('thumbnail'), 'news');
             if ($thumbnail !== null) {
                 $data['thumbnail'] = $thumbnail;
+            } elseif ($this->request->getPost('remove_thumbnail') === '1' && ! empty($news['thumbnail'])) {
+                $data['thumbnail'] = null;
+                $removeThumbnailPath = $news['thumbnail'];
             }
         } catch (RuntimeException $exception) {
+            $this->removeUploadedImages($galleryImages ?? []);
             return redirect()->back()->withInput()->with('error', $exception->getMessage());
         }
 
-        $model->update($id, $data);
+        if (! $model->update($id, $data)) {
+            $uploadedImages = $galleryImages ?? [];
+            if (isset($data['thumbnail']) && $data['thumbnail'] !== ($news['thumbnail'] ?? null)) {
+                $uploadedImages[] = $data['thumbnail'];
+            }
+            $this->removeUploadedImages($uploadedImages);
+
+            return redirect()->back()->withInput()->with('error', 'Berita gagal diperbarui.');
+        }
+
+        $imageModel = model(NewsImageModel::class);
+        $removeGalleryImageIds = array_values(array_unique(array_filter(
+            array_map('intval', (array) $this->request->getPost('remove_gallery_images')),
+            static fn (int $imageId): bool => $imageId > 0
+        )));
+        $this->deleteGalleryImages($id, $removeGalleryImageIds);
+        if ($removeThumbnailPath !== null) {
+            $this->removeNewsImageFile($removeThumbnailPath);
+        }
+        $sortOrder = (int) $imageModel->where('news_id', $id)->countAllResults();
+        $this->saveGalleryImages($id, $galleryImages, $sortOrder);
 
         return redirect()->to(site_url('admin/berita'))->with('message', 'Berita berhasil diperbarui.');
     }
@@ -154,5 +190,95 @@ class NewsController extends BaseController
             'content' => ['required' => 'Isi berita wajib diisi.'],
             'status' => ['required' => 'Status berita wajib dipilih.', 'in_list' => 'Status berita tidak valid.'],
         ];
+    }
+
+    private function uploadGalleryImages(): array
+    {
+        $files = $this->request->getFileMultiple('gallery_images') ?? [];
+        $uploader = new Uploader();
+        $paths = [];
+
+        try {
+            foreach ($files as $file) {
+                $path = $uploader->image($file, 'news');
+                if ($path !== null) {
+                    $paths[] = $path;
+                }
+            }
+        } catch (RuntimeException $exception) {
+            foreach ($paths as $path) {
+                $absolutePath = FCPATH . str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $path);
+                if (is_file($absolutePath)) {
+                    unlink($absolutePath);
+                }
+            }
+
+            throw $exception;
+        }
+
+        return $paths;
+    }
+
+    private function saveGalleryImages(int $newsId, array $images, int $sortOrder = 0): void
+    {
+        $imageModel = model(NewsImageModel::class);
+        foreach ($images as $image) {
+            $imageModel->insert([
+                'news_id' => $newsId,
+                'image' => $image,
+                'sort_order' => $sortOrder++,
+            ]);
+        }
+    }
+
+    private function removeUploadedImages(array $images): void
+    {
+        foreach ($images as $image) {
+            $this->removeNewsImageFile($image);
+        }
+    }
+
+    private function deleteGalleryImages(int $newsId, array $imageIds): void
+    {
+        if ($imageIds === []) {
+            return;
+        }
+
+        $imageModel = model(NewsImageModel::class);
+        $images = $imageModel
+            ->where('news_id', $newsId)
+            ->whereIn('id', $imageIds)
+            ->findAll();
+
+        foreach ($images as $image) {
+            if (! $imageModel->delete((int) $image['id'])) {
+                throw new RuntimeException('Foto berita gagal dihapus.');
+            }
+
+            $this->removeNewsImageFile((string) $image['image']);
+        }
+    }
+
+    private function removeNewsImageFile(string $path): void
+    {
+        $relativePath = str_replace('\\', '/', $path);
+        if (strpos($relativePath, 'uploads/news/') !== 0) {
+            return;
+        }
+
+        $newsDirectory = realpath(FCPATH . 'uploads' . DIRECTORY_SEPARATOR . 'news');
+        $absolutePath = realpath(FCPATH . str_replace('/', DIRECTORY_SEPARATOR, $relativePath));
+        if ($newsDirectory === false || $absolutePath === false) {
+            return;
+        }
+
+        $directoryPrefix = $newsDirectory . DIRECTORY_SEPARATOR;
+        $isInsideNewsDirectory = DIRECTORY_SEPARATOR === '\\'
+            ? strncasecmp($absolutePath, $directoryPrefix, strlen($directoryPrefix)) === 0
+            : strncmp($absolutePath, $directoryPrefix, strlen($directoryPrefix)) === 0;
+
+        if ($isInsideNewsDirectory && is_file($absolutePath) && ! unlink($absolutePath)) {
+            throw new RuntimeException('File foto berita gagal dihapus dari penyimpanan.');
+        }
     }
 }

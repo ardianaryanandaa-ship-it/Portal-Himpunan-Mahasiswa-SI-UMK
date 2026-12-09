@@ -16,14 +16,14 @@ class Organization extends BaseConfig
     public string $university = 'Universitas Muria Kudus';
     public string $faculty = 'Fakultas Teknik';
     public string $programStudy = 'Sistem Informasi';
-    public string $email = 'himasi@umk.ac.id';
+    public string $email = 'himapro-si@umk.ac.id';
     public string $whatsapp = '6289501225205';
     public string $address = 'Gedung PKM Lantai 2, Kampus UMK Gondangmanis, Bae, Kudus, Jawa Tengah 59327';
     public string $mapsUrl = 'https://maps.google.com/?q=Universitas+Muria+Kudus';
     public string $instagram = 'https://instagram.com/himasi.umk';
     public string $youtube = 'https://youtube.com/@himasi.umk';
     public string $github = 'https://github.com/himasi-umk';
-    public string $tiktok = '';
+    public string $tiktok = 'https://www.tiktok.com/@himaprosi.umk';
     public string $logo = 'gambar/images.png';
     public string $favicon = 'favicon.ico';
 

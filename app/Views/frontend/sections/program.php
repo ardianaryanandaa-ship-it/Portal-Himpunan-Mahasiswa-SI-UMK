@@ -10,13 +10,21 @@ $statusMap = [
     'done'    => ['success', 'Selesai'],
 ];
 
-$divisionColors = [
-    'PSDM'  => 'primary',
-    'KAKA'  => 'info',
-    'HUBLU' => 'success',
-    'MIKAT' => 'warning',
-    'EKRAF' => 'danger',
+$divisionLabels = [
+    'PSDM'  => 'PSDM (Pengembangan Sumber Daya Mahasiswa)',
+    'KAKA'  => 'KAKA (Kajian Keilmuan)',
+    'HUBLU' => 'HUBLU (Hubungan Luar)',
+    'MIKAT' => 'MIKAT (Minat dan Bakat)',
+    'EKRAF' => 'EKRAF (Ekonomi Kreatif)',
 ];
+$displayProgramTitle = static function (array $program, string $divisionLabel): string {
+    $title = trim((string) ($program['title'] ?? ''));
+    if ($title === '' || mb_strtolower($title, 'UTF-8') === 'program kerja') {
+        return 'Program Kerja ' . $divisionLabel;
+    }
+
+    return $title;
+};
 $programMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 ?>
 <div class="py-10 py-lg-20 bg-light" id="programs">
@@ -24,13 +32,13 @@ $programMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', '
         <!--begin::Heading-->
         <div class="text-center mb-12">
             <span class="badge badge-light-primary fs-7 fw-bold mb-3 px-4 py-2 text-uppercase">
-                Program Kerja Unggulan
+                Program Kerja HIMA SI
             </span>
             <h2 class="fs-2hx text-gray-900 mb-5" data-kt-scroll-offset="{default: 100, lg: 150}">
-                Program Kerja HIMA SI
+                Program Kerja per Departemen
             </h2>
             <div class="fs-5 text-muted fw-semibold max-w-700px mx-auto">
-                Rangkaian program kerja strategis dan inovatif dari setiap divisi untuk mengembangkan potensi, keahlian, dan kekeluargaan mahasiswa Sistem Informasi UMK.
+                Kenali program kerja yang dirancang dan dilaksanakan oleh setiap departemen HIMA SI UMK.
             </div>
         </div>
         <!--end::Heading-->
@@ -38,10 +46,11 @@ $programMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', '
         <?php if (! empty($initialPrograms)): ?>
             <!-- 6 Program Pertama -->
             <div class="row g-6 justify-content-center">
-                <?php foreach ($initialPrograms as $programIndex => $proker): ?>
+                <?php foreach ($initialPrograms as $proker): ?>
                     <?php
                     $divName = $proker['division_name'] ?: 'Umum';
-                    $divColor = $divisionColors[$divName] ?? 'primary';
+                    $divisionLabel = $divisionLabels[$divName] ?? $divName;
+                    $programTitle = $displayProgramTitle($proker, $divisionLabel);
                     [$statusColor, $statusLabel] = $statusMap[$proker['status']] ?? ['secondary', ucfirst((string) $proker['status'])];
                     $modalTarget = '#modalProgram' . (int) $proker['id'];
                     $description = trim((string) ($proker['description'] ?? ''));
@@ -58,17 +67,14 @@ $programMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', '
                                 <div class="d-flex align-items-center">
                                     <i class="ki-duotone ki-abstract-26 fs-2tx text-white me-3" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
                                     <div>
-                                        <span class="fs-8 opacity-75 d-block">PROGRAM KERJA</span>
-                                        <span class="fs-3 fw-boldest d-block text-white">Program <?= esc(str_pad((string) ($programIndex + 1), 2, '0', STR_PAD_LEFT)) ?></span>
+                                        <span class="fs-8 opacity-75 d-block">DEPARTEMEN PELAKSANA</span>
+                                        <span class="program-card-department fw-boldest d-block text-white"><?= esc($divisionLabel) ?></span>
                                     </div>
                                 </div>
                                 <span class="badge badge-light-<?= esc($statusColor) ?> fs-8 fw-bold"><?= esc($statusLabel) ?></span>
                             </div>
                             <div class="card-body p-6">
-                                <span class="badge badge-light-<?= esc($divColor) ?> fs-8 fw-bold px-3 py-2 mb-3">
-                                    Divisi <?= esc($divName) ?>
-                                </span>
-                                <h3 class="fs-4 fw-bold text-gray-900 mb-3"><?= esc($proker['title']) ?></h3>
+                                <h3 class="fs-4 fw-bold text-gray-900 mb-3"><?= esc($programTitle) ?></h3>
                                 <p class="text-muted fs-6 mb-0">
                                     <?= esc($description !== '' ? $descriptionExcerpt : 'Informasi program kerja HIMA SI.') ?>
                                     <?= mb_strlen($description) > 180 ? '...' : '' ?>
@@ -95,10 +101,11 @@ $programMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', '
                 <!-- Program Tambahan yang Terbuka ke Bawah Saat Diklik -->
                 <div class="collapse" id="moreProgramsCollapse">
                     <div class="row g-6 mt-1 justify-content-center">
-                        <?php foreach ($remainingPrograms as $programIndex => $proker): ?>
+                        <?php foreach ($remainingPrograms as $proker): ?>
                             <?php
                             $divName = $proker['division_name'] ?: 'Umum';
-                            $divColor = $divisionColors[$divName] ?? 'primary';
+                            $divisionLabel = $divisionLabels[$divName] ?? $divName;
+                            $programTitle = $displayProgramTitle($proker, $divisionLabel);
                             [$statusColor, $statusLabel] = $statusMap[$proker['status']] ?? ['secondary', ucfirst((string) $proker['status'])];
                             $modalTarget = '#modalProgram' . (int) $proker['id'];
                             $description = trim((string) ($proker['description'] ?? ''));
@@ -115,17 +122,14 @@ $programMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', '
                                         <div class="d-flex align-items-center">
                                             <i class="ki-duotone ki-abstract-26 fs-2tx text-white me-3" aria-hidden="true"><span class="path1"></span><span class="path2"></span></i>
                                             <div>
-                                                <span class="fs-8 opacity-75 d-block">PROGRAM KERJA</span>
-                                                <span class="fs-3 fw-boldest d-block text-white">Program <?= esc(str_pad((string) ($programIndex + 7), 2, '0', STR_PAD_LEFT)) ?></span>
+                                                <span class="fs-8 opacity-75 d-block">DEPARTEMEN PELAKSANA</span>
+                                                <span class="program-card-department fw-boldest d-block text-white"><?= esc($divisionLabel) ?></span>
                                             </div>
                                         </div>
                                         <span class="badge badge-light-<?= esc($statusColor) ?> fs-8 fw-bold"><?= esc($statusLabel) ?></span>
                                     </div>
                                     <div class="card-body p-6">
-                                        <span class="badge badge-light-<?= esc($divColor) ?> fs-8 fw-bold px-3 py-2 mb-3">
-                                            Divisi <?= esc($divName) ?>
-                                        </span>
-                                        <h3 class="fs-4 fw-bold text-gray-900 mb-3"><?= esc($proker['title']) ?></h3>
+                                        <h3 class="fs-4 fw-bold text-gray-900 mb-3"><?= esc($programTitle) ?></h3>
                                         <p class="text-muted fs-6 mb-0">
                                             <?= esc($description !== '' ? $descriptionExcerpt : 'Informasi program kerja HIMA SI.') ?>
                                             <?= mb_strlen($description) > 180 ? '...' : '' ?>
@@ -170,22 +174,23 @@ $programMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', '
     <?php
     $programId = (int) $proker['id'];
     $divName = $proker['division_name'] ?: 'Umum';
+    $divisionLabel = $divisionLabels[$divName] ?? $divName;
+    $programTitle = $displayProgramTitle($proker, $divisionLabel);
     [$statusColor, $statusLabel] = $statusMap[$proker['status']] ?? ['secondary', ucfirst((string) $proker['status'])];
     $targetDateLabel = 'Belum ditentukan';
     if (! empty($proker['target_date'])) {
         $targetTimestamp = strtotime($proker['target_date']);
         $targetDateLabel = date('j', $targetTimestamp) . ' ' . $programMonths[(int) date('n', $targetTimestamp)] . ' ' . date('Y', $targetTimestamp);
     }
-    $objective = trim((string) ($proker['objectives'] ?? ''));
     ?>
     <div class="modal fade" id="modalProgram<?= $programId ?>" tabindex="-1" aria-labelledby="modalProgramLabel<?= $programId ?>" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
             <div class="modal-content">
                 <div class="modal-header pb-4 border-0">
                     <div>
-                        <span class="badge badge-light-primary fs-8 fw-semibold mb-2">Program Kerja HIMA SI</span>
+                        <span class="badge badge-light-primary fs-8 fw-semibold mb-2">Departemen <?= esc($divisionLabel) ?></span>
                         <h3 class="modal-title fs-3 fw-bold text-gray-900" id="modalProgramLabel<?= $programId ?>">
-                            <?= esc($proker['title']) ?>
+                            <?= esc($programTitle) ?>
                         </h3>
                         <div class="d-flex flex-wrap gap-2 mt-3">
                             <span class="badge badge-light-primary"><?= esc($divName) ?></span>
@@ -207,16 +212,6 @@ $programMonths = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', '
                         <div class="text-gray-700 fs-6 lh-lg"><?= nl2br(esc($proker['description'] ?: 'Informasi deskripsi belum tersedia.')) ?></div>
                     </section>
 
-                    <?php if ($objective !== ''): ?>
-                        <section class="bg-light rounded p-5">
-                            <h4 class="fs-6 fw-bold text-gray-900 mb-2">Tujuan Program</h4>
-                            <div class="text-gray-700 fs-6 lh-lg"><?= nl2br(esc($objective)) ?></div>
-                        </section>
-                    <?php else: ?>
-                        <div class="alert alert-info mb-0" role="status">
-                            Informasi tujuan program ini belum dilengkapi.
-                        </div>
-                    <?php endif; ?>
                 </div>
                 <div class="modal-footer border-0 pt-0">
                     <button type="button" class="btn btn-light" data-bs-dismiss="modal">Tutup</button>

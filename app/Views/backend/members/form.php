@@ -2,6 +2,7 @@
 
 <?php $isEdit = $member !== null; ?>
 <?php $action = $isEdit ? site_url('admin/divisi/anggota/' . $member['id'] . '/edit') : site_url('admin/divisi/anggota/tambah'); ?>
+<?php $selectedDivisionValue = (string) old('division_id', $selectedDivision); ?>
 
 <?= $this->section('content') ?>
 <div class="row justify-content-center">
@@ -13,10 +14,11 @@
                     <div class="row g-5">
                         <div class="col-md-6">
                             <label class="form-label fw-semibold required">Divisi</label>
-                            <select name="division_id" class="form-select form-select-solid" required>
+                            <select id="member-division" name="division_id" class="form-select form-select-solid" required>
                                 <option value="">Pilih divisi</option>
+                                <option value="bph" <?= $selectedDivisionValue === 'bph' ? 'selected' : '' ?>>Pengurus Inti (BPH)</option>
                                 <?php foreach ($divisions as $division): ?>
-                                    <option value="<?= (int) $division['id'] ?>" <?= (int) old('division_id', $selectedDivision) === (int) $division['id'] ? 'selected' : '' ?>><?= esc($division['name']) ?></option>
+                                    <option value="<?= (int) $division['id'] ?>" <?= $selectedDivisionValue === (string) $division['id'] ? 'selected' : '' ?>><?= esc($division['name']) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -33,11 +35,17 @@
                             <input type="text" name="period" class="form-control form-control-solid" maxlength="50" value="<?= esc(old('period', $member['period'] ?? config('Organization')->period)) ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">Foto</label>
-                            <input type="file" name="photo" class="form-control form-control-solid" accept="image/jpeg,image/png,image/webp">
+                            <label id="member-photo-label" class="form-label fw-semibold <?= ! $isEdit && $selectedDivisionValue === 'bph' ? 'required' : '' ?>">Foto</label>
+                            <input id="member-photo" type="file" name="photo" class="form-control form-control-solid" accept="image/jpeg,image/png,image/webp" <?= ! $isEdit && $selectedDivisionValue === 'bph' ? 'required' : '' ?>>
                             <div class="form-text">JPG, PNG, WEBP maks 2 MB.</div>
                             <?php if (! empty($member['photo'])): ?>
-                                <img src="<?= esc(base_url($member['photo']), 'attr') ?>" alt="" class="rounded mt-3" style="width:80px;height:80px;object-fit:cover">
+                                <div class="mt-3 d-flex align-items-center gap-3">
+                                    <img src="<?= esc(base_url($member['photo']), 'attr') ?>" alt="Foto <?= esc($member['name'], 'attr') ?>" class="rounded-circle" style="width:96px;height:96px;object-fit:cover">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="remove_photo" value="1" id="remove-photo" <?= old('remove_photo') === '1' ? 'checked' : '' ?>>
+                                        <label class="form-check-label" for="remove-photo">Hapus foto saat ini</label>
+                                    </div>
+                                </div>
                             <?php endif; ?>
                         </div>
                         <div class="col-md-6">
@@ -58,4 +66,28 @@
         </div>
     </div>
 </div>
+<?= $this->endSection() ?>
+
+<?= $this->section('scripts') ?>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const division = document.getElementById('member-division');
+    const photo = document.getElementById('member-photo');
+    const photoLabel = document.getElementById('member-photo-label');
+    const isEdit = <?= $isEdit ? 'true' : 'false' ?>;
+
+    if (!division || !photo || !photoLabel) {
+        return;
+    }
+
+    const updatePhotoRequirement = function () {
+        const required = !isEdit && division.value === 'bph';
+        photo.required = required;
+        photoLabel.classList.toggle('required', required);
+    };
+
+    division.addEventListener('change', updatePhotoRequirement);
+    updatePhotoRequirement();
+});
+</script>
 <?= $this->endSection() ?>

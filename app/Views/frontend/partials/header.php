@@ -30,12 +30,16 @@ if ($isLanding) {
 		'rekrutmen' => 'frontend-recruitment.css',
 	];
 
-	if ($currentMenu === 'rekrutmen') {
+	if (in_array($currentMenu, ['rekrutmen', 'berita', 'struktur'], true)) {
 		$frontendStylesheets[] = 'frontend-beranda.css';
 	}
 
 	if (isset($pageStylesheets[$currentMenu])) {
 		$frontendStylesheets[] = $pageStylesheets[$currentMenu];
+	}
+
+	if ($currentPath === 'struktur/bph' || str_starts_with($currentPath, 'struktur/departemen/')) {
+		$frontendStylesheets[] = 'frontend-recruitment.css';
 	}
 }
 ?>
@@ -55,7 +59,7 @@ if ($isLanding) {
 		<link href="<?= base_url('assets/plugins/global/plugins.bundle.css') ?>" rel="stylesheet" type="text/css" />
 		<link href="<?= base_url('assets/css/style.bundle.css') ?>" rel="stylesheet" type="text/css" />
 		<?php foreach ($frontendStylesheets as $stylesheet): ?>
-			<link href="<?= base_url('assets/css/' . $stylesheet . '?v=20261208-1') ?>" rel="stylesheet" type="text/css" />
+			<link href="<?= base_url('assets/css/' . $stylesheet . '?v=20261209-22') ?>" rel="stylesheet" type="text/css" />
 		<?php endforeach; ?>
 		<!--end::Global Stylesheets Bundle-->
 		<script>if (window.top != window.self) { window.top.location.replace(window.self.location.href); }</script>

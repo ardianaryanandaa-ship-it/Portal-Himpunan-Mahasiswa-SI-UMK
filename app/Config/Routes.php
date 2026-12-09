@@ -19,9 +19,13 @@ $routes->post('daftar-akun', 'Backend\AuthController::register');
 $routes->post('aspirasi', 'Backend\AspirasiController::store', ['filter' => 'honeypot']);
 $routes->post('faq/tanya', 'Backend\FaqController::submitQuestion', ['filter' => 'honeypot']);
 $routes->get('rekrutmen', 'Frontend\RecruitmentController::index');
+$routes->post('rekrutmen/cek-status', 'Frontend\RecruitmentController::checkStatus');
 $routes->get('rekrutmen/(:segment)', 'Frontend\RecruitmentController::show/$1');
 $routes->post('rekrutmen/(:segment)', 'Frontend\RecruitmentController::submit/$1', ['filter' => 'honeypot']);
+$routes->get('struktur/bph', 'Frontend\OrganizationController::bph');
+$routes->get('struktur/departemen/(:num)', 'Frontend\OrganizationController::division/$1');
 $routes->get('proker/(:num)', 'Frontend\WorkProgramController::show/$1');
+$routes->get('berita/(:segment)', 'Frontend\NewsController::show/$1');
 
 // Panel admin
 $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Backend'], static function ($routes) {
@@ -86,6 +90,15 @@ $routes->group('admin', ['filter' => 'auth', 'namespace' => 'App\Controllers\Bac
         $routes->post('(:num)/edit', 'GalleryController::update/$1', ['filter' => 'permission:galeri.manage']);
         $routes->post('(:num)/toggle', 'GalleryController::toggleActive/$1', ['filter' => 'permission:galeri.manage']);
         $routes->post('(:num)/hapus', 'GalleryController::delete/$1', ['filter' => 'permission:galeri.manage']);
+    });
+
+    $routes->group('slider', ['filter' => 'role:super-admin'], static function ($routes) {
+        $routes->get('/', 'HeroSlideController::index');
+        $routes->post('gambar', 'HeroSlideController::saveImage');
+        $routes->post('teks/tambah', 'HeroSlideController::addText');
+        $routes->post('teks/(:num)/edit', 'HeroSlideController::updateText/$1');
+        $routes->post('teks/(:num)/toggle', 'HeroSlideController::toggleText/$1');
+        $routes->post('teks/(:num)/hapus', 'HeroSlideController::deleteText/$1');
     });
 
     $routes->group('divisi', ['filter' => 'permission:struktur.view'], static function ($routes) {

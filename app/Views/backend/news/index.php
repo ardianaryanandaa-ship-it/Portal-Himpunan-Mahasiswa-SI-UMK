@@ -48,6 +48,7 @@
                 </thead>
                 <tbody>
                     <?php foreach ($news as $item): ?>
+                        <?php $excerptPreview = trim((string) ($item['excerpt'] ?? '')); ?>
                         <tr>
                             <?php if (has_permission('berita.manage')): ?>
                                 <td class="admin-select-column"><input type="checkbox" class="form-check-input" data-row-select value="<?= (int) $item['id'] ?>" aria-label="Pilih berita"></td>
@@ -63,7 +64,10 @@
                                     <?php endif; ?>
                                     <div>
                                         <div class="fw-bold text-gray-900"><?= esc($item['title']) ?></div>
-                                        <div class="text-muted fs-8">/berita/<?= esc($item['slug']) ?></div>
+                                        <?php if ($excerptPreview !== ''): ?>
+                                            <div class="text-muted fs-8 mt-1"><?= esc(mb_strlen($excerptPreview) > 140 ? mb_substr($excerptPreview, 0, 140) . '…' : $excerptPreview) ?></div>
+                                        <?php endif; ?>
+                                        <div class="text-muted fs-8 mt-1">/berita/<?= esc($item['slug']) ?></div>
                                     </div>
                                 </div>
                             </td>

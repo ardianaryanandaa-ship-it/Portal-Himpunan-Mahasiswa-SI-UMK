@@ -10,19 +10,17 @@
             <?= csrf_field() ?>
             <div class="row g-5">
                 <div class="col-lg-8">
-                    <label class="form-label fw-semibold required">Judul Program Kerja</label>
-                    <input type="text" name="title" class="form-control form-control-solid mb-5" maxlength="200" required value="<?= esc(old('title', $program['title'] ?? '')) ?>">
+                    <label class="form-label fw-semibold required">Judul</label>
+                    <input type="text" name="title" class="form-control form-control-solid mb-5" maxlength="200" required placeholder="Contoh: Seminar Nasional Sistem Informasi" value="<?= esc(old('title', $program['title'] ?? '')) ?>">
 
                     <label class="form-label fw-semibold <?= $isEdit ? '' : 'required' ?>">Deskripsi Program</label>
-                    <textarea name="description" class="form-control form-control-solid mb-5" rows="4" <?= $isEdit ? '' : 'minlength="30" required' ?> maxlength="5000" placeholder="Jelaskan latar belakang dan gambaran umum program kerja..."><?= esc(old('description', $program['description'] ?? '')) ?></textarea>
-
-                    <label class="form-label fw-semibold">Tujuan Program</label>
-                    <textarea name="objectives" class="form-control form-control-solid mb-5" rows="3" placeholder="Apa yang ingin dicapai melalui program ini?"><?= esc(old('objectives', $program['objectives'] ?? '')) ?></textarea>
+                    <textarea name="description" class="form-control form-control-solid mb-3" rows="4" <?= $isEdit ? '' : 'minlength="30" required' ?> maxlength="5000" placeholder="Jelaskan kegiatan dan informasi program kerja ini secara spesifik..."><?= esc(old('description', $program['description'] ?? '')) ?></textarea>
+                    <div class="form-text mb-5">Tuliskan deskripsi untuk program kerja yang dipilih, bukan uraian tugas departemen secara umum.</div>
                 </div>
                 <div class="col-lg-4">
                     <div class="card bg-light border-0 mb-5">
                         <div class="card-body p-5">
-                            <label class="form-label fw-semibold">Divisi Pelaksana</label>
+                            <label class="form-label fw-semibold">Departemen Pelaksana</label>
                             <select name="division_id" class="form-select form-select-solid mb-5">
                                 <option value="">Umum / tidak terikat divisi</option>
                                 <?php foreach ($divisions as $division): ?>
