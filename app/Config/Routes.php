@@ -4,8 +4,8 @@ use CodeIgniter\Router\RouteCollection;
 
 /** @var RouteCollection $routes */
 // Halaman publik
-$routes->get('/', 'Home::index', ['as' => 'home', 'filter' => 'honeypot']);
-$routes->get('landing', 'Home::index', ['as' => 'landing', 'filter' => 'honeypot']);
+$routes->get('/', 'Frontend\LandingController::index', ['as' => 'home', 'filter' => 'honeypot']);
+$routes->get('landing', 'Frontend\LandingController::index', ['as' => 'landing', 'filter' => 'honeypot']);
 
 // Autentikasi panel
 $routes->get('login', 'Backend\AuthController::showLoginForm');
@@ -22,7 +22,7 @@ $routes->get('rekrutmen', 'Frontend\RecruitmentController::index');
 $routes->post('rekrutmen/cek-status', 'Frontend\RecruitmentController::checkStatus');
 $routes->get('rekrutmen/(:segment)', 'Frontend\RecruitmentController::show/$1');
 $routes->post('rekrutmen/(:segment)', 'Frontend\RecruitmentController::submit/$1', ['filter' => 'honeypot']);
-$routes->get('struktur/bph', 'Frontend\OrganizationController::bph');
+$routes->get('galeri', 'Frontend\GalleryController::index');
 $routes->get('struktur/departemen/(:num)', 'Frontend\OrganizationController::division/$1');
 $routes->get('proker/(:num)', 'Frontend\WorkProgramController::show/$1');
 $routes->get('berita/(:segment)', 'Frontend\NewsController::show/$1');

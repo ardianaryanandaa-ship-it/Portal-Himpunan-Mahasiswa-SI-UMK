@@ -141,7 +141,7 @@
             </div>
 
             <?php if ($periods !== []): ?>
-                <div class="row g-5">
+                <div class="row g-5 justify-content-center">
                     <?php foreach ($periods as $period): ?>
                         <?php
                         $isOpen = $period['start_date'] <= date('Y-m-d');
@@ -165,7 +165,7 @@
                         $description = trim(preg_replace('/\s+/', ' ', $description) ?? $description);
                         $dateRange = date('d/m/Y', strtotime($period['start_date'])) . ' - ' . date('d/m/Y', strtotime($period['end_date']));
                         ?>
-                        <div class="col-lg-6">
+                        <div class="col-12 col-md-8 col-lg-6">
                             <article class="recruitment-period-card <?= $isOpen ? 'is-open' : 'is-upcoming' ?>">
                                 <div class="recruitment-period-card-top">
                                     <span class="recruitment-status <?= $isOpen ? 'status-open' : 'status-upcoming' ?>">

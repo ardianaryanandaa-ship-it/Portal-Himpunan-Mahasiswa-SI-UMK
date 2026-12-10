@@ -13,7 +13,7 @@ $isLanding = $currentUri === '' || $currentUri === 'landing';
 	<?php if ($isLanding): ?>
 		<div class="mb-0" id="home">
 			<div class="hero-photo-bg">
-				<?= $this->include('frontend/sections/beranda') ?>
+				<?= $this->include('frontend/home/index') ?>
 			</div>
 		</div>
 	<?php endif; ?>

@@ -11,6 +11,17 @@ use RuntimeException;
 
 class RecruitmentController extends BaseController
 {
+    public static function landingData(): array
+    {
+        $periods = model(RecruitmentPeriodModel::class)
+            ->where('status', 'published')
+            ->where('end_date >=', date('Y-m-d'))
+            ->orderBy('start_date', 'ASC')
+            ->findAll();
+
+        return ['recruitmentPeriods' => $periods];
+    }
+
     public function index()
     {
         return $this->renderIndex();
@@ -44,15 +55,9 @@ class RecruitmentController extends BaseController
 
     private function renderIndex(?array $statusResults = null, ?string $statusMessage = null, string $nim = '')
     {
-        $periods = model(RecruitmentPeriodModel::class)
-            ->where('status', 'published')
-            ->where('end_date >=', date('Y-m-d'))
-            ->orderBy('start_date', 'ASC')
-            ->findAll();
-
         return view('frontend/recruitment/index', [
             'title'          => 'Open Recruitment - HIMA SI',
-            'periods'        => $periods,
+            'periods'        => self::landingData()['recruitmentPeriods'],
             'statusResults'  => $statusResults,
             'statusMessage'  => $statusMessage,
             'statusNim'      => $nim,

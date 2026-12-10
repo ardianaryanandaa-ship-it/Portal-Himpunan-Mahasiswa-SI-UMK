@@ -20,9 +20,7 @@ class MemberController extends BaseController
             ->select('members.*, divisions.name AS division_name')
             ->join('divisions', 'divisions.id = members.division_id', 'left');
 
-        if ($divisionId === 'bph') {
-            $model->where('members.division_id', null);
-        } elseif (ctype_digit($divisionId) && (int) $divisionId > 0) {
+        if (ctype_digit($divisionId) && (int) $divisionId > 0) {
             $model->where('members.division_id', $divisionId);
         }
         if ($keyword !== '') {
@@ -32,7 +30,7 @@ class MemberController extends BaseController
         return view('backend/members/index', [
             'title'      => 'Anggota Organisasi',
             'members'    => $model->orderBy('members.division_id', 'ASC')->orderBy('members.sort_order', 'ASC')->findAll(),
-            'divisions'  => model(DivisionModel::class)->where('division_type', 'department')->orderBy('sort_order', 'ASC')->findAll(),
+            'divisions'  => model(DivisionModel::class)->orderBy('sort_order', 'ASC')->findAll(),
             'divisionId' => $divisionId === '' ? '0' : $divisionId,
             'keyword'    => $keyword,
         ]);
@@ -43,7 +41,7 @@ class MemberController extends BaseController
         return view('backend/members/form', [
             'title'     => 'Tambah Anggota',
             'member'    => null,
-            'divisions' => model(DivisionModel::class)->where('division_type', 'department')->orderBy('sort_order', 'ASC')->findAll(),
+            'divisions' => model(DivisionModel::class)->orderBy('sort_order', 'ASC')->findAll(),
             'selectedDivision' => trim((string) $this->request->getGet('division_id')),
         ]);
     }
@@ -60,10 +58,6 @@ class MemberController extends BaseController
             $photo = (new Uploader())->image($this->request->getFile('photo'), 'members');
         } catch (RuntimeException $exception) {
             return redirect()->back()->withInput()->with('error', $exception->getMessage());
-        }
-
-        if ($data['division_id'] === null && $photo === null) {
-            return redirect()->back()->withInput()->with('error', 'Foto wajib diunggah untuk pengurus inti.');
         }
 
         if ($photo !== null) {
@@ -91,8 +85,8 @@ class MemberController extends BaseController
         return view('backend/members/form', [
             'title'     => 'Edit Anggota',
             'member'    => $member,
-            'divisions' => model(DivisionModel::class)->where('division_type', 'department')->orderBy('sort_order', 'ASC')->findAll(),
-            'selectedDivision' => $member['division_id'] === null ? 'bph' : (string) $member['division_id'],
+            'divisions' => model(DivisionModel::class)->orderBy('sort_order', 'ASC')->findAll(),
+            'selectedDivision' => (string) $member['division_id'],
         ]);
     }
 
@@ -175,9 +169,8 @@ class MemberController extends BaseController
     {
         $divisionIds = array_map(
             static fn (array $division): string => (string) $division['id'],
-            model(DivisionModel::class)->where('division_type', 'department')->findAll()
+            model(DivisionModel::class)->findAll()
         );
-        $divisionIds[] = 'bph';
 
         return [
             'division_id' => 'required|in_list[' . implode(',', $divisionIds) . ']',
@@ -192,7 +185,7 @@ class MemberController extends BaseController
     {
         return [
             'division_id' => [
-                'required' => 'Divisi atau kategori pengurus inti wajib dipilih.',
+                'required' => 'Divisi wajib dipilih.',
                 'in_list' => 'Divisi tidak valid.',
             ],
             'name' => ['required' => 'Nama anggota wajib diisi.', 'max_length' => 'Nama maksimal 150 karakter.'],
@@ -205,7 +198,7 @@ class MemberController extends BaseController
         $divisionValue = (string) $this->request->getPost('division_id');
 
         return [
-            'division_id' => $divisionValue === 'bph' ? null : (int) $divisionValue,
+            'division_id' => (int) $divisionValue,
             'name'        => trim((string) $this->request->getPost('name')),
             'position'    => trim((string) $this->request->getPost('position')),
             'period'      => trim((string) $this->request->getPost('period')),

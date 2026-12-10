@@ -14,7 +14,6 @@
             <input type="search" name="q" value="<?= esc($keyword) ?>" class="form-control form-control-sm form-control-solid" placeholder="Cari nama/jabatan...">
             <select name="division_id" class="form-select form-select-sm form-select-solid">
                 <option value="0">Semua divisi</option>
-                <option value="bph" <?= $divisionId === 'bph' ? 'selected' : '' ?>>Pengurus Inti (BPH)</option>
                 <?php foreach ($divisions as $division): ?>
                     <option value="<?= (int) $division['id'] ?>" <?= $divisionId === (string) $division['id'] ? 'selected' : '' ?>><?= esc($division['name']) ?></option>
                 <?php endforeach; ?>
@@ -63,7 +62,7 @@
                                     <span class="fw-bold text-gray-900"><?= esc($member['name']) ?></span>
                                 </div>
                             </td>
-                            <td class="fs-7"><?= esc($member['division_name'] ?: ($member['division_id'] === null ? 'Pengurus Inti (BPH)' : '-')) ?></td>
+                            <td class="fs-7"><?= esc($member['division_name'] ?: '-') ?></td>
                             <td class="fs-7"><?= esc($member['position']) ?></td>
                             <td class="text-muted fs-8"><?= esc($member['period'] ?: '-') ?></td>
                             <td>

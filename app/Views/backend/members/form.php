@@ -14,9 +14,8 @@
                     <div class="row g-5">
                         <div class="col-md-6">
                             <label class="form-label fw-semibold required">Divisi</label>
-                            <select id="member-division" name="division_id" class="form-select form-select-solid" required>
+                            <select name="division_id" class="form-select form-select-solid" required>
                                 <option value="">Pilih divisi</option>
-                                <option value="bph" <?= $selectedDivisionValue === 'bph' ? 'selected' : '' ?>>Pengurus Inti (BPH)</option>
                                 <?php foreach ($divisions as $division): ?>
                                     <option value="<?= (int) $division['id'] ?>" <?= $selectedDivisionValue === (string) $division['id'] ? 'selected' : '' ?>><?= esc($division['name']) ?></option>
                                 <?php endforeach; ?>
@@ -35,8 +34,8 @@
                             <input type="text" name="period" class="form-control form-control-solid" maxlength="50" value="<?= esc(old('period', $member['period'] ?? config('Organization')->period)) ?>">
                         </div>
                         <div class="col-md-6">
-                            <label id="member-photo-label" class="form-label fw-semibold <?= ! $isEdit && $selectedDivisionValue === 'bph' ? 'required' : '' ?>">Foto</label>
-                            <input id="member-photo" type="file" name="photo" class="form-control form-control-solid" accept="image/jpeg,image/png,image/webp" <?= ! $isEdit && $selectedDivisionValue === 'bph' ? 'required' : '' ?>>
+                            <label class="form-label fw-semibold">Foto</label>
+                            <input type="file" name="photo" class="form-control form-control-solid" accept="image/jpeg,image/png,image/webp">
                             <div class="form-text">JPG, PNG, WEBP maks 2 MB.</div>
                             <?php if (! empty($member['photo'])): ?>
                                 <div class="mt-3 d-flex align-items-center gap-3">
@@ -66,28 +65,4 @@
         </div>
     </div>
 </div>
-<?= $this->endSection() ?>
-
-<?= $this->section('scripts') ?>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    const division = document.getElementById('member-division');
-    const photo = document.getElementById('member-photo');
-    const photoLabel = document.getElementById('member-photo-label');
-    const isEdit = <?= $isEdit ? 'true' : 'false' ?>;
-
-    if (!division || !photo || !photoLabel) {
-        return;
-    }
-
-    const updatePhotoRequirement = function () {
-        const required = !isEdit && division.value === 'bph';
-        photo.required = required;
-        photoLabel.classList.toggle('required', required);
-    };
-
-    division.addEventListener('change', updatePhotoRequirement);
-    updatePhotoRequirement();
-});
-</script>
 <?= $this->endSection() ?>

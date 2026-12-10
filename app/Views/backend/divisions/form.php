@@ -15,14 +15,6 @@
                         <input type="text" name="name" class="form-control form-control-solid" maxlength="150" required value="<?= esc(old('name', $division['name'] ?? '')) ?>">
                     </div>
                     <div class="mb-5">
-                        <label class="form-label fw-semibold required" for="division-type">Jenis Divisi</label>
-                        <select id="division-type" name="division_type" class="form-select form-select-solid" required>
-                            <?php $selectedType = old('division_type', $division['division_type'] ?? 'department'); ?>
-                            <option value="department" <?= $selectedType === 'department' ? 'selected' : '' ?>>Departemen</option>
-                            <option value="bph" <?= $selectedType === 'bph' ? 'selected' : '' ?>>BPH</option>
-                        </select>
-                    </div>
-                    <div class="mb-5">
                         <label class="form-label fw-semibold">Deskripsi</label>
                         <textarea name="description" class="form-control form-control-solid" rows="4"><?= esc(old('description', $division['description'] ?? '')) ?></textarea>
                     </div>
@@ -47,7 +39,7 @@
                                 <?= ! empty($division['poster_image']) ? 'Poster ini akan dihapus saat disimpan.' : 'Belum ada poster dipilih.' ?>
                             </span>
                             <div class="organization-poster-admin-preview-copy">
-                                <span data-organization-poster-category><?= $selectedType === 'bph' ? 'BPH HIMA SI UMK' : 'DEPARTEMEN HIMA SI' ?></span>
+                                <span>DEPARTEMEN HIMA SI</span>
                                 <strong data-organization-poster-title><?= esc(old('name', $division['name'] ?? 'Nama Departemen') ?: 'Nama Departemen') ?></strong>
                                 <p data-organization-poster-description><?= esc(old('description', $division['description'] ?? '') ?: 'Deskripsi departemen akan tampil di landing.') ?></p>
                             </div>

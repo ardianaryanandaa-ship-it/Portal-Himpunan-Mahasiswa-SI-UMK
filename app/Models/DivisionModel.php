@@ -10,7 +10,7 @@ class DivisionModel extends Model
     protected $primaryKey       = 'id';
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
-    protected $allowedFields    = ['name', 'description', 'division_type', 'poster_image', 'sort_order'];
+    protected $allowedFields    = ['name', 'description', 'poster_image', 'sort_order'];
     protected $useTimestamps    = true;
     protected $createdField     = 'created_at';
     protected $updatedField     = 'updated_at';

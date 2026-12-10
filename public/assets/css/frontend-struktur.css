@@ -21,7 +21,7 @@
   text-transform: uppercase;
 }
 
-.organization-bph-card {
+.organization-member-card {
   position: relative;
   height: 100%;
   border: 1px solid #e3eaf3;
@@ -34,7 +34,7 @@
     transform 180ms ease;
 }
 
-.organization-bph-card {
+.organization-member-card {
   overflow: hidden;
   border-radius: 18px;
 }
@@ -254,14 +254,6 @@
   box-shadow: 0 4px 14px rgba(15, 42, 76, 0.1);
 }
 
-.organization-bph-page {
-  min-height: 65vh;
-}
-
-.organization-bph-hero {
-  margin-bottom: 3.5rem;
-}
-
 .organization-roster-count {
   display: inline-flex;
   margin-top: 1.25rem;
@@ -326,14 +318,14 @@
   color: var(--hima-blue-700);
 }
 
-.organization-bph-card:hover,
+.organization-member-card:hover,
 .organization-poster-card:hover {
   transform: translateY(-3px);
   border-color: #b9cff1;
   box-shadow: 0 12px 28px rgba(15, 42, 76, 0.09);
 }
 
-.organization-bph-card:hover .organization-member-photo {
+.organization-member-card:hover .organization-member-photo {
   transform: scale(1.035);
 }
 

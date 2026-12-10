@@ -562,14 +562,9 @@ document.addEventListener('admin:content-refreshed', initializeAdminDataTables);
         function updatePreviewText(form) {
             const name = form.querySelector('[name="name"]');
             const description = form.querySelector('[name="description"]');
-            const type = form.querySelector('[name="division_type"]');
-            const categoryPreview = form.querySelector('[data-organization-poster-category]');
             const titlePreview = form.querySelector('[data-organization-poster-title]');
             const descriptionPreview = form.querySelector('[data-organization-poster-description]');
 
-            if (categoryPreview && type) {
-                categoryPreview.textContent = type.value === 'bph' ? 'BPH HIMA SI UMK' : 'DEPARTEMEN HIMA SI';
-            }
             if (titlePreview && name) {
                 titlePreview.textContent = name.value.trim() || 'Nama Departemen';
             }
@@ -592,11 +587,6 @@ document.addEventListener('admin:content-refreshed', initializeAdminDataTables);
 
             const form = field.closest(formSelector);
             if (!form) return;
-
-            if (field.matches('[name="division_type"]')) {
-                updatePreviewText(form);
-                return;
-            }
 
             const previewImage = form.querySelector('[data-organization-poster-image]');
             const placeholder = form.querySelector('[data-organization-poster-placeholder]');
@@ -677,7 +667,6 @@ document.addEventListener('admin:content-refreshed', initializeAdminDataTables);
                         <?php endif; ?>
                         <th>Urutan</th>
                         <th>Divisi</th>
-                        <th>Jenis</th>
                         <th class="no-sort">Poster</th>
                         <th>Deskripsi</th>
                         <th class="text-end no-sort">Aksi</th>
@@ -693,9 +682,6 @@ document.addEventListener('admin:content-refreshed', initializeAdminDataTables);
                             <?php endif; ?>
                             <td class="text-muted"><?= (int) $division['sort_order'] ?></td>
                             <td class="fw-bold text-gray-900"><?= esc($division['name']) ?></td>
-                            <td>
-                                <?= ($division['division_type'] ?? 'department') === 'bph' ? 'BPH' : 'Departemen' ?>
-                            </td>
                             <td>
                                 <?php if (! empty($division['poster_image'])): ?>
                                     <img src="<?= esc(base_url($division['poster_image']), 'attr') ?>" alt="" class="division-poster-table-thumb" loading="lazy">

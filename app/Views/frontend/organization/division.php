@@ -46,7 +46,7 @@
                 <div class="row g-4 g-lg-5">
                     <?php foreach ($members as $member): ?>
                         <div class="col-sm-6 col-lg-4">
-                            <article class="organization-bph-card h-100">
+                            <article class="organization-member-card h-100">
                                 <div class="organization-member-photo-wrap">
                                     <?php if (! empty($member['photo'])): ?>
                                         <img

@@ -9,6 +9,21 @@ use CodeIgniter\Exceptions\PageNotFoundException;
 
 class NewsController extends BaseController
 {
+    public static function landingData(): array
+    {
+        $latestNews = model(NewsModel::class)
+            ->where('status', 'published')
+            ->where('published_at <=', date('Y-m-d H:i:s'))
+            ->where('deleted_at', null)
+            ->orderBy('published_at', 'DESC')
+            ->findAll();
+
+        return [
+            'news' => $latestNews,
+            'hasNewsRecords' => ! empty($latestNews),
+        ];
+    }
+
     public function show(string $slug)
     {
         $news = model(NewsModel::class)

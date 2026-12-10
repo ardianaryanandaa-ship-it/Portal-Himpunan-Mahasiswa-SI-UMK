@@ -35,16 +35,6 @@ class DivisionController extends BaseController
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        if (
-            $this->request->getPost('division_type') === 'bph'
-            && model(DivisionModel::class)->where('division_type', 'bph')->countAllResults() > 0
-        ) {
-            return redirect()->back()->withInput()->with(
-                'error',
-                'Divisi BPH sudah tersedia. Edit data BPH yang ada agar hanya tampil satu kartu BPH.'
-            );
-        }
-
         try {
             $posterImage = (new Uploader())->image($this->request->getFile('poster_image'), 'division-posters');
         } catch (RuntimeException $exception) {
@@ -54,7 +44,6 @@ class DivisionController extends BaseController
         $inserted = model(DivisionModel::class)->insert([
             'name'          => trim((string) $this->request->getPost('name')),
             'description'   => trim((string) $this->request->getPost('description')),
-            'division_type' => (string) $this->request->getPost('division_type'),
             'poster_image'  => $posterImage,
             'sort_order'    => (int) $this->request->getPost('sort_order'),
         ]);
@@ -95,30 +84,6 @@ class DivisionController extends BaseController
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        if (
-            $this->request->getPost('division_type') === 'bph'
-            && model(DivisionModel::class)
-                ->where('division_type', 'bph')
-                ->where('id !=', $id)
-                ->countAllResults() > 0
-        ) {
-            return redirect()->back()->withInput()->with(
-                'error',
-                'Divisi BPH lainnya sudah tersedia. Hanya satu divisi yang dapat menggunakan jenis BPH.'
-            );
-        }
-
-        if (
-            $this->request->getPost('division_type') === 'bph'
-            && ($division['division_type'] ?? 'department') !== 'bph'
-            && model(MemberModel::class)->where('division_id', $id)->countAllResults() > 0
-        ) {
-            return redirect()->back()->withInput()->with(
-                'error',
-                'Jenis divisi tidak dapat diubah menjadi BPH selama masih memiliki anggota. Anggota BPH tetap dikelola melalui kategori BPH khusus.'
-            );
-        }
-
         try {
             $posterImage = (new Uploader())->image($this->request->getFile('poster_image'), 'division-posters');
         } catch (RuntimeException $exception) {
@@ -128,7 +93,6 @@ class DivisionController extends BaseController
         $data = [
             'name'          => trim((string) $this->request->getPost('name')),
             'description'   => trim((string) $this->request->getPost('description')),
-            'division_type' => (string) $this->request->getPost('division_type'),
             'sort_order'    => (int) $this->request->getPost('sort_order'),
         ];
         if ($posterImage !== null) {
@@ -202,7 +166,6 @@ class DivisionController extends BaseController
     {
         return [
             'name'          => 'required|max_length[150]',
-            'division_type' => 'required|in_list[bph,department]',
             'sort_order'    => 'permit_empty|integer',
         ];
     }
@@ -211,10 +174,6 @@ class DivisionController extends BaseController
     {
         return [
             'name' => ['required' => 'Nama divisi wajib diisi.', 'max_length' => 'Nama divisi maksimal 150 karakter.'],
-            'division_type' => [
-                'required' => 'Jenis divisi wajib dipilih.',
-                'in_list' => 'Jenis divisi tidak valid.',
-            ],
             'sort_order' => ['integer' => 'Urutan harus berupa angka.'],
         ];
     }

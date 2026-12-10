@@ -14,6 +14,20 @@ class WorkProgramController extends BaseController
         'done'    => 'Selesai',
     ];
 
+    public static function landingData(): array
+    {
+        $workPrograms = model(WorkProgramModel::class)
+            ->withDivision()
+            ->orderBy('work_programs.target_date', 'ASC')
+            ->orderBy('work_programs.id', 'ASC')
+            ->findAll();
+
+        return [
+            'workPrograms' => $workPrograms,
+            'hasProgramRecords' => ! empty($workPrograms),
+        ];
+    }
+
     public function show(int $id)
     {
         $program = model(WorkProgramModel::class)

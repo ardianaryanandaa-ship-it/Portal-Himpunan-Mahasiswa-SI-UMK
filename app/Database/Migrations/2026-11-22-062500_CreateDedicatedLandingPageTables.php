@@ -45,6 +45,9 @@ class CreateDedicatedLandingPageTables extends Migration
             ->getResultArray();
         $itemsBySection = [];
         foreach ($legacyItems as $item) {
+            if ($item['section_key'] === 'organization_bph_rows') {
+                continue;
+            }
             if (! isset($items[$item['section_key']])) {
                 throw new RuntimeException('Data landing page tidak memiliki tabel tujuan: ' . $item['section_key']);
             }

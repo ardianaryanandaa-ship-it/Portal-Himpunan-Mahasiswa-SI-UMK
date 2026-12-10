@@ -30,7 +30,7 @@ if ($isLanding) {
 		'rekrutmen' => 'frontend-recruitment.css',
 	];
 
-	if (in_array($currentMenu, ['rekrutmen', 'berita', 'struktur'], true)) {
+	if (in_array($currentMenu, ['rekrutmen', 'berita', 'struktur', 'galeri'], true)) {
 		$frontendStylesheets[] = 'frontend-beranda.css';
 	}
 
@@ -38,7 +38,7 @@ if ($isLanding) {
 		$frontendStylesheets[] = $pageStylesheets[$currentMenu];
 	}
 
-	if ($currentPath === 'struktur/bph' || str_starts_with($currentPath, 'struktur/departemen/')) {
+	if (str_starts_with($currentPath, 'struktur/departemen/')) {
 		$frontendStylesheets[] = 'frontend-recruitment.css';
 	}
 }

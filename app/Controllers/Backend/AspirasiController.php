@@ -10,11 +10,7 @@ class AspirasiController extends BaseController
 {
     public static function publishedForLanding(): array
     {
-        return model(AspirasiModel::class)
-            ->where('is_published', 1)
-            ->where('deleted_at', null)
-            ->orderBy('published_at', 'DESC')
-            ->findAll(3);
+        return \App\Controllers\Frontend\AspirasiController::landingData()['publishedAspirations'];
     }
 
     // Memuat model aspirasi agar seluruh aksi menggunakan satu akses database.

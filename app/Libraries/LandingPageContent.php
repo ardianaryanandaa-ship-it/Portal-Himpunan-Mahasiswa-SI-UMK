@@ -11,7 +11,6 @@ class LandingPageContent
         'hero_highlights' => 'landing_page_hero_highlights',
         'about_cards' => 'landing_page_about_cards',
         'mission_rows' => 'landing_page_missions',
-        'organization_bph_rows' => 'landing_page_bph',
         'organization_department_rows' => 'landing_page_departments',
         'program_rows' => 'landing_page_program_items',
         'events_fallback_rows' => 'landing_page_event_examples',
@@ -61,13 +60,10 @@ class LandingPageContent
                 'organization_badge' => ['label' => 'Label bagian', 'type' => 'text', 'default' => 'Struktur Pengurus'],
                 'organization_title' => ['label' => 'Judul bagian', 'type' => 'text', 'default' => 'Pengurus HIMA SI UMK'],
                 'organization_description' => ['label' => 'Deskripsi bagian', 'type' => 'textarea', 'default' => 'Bersama menjalankan organisasi melalui kepemimpinan dan kolaborasi setiap departemen.'],
-                'organization_bph_title' => ['label' => 'Judul badan pengurus harian', 'type' => 'text', 'default' => 'Badan Pengurus Harian'],
-                'organization_bph_description' => ['label' => 'Deskripsi badan pengurus harian', 'type' => 'text', 'default' => 'Enam pengurus yang mengoordinasikan jalannya organisasi.'],
-                'organization_bph_rows' => ['label' => 'Posisi badan pengurus harian', 'type' => 'textarea', 'default' => "Ketua|Memimpin organisasi dan mengoordinasikan arah kerja HIMA SI.\nWakil Ketua|Mendampingi Ketua dan membantu koordinasi kegiatan organisasi.\nBendahara 1|Membantu pengelolaan dan pencatatan keuangan organisasi.\nBendahara 2|Mendukung administrasi keuangan dan penyusunan laporan.\nSekre 1|Mendukung administrasi, persuratan, dan dokumentasi organisasi.\nSekre 2|Membantu pengarsipan dan kebutuhan administrasi kegiatan.", 'help' => 'Satu posisi per baris dengan format: Jabatan|Deskripsi.', 'row_columns' => 2],
-                'organization_department_badge' => ['label' => 'Label departemen', 'type' => 'text', 'default' => 'Lima Departemen'],
+                'organization_department_badge' => ['label' => 'Label departemen', 'type' => 'text', 'default' => 'Enam Departemen'],
                 'organization_department_title' => ['label' => 'Judul departemen', 'type' => 'text', 'default' => 'Departemen HIMA SI'],
                 'organization_department_description' => ['label' => 'Deskripsi departemen', 'type' => 'text', 'default' => 'Bidang kerja yang mendukung pengembangan mahasiswa dan organisasi.'],
-                'organization_department_rows' => ['label' => 'Daftar departemen', 'type' => 'textarea', 'default' => "PSDM|Pengembangan Sumber Daya Mahasiswa|Berfokus pada pengembangan kapasitas, potensi, dan kebersamaan mahasiswa.\nKAKA|Kajian Keilmuan|Mendorong kegiatan kajian dan pengembangan wawasan keilmuan Sistem Informasi.\nHUBLU|Hubungan Luar|Menjalin komunikasi dan hubungan dengan pihak di luar HIMA SI.\nMIKAT|Minat dan Bakat|Mewadahi minat, bakat, kreativitas, dan kegiatan nonakademik mahasiswa.\nEKRAF|Ekonomi Kreatif|Mengembangkan kreativitas dan potensi ekonomi di lingkungan HIMA SI.", 'help' => 'Satu departemen per baris dengan format: Singkatan|Nama|Deskripsi.', 'row_columns' => 3],
+                'organization_department_rows' => ['label' => 'Daftar departemen', 'type' => 'textarea', 'default' => "BPH|Badan Pengurus Harian|Mengoordinasikan seluruh divisi dan kebijakan organisasi.\nPSDM|Pengembangan Sumber Daya Mahasiswa|Berfokus pada pengembangan kapasitas, potensi, dan kebersamaan mahasiswa.\nKAKA|Kajian Keilmuan|Mendorong kegiatan kajian dan pengembangan wawasan keilmuan Sistem Informasi.\nHUBLU|Hubungan Luar|Menjalin komunikasi dan hubungan dengan pihak di luar HIMA SI.\nMIKAT|Minat dan Bakat|Mewadahi minat, bakat, kreativitas, dan kegiatan nonakademik mahasiswa.\nEKRAF|Ekonomi Kreatif|Mengembangkan kreativitas dan potensi ekonomi di lingkungan HIMA SI.", 'help' => 'Satu departemen per baris dengan format: Singkatan|Nama|Deskripsi.', 'row_columns' => 3],
             ],
         ],
         'programs' => [
@@ -187,14 +183,6 @@ class LandingPageContent
             'fields' => [
                 'title' => ['label' => 'Judul misi', 'type' => 'text'],
                 'description' => ['label' => 'Deskripsi', 'type' => 'textarea'],
-            ],
-        ],
-        'organization_bph_rows' => [
-            'label' => 'Badan Pengurus Harian',
-            'parent_group' => 'organization',
-            'fields' => [
-                'position' => ['label' => 'Jabatan', 'type' => 'text'],
-                'description' => ['label' => 'Deskripsi tugas', 'type' => 'textarea'],
             ],
         ],
         'organization_department_rows' => [
