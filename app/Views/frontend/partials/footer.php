@@ -1,6 +1,6 @@
 <!--begin::Footer Section-->
 <?php $organization = config('Organization'); ?>
-<div class="mb-0">
+<div class="mb-0 footer-section">
 	<!--begin::Curve top-->
 	<div class="landing-curve landing-dark-color">
 		<svg viewBox="15 -1 1470 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -44,7 +44,7 @@
 				<!--begin::Col Links-->
 				<div class="col-lg-6 ps-lg-16">
 					<!--begin::Navs-->
-					<div class="d-flex justify-content-between flex-wrap gap-8">
+					<div class="d-flex justify-content-center flex-wrap gap-15">
 						<!--begin::Links Menu-->
 						<div class="d-flex fw-semibold flex-column">
 							<h4 class="fw-bold text-gray-400 mb-6 text-uppercase fs-6">Tautan Halaman</h4>
@@ -53,19 +53,15 @@
 							<a href="#vision-mission" class="text-white opacity-50 text-hover-primary fs-6 mb-4" data-kt-scroll-toggle="true">Visi &amp; Misi</a>
 							<a href="#team" class="text-white opacity-50 text-hover-primary fs-6 mb-4" data-kt-scroll-toggle="true">Struktur Pengurus</a>
 							<a href="#programs" class="text-white opacity-50 text-hover-primary fs-6 mb-4" data-kt-scroll-toggle="true">Program Kerja</a>
-						</div>
-						<!--end::Links Menu-->
 
-						<!--begin::Links Program & Layanan-->
-						<div class="d-flex fw-semibold flex-column">
-							<h4 class="fw-bold text-gray-400 mb-6 text-uppercase fs-6">Informasi &amp; Agenda</h4>
+							<h4 class="fw-bold text-gray-400 mt-5 mb-6 text-uppercase fs-6">Informasi &amp; Agenda</h4>
 							<a href="#events" class="text-white opacity-50 text-hover-primary fs-6 mb-4" data-kt-scroll-toggle="true">Agenda Kegiatan</a>
 							<a href="#portfolio" class="text-white opacity-50 text-hover-primary fs-6 mb-4" data-kt-scroll-toggle="true">Galeri Aktivitas</a>
 							<a href="#news" class="text-white opacity-50 text-hover-primary fs-6 mb-4" data-kt-scroll-toggle="true">Berita Terkini</a>
 							<a href="#aspirations" class="text-white opacity-50 text-hover-primary fs-6 mb-4" data-kt-scroll-toggle="true">Kotak Aspirasi</a>
 							<a href="#faq" class="text-white opacity-50 text-hover-primary fs-6 mb-4" data-kt-scroll-toggle="true">FAQ Mahasiswa</a>
 						</div>
-						<!--end::Links Program & Layanan-->
+						<!--end::Links Menu-->
 
 						<!--begin::Links Medsos-->
 						<div class="d-flex fw-semibold flex-column">

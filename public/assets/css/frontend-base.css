@@ -28,6 +28,14 @@ body {
   background: #f8fafc;
 }
 
+.footer-section > .landing-curve.landing-dark-color {
+  color: var(--hima-blue-900);
+}
+
+.footer-section > .landing-dark-bg {
+  background: var(--hima-blue-900);
+}
+
 .landing-header-inner {
   min-height: 82px;
   gap: 20px;
