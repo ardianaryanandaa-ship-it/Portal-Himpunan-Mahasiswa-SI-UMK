@@ -9,7 +9,7 @@ use CodeIgniter\Config\BaseConfig;
  */
 class Organization extends BaseConfig
 {
-    public string $name = 'HIMA SI';
+    public string $name = 'Himpunan Mahasiswa SI';
     public string $fullName = 'Himpunan Mahasiswa Sistem Informasi';
     public string $tagline = 'Bersama Membangun Generasi Digital';
     public string $period = '2026/2027';
@@ -25,7 +25,7 @@ class Organization extends BaseConfig
     public string $github = 'https://github.com/himasi-umk';
     public string $tiktok = 'https://www.tiktok.com/@himaprosi.umk';
     public string $logo = 'gambar/images.png';
-    public string $favicon = 'favicon.ico';
+    public string $favicon = 'gambar/images.png';
 
     /**
      * Nomor WhatsApp dalam format internasional tanpa tanda plus.

@@ -93,10 +93,6 @@
 		</div>
 		<!--end::Container-->
 
-		<!--begin::Separator-->
-		<div class="landing-dark-separator"></div>
-		<!--end::Separator-->
-
 		<!--begin::Container Copyright-->
 		<div class="container">
 			<div class="d-flex flex-column flex-md-row flex-stack py-7 py-lg-10">

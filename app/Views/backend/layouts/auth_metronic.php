@@ -8,7 +8,7 @@ $organization = config('Organization');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Halaman masuk panel backend HIMA SI Universitas Muria Kudus" />
-    <link rel="shortcut icon" href="<?= base_url('assets/media/logos/favicon.ico') ?>" />
+    <link rel="shortcut icon" href="<?= base_url('gambar/images.png') ?>" />
 
     <!--begin::Fonts(mandatory for all pages)-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700" />
