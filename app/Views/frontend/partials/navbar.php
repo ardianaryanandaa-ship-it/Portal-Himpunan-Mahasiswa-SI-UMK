@@ -1,7 +1,7 @@
 <!--begin::Header-->
 <?php
 $currentUri = trim(uri_string(), '/');
-$isLanding = $currentUri === '' || $currentUri === 'landing';
+$isLanding = ($isLanding ?? false) || $currentUri === '' || $currentUri === 'landing';
 $sectionLink = static fn (string $section): string => $isLanding ? '#' . $section : site_url('/#' . $section);
 $navigationItems = [
 	'kt_body' => 'Beranda',

@@ -31,6 +31,7 @@ class LandingController extends BaseController
         $landingData = array_merge(
             [
                 'title' => 'Beranda - Himpunan Mahasiswa Sistem Informasi',
+                'isLanding' => true,
                 'heroTexts' => $heroTexts,
                 'heroImage' => $heroImage,
                 'achievements' => [],
