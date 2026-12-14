@@ -408,9 +408,9 @@ class DatabaseSeeder extends Seeder
     private function seedApplications(array $periodIds, string $now): void
     {
         $applications = [
-            ['pengurus', 'Aulia Rahma', '202311001', 'aulia.rahma@example.test', '081234567801', 'Saya ingin berkontribusi mengembangkan program kerja HIMA SI.', 'pending'],
-            ['pengurus', 'Bima Aditya', '202311002', 'bima.aditya@example.test', '081234567802', 'Saya tertarik memperkuat divisi kajian keilmuan.', 'accepted'],
-            ['panitia', 'Cindy Larasati', '202311003', 'cindy.larasati@example.test', '081234567803', 'Saya ingin belajar manajemen acara berskala besar.', 'pending'],
+            ['pengurus', 'Aulia Rahma', '202353001', 'aulia.rahma@example.test', '081234567801', 'Saya ingin berkontribusi mengembangkan program kerja HIMA SI.', 'pending'],
+                ['pengurus', 'Bima Aditya', '202353002', 'bima.aditya@example.test', '081234567802', 'Saya tertarik memperkuat divisi kajian keilmuan.', 'accepted'],
+                ['panitia', 'Cindy Larasati', '202353003', 'cindy.larasati@example.test', '081234567803', 'Saya ingin belajar manajemen acara berskala besar.', 'pending'],
         ];
 
         foreach ($applications as [$period, $name, $nim, $email, $phone, $motivation, $status]) {

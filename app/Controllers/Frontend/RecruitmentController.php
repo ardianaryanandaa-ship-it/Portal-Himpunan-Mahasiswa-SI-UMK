@@ -30,8 +30,8 @@ class RecruitmentController extends BaseController
     public function checkStatus()
     {
         $nim = trim((string) $this->request->getPost('nim'));
-        if (! preg_match('/^[0-9]{1,30}$/', $nim)) {
-            return $this->renderIndex([], 'Masukkan NIM yang valid. NIM hanya dapat berisi angka.', $nim);
+        if (! preg_match('/^20[0-9]{2}53[0-9]{3}$/', $nim)) {
+            return $this->renderIndex([], 'NIM tidak valid. Pastikan data NIM yang dimasukkan benar.', $nim);
         }
 
         $throttlerKey = 'public-recruitment-status-' . sha1($this->request->getIPAddress());
@@ -100,7 +100,7 @@ class RecruitmentController extends BaseController
 
         $rules = [
             'name'          => 'required|max_length[150]',
-            'nim'           => 'required|max_length[30]|regex_match[/^[0-9]+$/]',
+            'nim'           => 'required|exact_length[9]|regex_match[/^20[0-9]{2}53[0-9]{3}$/]',
             'email'         => 'required|valid_email|max_length[150]',
             'phone'         => 'required|max_length[30]|regex_match[/^[0-9+\-\s()]+$/]',
             'study_program' => 'required|max_length[100]',
@@ -110,7 +110,11 @@ class RecruitmentController extends BaseController
         ];
         $messages = [
             'name'          => ['required' => 'Nama wajib diisi.', 'max_length' => 'Nama maksimal 150 karakter.'],
-            'nim'           => ['required' => 'NIM wajib diisi.', 'max_length' => 'NIM maksimal 30 karakter.', 'regex_match' => 'NIM hanya boleh berisi angka.'],
+            'nim'           => [
+                'required' => 'NIM wajib diisi.',
+                'exact_length' => 'NIM harus terdiri dari 9 digit.',
+                'regex_match' => 'NIM tidak valid. Pastikan data NIM yang dimasukkan benar.',
+            ],
             'email'         => ['required' => 'Email wajib diisi.', 'valid_email' => 'Format email tidak valid.', 'max_length' => 'Email maksimal 150 karakter.'],
             'phone'         => ['required' => 'Nomor WhatsApp wajib diisi.', 'max_length' => 'Nomor WhatsApp maksimal 30 karakter.', 'regex_match' => 'Format nomor WhatsApp tidak valid.'],
             'study_program' => ['required' => 'Program studi wajib diisi.', 'max_length' => 'Program studi maksimal 100 karakter.'],

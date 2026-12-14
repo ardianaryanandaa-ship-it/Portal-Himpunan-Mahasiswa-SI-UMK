@@ -17,6 +17,7 @@ $organization = config('Organization');
     <link href="<?= base_url('assets/plugins/global/plugins.bundle.css') ?>" rel="stylesheet" type="text/css" />
     <link href="<?= base_url('assets/css/style.bundle.css') ?>" rel="stylesheet" type="text/css" />
     <link href="<?= base_url('assets/css/backend-auth.css') ?>" rel="stylesheet" type="text/css" />
+    <link href="<?= base_url('assets/css/page-loader.css?v=20261213-06') ?>" rel="stylesheet" type="text/css" />
     
     <script>
         if (window.top != window.self) {
@@ -26,6 +27,7 @@ $organization = config('Organization');
 </head>
 
 <body id="kt_body" class="auth-page">
+    <?= $this->include('frontend/partials/page_loader') ?>
     <div class="auth-shell d-flex flex-column flex-lg-row">
         <main class="auth-form-panel" aria-label="Formulir autentikasi">
             <div class="auth-form-content <?= esc($authLayoutClass ?? '', 'attr') ?>">
@@ -110,5 +112,6 @@ $organization = config('Organization');
         });
     </script>
     <?= $this->renderSection('js') ?>
+    <script src="<?= base_url('assets/js/custom/page-loader.js?v=20261213-01') ?>"></script>
 </body>
 </html>

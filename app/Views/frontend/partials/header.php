@@ -59,10 +59,12 @@ if ($isLanding) {
 		<link href="<?= base_url('assets/plugins/global/plugins.bundle.css') ?>" rel="stylesheet" type="text/css" />
 		<link href="<?= base_url('assets/css/style.bundle.css') ?>" rel="stylesheet" type="text/css" />
 		<?php foreach ($frontendStylesheets as $stylesheet): ?>
-			<link href="<?= base_url('assets/css/' . $stylesheet . '?v=20261211-15') ?>" rel="stylesheet" type="text/css" />
+			<link href="<?= base_url('assets/css/' . $stylesheet . '?v=20261213-05') ?>" rel="stylesheet" type="text/css" />
 		<?php endforeach; ?>
+		<link href="<?= base_url('assets/css/page-loader.css?v=20261213-06') ?>" rel="stylesheet" type="text/css" />
 		<!--end::Global Stylesheets Bundle-->
 		<script>if (window.top != window.self) { window.top.location.replace(window.self.location.href); }</script>
 	</head>
 	<body id="kt_body" class="bg-body position-relative"<?= $isLanding ? ' data-bs-spy="scroll" data-bs-target="#kt_landing_menu"' : '' ?>>
+		<?= $this->include('frontend/partials/page_loader') ?>
 		<script>var defaultThemeMode = "light"; var themeMode; if ( document.documentElement ) { if ( document.documentElement.hasAttribute("data-bs-theme-mode")) { themeMode = document.documentElement.getAttribute("data-bs-theme-mode"); } else { if ( localStorage.getItem("data-bs-theme") !== null ) { themeMode = localStorage.getItem("data-bs-theme"); } else { themeMode = defaultThemeMode; } } if (themeMode === "system") { themeMode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } document.documentElement.setAttribute("data-bs-theme", themeMode); }</script>

@@ -1,7 +1,7 @@
 #portfolio {
   position: relative;
   overflow: hidden;
-  padding: clamp(4rem, 8vw, 7rem) 0;
+  padding: clamp(3rem, 5vw, 1rem) 0;
   background:
     radial-gradient(circle at 8% 18%, rgba(37, 99, 235, 0.06), transparent 22rem),
     linear-gradient(180deg, #f8fbff 0%, #fff 100%);
@@ -40,6 +40,33 @@
   margin-bottom: 2.25rem;
 }
 
+.portfolio-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.portfolio-breadcrumb a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.portfolio-breadcrumb a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.portfolio-breadcrumb span[aria-current="page"] {
+  color: #64748b;
+}
+
 .portfolio-heading-copy {
   max-width: 720px;
 }
@@ -63,13 +90,14 @@
   content: "";
 }
 
+.portfolio-heading-copy h1,
 .portfolio-heading-copy h2 {
   margin: 0;
   color: #0f172a;
-  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
   font-weight: 800;
   letter-spacing: -0.045em;
-  line-height: 1.15;
+  line-height: 1.12;
 }
 
 .portfolio-heading-copy p {
@@ -92,19 +120,21 @@
 }
 
 .gallery-card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   height: 100%;
-  border: 1px solid #e8edf5;
-  border-radius: 1rem;
+  border: 1px solid #e5eaf2;
+  border-radius: 1.1rem;
   background: #fff;
-  box-shadow: 0 8px 26px rgba(15, 42, 76, 0.055);
+  box-shadow: 0 5px 18px rgba(15, 42, 76, 0.045);
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
 .gallery-card:hover {
-  transform: translateY(-5px);
-  border-color: #cbdcf8;
-  box-shadow: 0 18px 36px rgba(15, 42, 76, 0.12);
+  transform: translateY(-4px);
+  border-color: #c8d8f1;
+  box-shadow: 0 16px 34px rgba(15, 42, 76, 0.11);
 }
 
 .gallery-card-media {
@@ -177,16 +207,23 @@
 }
 
 .gallery-card-body {
-  padding: 1.15rem 1.2rem 1.3rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.2rem 1.25rem 1.3rem;
 }
 
 .gallery-card-date {
   display: inline-block;
-  margin-top: 0.3rem;
-  margin-bottom: 0.55rem;
-  color: #2563eb;
+  margin-top: 0.55rem;
+  margin-bottom: 0;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
   font-size: 0.72rem;
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: 0.025em;
 }
 
@@ -205,10 +242,10 @@
 .gallery-card-caption {
   display: -webkit-box;
   overflow: hidden;
-  margin: 0.55rem 0 0;
-  color: #718096;
-  font-size: 0.82rem;
-  line-height: 1.6;
+  margin: 0;
+  color: #64748b;
+  font-size: 0.84rem;
+  line-height: 1.65;
   white-space: pre-line;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -325,12 +362,16 @@
     margin-bottom: 1.6rem;
   }
 
+  .portfolio-breadcrumb {
+    margin-bottom: 1.5rem;
+  }
+
   .portfolio-count {
     padding: 0.45rem 0.75rem;
   }
 
   .gallery-card-body {
-    padding: 1rem;
+    padding: 1.05rem;
   }
 
   .gallery-card-image-action {

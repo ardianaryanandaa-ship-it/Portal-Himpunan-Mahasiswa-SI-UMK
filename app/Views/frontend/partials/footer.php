@@ -239,6 +239,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 <!--end::Custom Javascript-->
+<script src="<?= base_url('assets/js/custom/page-loader.js?v=20261213-01') ?>"></script>
 <!--end::Javascript-->
 </body>
 <!--end::Body-->

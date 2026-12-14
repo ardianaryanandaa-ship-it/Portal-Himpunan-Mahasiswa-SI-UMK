@@ -112,8 +112,9 @@
     const modalElement = document.getElementById('adminAjaxModal');
     const modalTitle = document.getElementById('adminAjaxModalTitle');
     const modalBody = document.getElementById('adminAjaxModalBody');
+    const modalFooter = document.getElementById('adminAjaxModalFooter');
 
-    if (!modalElement || !modalTitle || !modalBody || !window.bootstrap) {
+    if (!modalElement || !modalTitle || !modalBody || !modalFooter || !window.bootstrap) {
         console.error('Backend AJAX modal tidak dapat diinisialisasi.');
         return;
     }
@@ -124,6 +125,11 @@
 
     function parseDocument(markup) {
         return parser.parseFromString(markup, 'text/html');
+    }
+
+    function clearModalFooter() {
+        modalFooter.innerHTML = '';
+        modalFooter.hidden = true;
     }
 
     function showModalError(message) {
@@ -328,6 +334,7 @@
         const controller = new AbortController();
         activeLoadController = controller;
 
+        clearModalFooter();
         modalTitle.textContent = 'Memuat...';
         modalBody.innerHTML = '<div class="d-flex align-items-center justify-content-center py-12"><span class="spinner-border text-primary me-3" role="status" aria-hidden="true"></span><span class="text-muted">Memuat formulir...</span></div>';
         modal.show();
@@ -359,11 +366,28 @@
             if (pageTitle && pageTitle.parentElement) pageTitle.parentElement.remove();
             modalBody.innerHTML = sourceContent.innerHTML;
 
+            const formActions = modalBody.querySelector('#newsForm .news-form-actions');
+            if (formActions) {
+                const cancelLink = formActions.querySelector('a[href]');
+                if (cancelLink) {
+                    const cancelButton = document.createElement('button');
+                    cancelButton.type = 'button';
+                    cancelButton.className = cancelLink.className;
+                    cancelButton.dataset.bsDismiss = 'modal';
+                    cancelButton.textContent = cancelLink.textContent.trim();
+                    cancelLink.replaceWith(cancelButton);
+                }
+
+                modalFooter.appendChild(formActions);
+                modalFooter.hidden = false;
+            }
+
             await initializeModalResources(sourceDocument, response.url);
             if (controller.signal.aborted) return;
         } catch (error) {
             if (error.name === 'AbortError') return;
             console.error('Gagal memuat formulir backend:', error);
+            clearModalFooter();
             modalTitle.textContent = 'Gagal memuat';
             modalBody.innerHTML = '';
             showModalError(error.message || 'Terjadi kesalahan saat memuat formulir.');
@@ -374,7 +398,9 @@
         if (form.dataset.ajaxBusy === 'true') return;
         form.dataset.ajaxBusy = 'true';
 
-        const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
+        const submitButton = Array.from(form.elements).find(function (element) {
+            return element.matches('button[type="submit"], input[type="submit"]');
+        });
         const originalButtonContent = submitButton ? submitButton.innerHTML : '';
         if (submitButton) {
             submitButton.disabled = true;
@@ -467,6 +493,8 @@
             modal.hide();
         }
     });
+
+    modalElement.addEventListener('hidden.bs.modal', clearModalFooter);
 
     window.BackendAjax = {
         openModal: openModal,

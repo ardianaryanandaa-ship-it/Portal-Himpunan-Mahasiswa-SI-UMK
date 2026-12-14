@@ -8,12 +8,12 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('content') ?>
-<div class="card card-flush">
+<div class="card card-flush news-form-card">
     <div class="card-body p-7 p-lg-10">
         <form method="post" action="<?= $action ?>" enctype="multipart/form-data" id="newsForm">
             <?= csrf_field() ?>
             <div class="row g-5">
-                <div class="col-lg-8">
+                <div class="col-md-8">
                     <label class="form-label fw-semibold required" for="newsTitle">Judul Berita</label>
                     <div class="form-text mb-2">Gunakan judul yang ringkas, jelas, dan menggambarkan inti informasi.</div>
                     <input type="text" id="newsTitle" name="title" class="form-control form-control-solid mb-5" maxlength="200" required value="<?= esc(old('title', $news['title'] ?? '')) ?>">
@@ -27,7 +27,7 @@
                     <div class="bg-white rounded border" style="min-height:360px" id="editor"><?= $news['content'] ?? '' ?></div>
                     <input type="hidden" name="content" id="contentInput" value="<?= esc(old('content', $news['content'] ?? '')) ?>">
                 </div>
-                <div class="col-lg-4">
+                <div class="col-md-4">
                     <div class="card bg-light border-0 mb-5">
                         <div class="card-body p-5">
                             <label class="form-label fw-semibold required">Status</label>
@@ -66,8 +66,8 @@
                             <?php endif; ?>
                         </div>
                     </div>
-                    <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-primary"><?= $isEdit ? 'Simpan Perubahan' : 'Simpan Berita' ?></button>
+                    <div class="news-form-actions d-grid gap-2">
+                        <button type="submit" form="newsForm" class="btn btn-primary"><?= $isEdit ? 'Simpan Perubahan' : 'Simpan Berita' ?></button>
                         <a href="<?= site_url('admin/berita') ?>" class="btn btn-light">Batal</a>
                     </div>
                 </div>

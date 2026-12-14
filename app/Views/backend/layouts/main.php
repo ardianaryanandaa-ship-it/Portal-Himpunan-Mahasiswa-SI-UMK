@@ -12,9 +12,11 @@
     <link href="<?= base_url('assets/css/style.bundle.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/plugins/custom/datatables/datatables.bundle.css') ?>" rel="stylesheet">
     <link href="<?= base_url('assets/css/backend-custom.css') ?>" rel="stylesheet">
+    <link href="<?= base_url('assets/css/page-loader.css?v=20261213-06') ?>" rel="stylesheet">
     <?= $this->renderSection('styles') ?>
 </head>
 <body id="kt_body" class="admin-body">
+    <?= $this->include('frontend/partials/page_loader') ?>
     <script>
         var defaultThemeMode = "light";
         var themeMode = localStorage.getItem("data-bs-theme") || defaultThemeMode;
@@ -84,6 +86,7 @@
                     </button>
                 </div>
                 <div class="modal-body" id="adminAjaxModalBody"></div>
+                <div class="modal-footer" id="adminAjaxModalFooter" hidden></div>
             </div>
         </div>
     </div>
@@ -111,5 +114,6 @@
         });
     </script>
     <?= $this->renderSection('scripts') ?>
+    <script src="<?= base_url('assets/js/custom/page-loader.js?v=20261213-01') ?>"></script>
 </body>
 </html>

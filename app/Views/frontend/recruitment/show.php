@@ -71,7 +71,21 @@ $periodContent = preg_replace(
                                     </div>
                                     <div class="col-md-6">
                                         <label for="recruitment-nim" class="form-label required">NIM</label>
-                                        <input id="recruitment-nim" name="nim" inputmode="numeric" pattern="[0-9]+" class="form-control form-control-solid" maxlength="30" required value="<?= esc(old('nim')) ?>">
+                                        <input
+                                            id="recruitment-nim"
+                                            name="nim"
+                                            type="text"
+                                            inputmode="numeric"
+                                            pattern="20[0-9]{2}53[0-9]{3}"
+                                            minlength="9"
+                                            maxlength="9"
+                                            class="form-control form-control-solid <?= isset($errors['nim']) ? 'is-invalid' : '' ?>"
+                                            required
+                                            value="<?= esc(old('nim')) ?>"
+                                        >
+                                        <?php if (isset($errors['nim'])): ?>
+                                            <div class="invalid-feedback"><?= esc($errors['nim']) ?></div>
+                                        <?php endif; ?>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="recruitment-email" class="form-label required">Email</label>
@@ -114,4 +128,20 @@ $periodContent = preg_replace(
         </div>
     </div>
 </main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var nimInput = document.getElementById('recruitment-nim');
+    if (!nimInput) return;
+
+    var nimPattern = /^20[0-9]{2}53[0-9]{3}$/;
+    function validateNim() {
+        var isValid = nimPattern.test(nimInput.value);
+        nimInput.classList.toggle('is-invalid', nimInput.value !== '' && !isValid);
+        nimInput.setCustomValidity(isValid ? '' : 'NIM tidak valid.');
+    }
+
+    nimInput.addEventListener('input', validateNim);
+    nimInput.addEventListener('blur', validateNim);
+});
+</script>
 <?= $this->endSection() ?>

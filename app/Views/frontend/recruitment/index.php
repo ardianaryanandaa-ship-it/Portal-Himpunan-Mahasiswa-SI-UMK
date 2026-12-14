@@ -86,20 +86,20 @@
                         name="nim"
                         type="text"
                         inputmode="numeric"
-                        pattern="[0-9]+"
-                        maxlength="30"
-                        class="form-control form-control-solid"
+                        pattern="20[0-9]{2}53[0-9]{3}"
+                        minlength="9"
+                        maxlength="9"
+                        class="form-control form-control-solid <?= ! empty($statusMessage) ? 'is-invalid' : '' ?>"
                         placeholder="Masukkan NIM terdaftar"
                         value="<?= esc($statusNim ?? '') ?>"
                         required
                     >
                     <button type="submit" class="btn btn-primary">Periksa Status</button>
                 </div>
-                <div class="form-text">Informasi yang ditampilkan mencakup tahapan seleksi dan periode pendaftaran terkait.</div>
             </form>
 
             <?php if (! empty($statusMessage)): ?>
-                <div class="alert alert-warning recruitment-status-message mb-0" role="status"><?= esc($statusMessage) ?></div>
+                <div class="alert alert-danger recruitment-status-message mb-0" role="alert"><?= esc($statusMessage) ?></div>
             <?php endif; ?>
 
             <?php if (! empty($statusResults)): ?>
@@ -222,4 +222,20 @@
         </p>
     </div>
 </main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var nimInput = document.getElementById('recruitment-status-nim');
+    if (!nimInput) return;
+
+    var nimPattern = /^20[0-9]{2}53[0-9]{3}$/;
+    function validateNim() {
+        var isValid = nimPattern.test(nimInput.value);
+        nimInput.classList.toggle('is-invalid', nimInput.value !== '' && !isValid);
+        nimInput.setCustomValidity(isValid ? '' : 'NIM tidak valid.');
+    }
+
+    nimInput.addEventListener('input', validateNim);
+    nimInput.addEventListener('blur', validateNim);
+});
+</script>
 <?= $this->endSection() ?>

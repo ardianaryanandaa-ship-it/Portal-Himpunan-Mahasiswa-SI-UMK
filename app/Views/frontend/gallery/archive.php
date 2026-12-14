@@ -3,6 +3,12 @@
 <?= $this->section('content') ?>
 <section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-title">
     <div class="container position-relative">
+        <nav class="portfolio-breadcrumb" aria-label="Breadcrumb">
+            <a href="<?= site_url('/') ?>">Beranda</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Galeri</span>
+        </nav>
+
         <div class="portfolio-header">
             <div class="portfolio-heading-copy">
                 <span class="portfolio-eyebrow">DOKUMENTASI &amp; JEJAK KARYA</span>
